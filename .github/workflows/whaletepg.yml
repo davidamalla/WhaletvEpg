@@ -25,7 +25,7 @@ jobs:
           npm install --no-save playwright-core
           npx playwright-core install chromium
 
-      - name: Generar whaletv.xml con las cabeceras reales del navegador
+      - name: Generar whaletv.xml usando la API v2 en vivo
         run: |
           node --input-type=module <<'EOF'
           import fs from "node:fs";
@@ -39,15 +39,20 @@ jobs:
           const page = await browser.newPage();
 
           let capturedHeaders = null;
-          let epgSampleUrl = "";
+          let channelsUrlSample = "";
+          let epgUrlSample = "";
 
           page.on("request", (req) => {
             const url = req.url();
             if (!url.includes(base)) return;
             const hdrs = req.headers();
-            if (url.includes("/epg")) epgSampleUrl = url;
-            if (hdrs.token || hdrs.authorization) {
-              if (!capturedHeaders || url.includes("/category/channels") || url.includes("/epg")) {
+            if (url.includes("/epg")) {
+              epgUrlSample = url;
+              if (hdrs.token || hdrs.authorization) capturedHeaders = { ...hdrs };
+            }
+            if (url.includes("channels") && !url.includes("/epg")) {
+              channelsUrlSample = url;
+              if (!capturedHeaders && (hdrs.token || hdrs.authorization)) {
                 capturedHeaders = { ...hdrs };
               }
             }
@@ -58,15 +63,21 @@ jobs:
           await browser.close();
 
           if (!capturedHeaders) {
-            throw new Error("El navegador no envió cabeceras de sesión a la API.");
+            throw new Error("No se capturaron cabeceras de sesión.");
           }
 
           delete capturedHeaders["content-length"];
           delete capturedHeaders["host"];
-          console.log("Cabeceras capturadas:", Object.keys(capturedHeaders).join(", "));
-          if (epgSampleUrl) {
-            console.log("URL EPG vista en navegador:", epgSampleUrl.replace(/(apiToken|token)=[^&]+/g, "$1=OCULTO"));
-          }
+
+          const chEndpoint = channelsUrlSample
+            ? channelsUrlSample.split("?")[0]
+            : `${base}/livetv/api/device/v2/browser/category/channels`;
+          const epgEndpoint = epgUrlSample
+            ? epgUrlSample.split("?")[0]
+            : `${base}/livetv/api/device/v2/browser/epg`;
+
+          console.log("Endpoint canales:", chEndpoint);
+          console.log("Endpoint EPG:", epgEndpoint);
 
           const countries = [
             "ES", "MX", "AR", "CO", "CL", "US", "GB", "DE", "FR", "IT", "PT",
@@ -75,16 +86,16 @@ jobs:
           ];
           const map = new Map();
           for (const country of countries) {
-            const chRes = await fetch(`${base}/livetv/api/device/browser/v1/category/channels?countryCode=${country}&langCode=en`, {
-              headers: capturedHeaders
-            });
-            const chJson = await chRes.json().catch(() => ({}));
+            const url = `${chEndpoint}?countryCode=${country}&langCode=en`;
+            const r = await fetch(url, { headers: capturedHeaders });
+            const j = await r.json().catch(() => ({}));
             if (country === "ES") {
-              console.log("Estado ES:", chRes.status);
+              console.log("Estado canales ES:", r.status);
             }
-            for (const g of chJson?.data || []) {
-              for (const c of g.channels || []) {
-                if (!map.has(c.chlId)) map.set(c.chlId, c);
+            for (const g of j?.data || []) {
+              const list = Array.isArray(g?.channels) ? g.channels : (g?.chlId ? [g] : []);
+              for (const c of list) {
+                if (c?.chlId && !map.has(c.chlId)) map.set(c.chlId, c);
               }
             }
           }
@@ -99,28 +110,30 @@ jobs:
           const end = start + 2 * 86400 * 1000;
           const xml = [`<?xml version="1.0" encoding="UTF-8"?>`, `<tv>`];
           for (const c of channels) {
-            xml.push(`  <channel id="${esc(c.chlId)}"><display-name>${esc(c.chlName.trim())}</display-name></channel>`);
+            xml.push(`  <channel id="${esc(c.chlId)}"><display-name>${esc((c.chlName || "").trim())}</display-name></channel>`);
           }
 
           let total = 0;
-          const batchSize = 6;
-          for (let i = 0; i < channels.length; i += batchSize) {
-            const batch = channels.slice(i, i + batchSize);
-            const results = await Promise.all(batch.map(async (c) => {
-              const r = await fetch(`${base}/livetv/api/device/browser/v1/epg?channelIds=${c.chlId}&startTime=${start}&endTime=${end}`, {
-                headers: capturedHeaders
-              });
-              const j = await r.json().catch(() => ({}));
-              return { status: r.status, j, id: c.chlId };
-            }));
-            for (const [idx, res] of results.entries()) {
-              const list = res.j?.data?.[0]?.ptList || [];
-              if (i === 0 && idx === 0) {
-                console.log("Primer canal EPG:", res.status, "programas:", list.length, JSON.stringify(res.j).slice(0, 260));
-              }
-              for (const p of list) {
+          const chunkSize = 10;
+          for (let i = 0; i < channels.length; i += chunkSize) {
+            const ids = channels.slice(i, i + chunkSize).map((c) => c.chlId).join(",");
+            const url = `${epgEndpoint}?channelIds=${ids}&startTime=${start}&endTime=${end}`;
+            const r = await fetch(url, { headers: capturedHeaders });
+            const j = await r.json().catch(() => ({}));
+            const rows = Array.isArray(j?.data) ? j.data : [];
+            if (i === 0) {
+              console.log("Estado EPG lote 1:", r.status, "| canales en respuesta:", rows.length);
+            }
+            for (const row of rows) {
+              const chId = row.chlId || row.channelId || "";
+              const programs = row.ptList || row.programs || row.epgList || [];
+              for (const p of programs) {
+                const st = p.prgStm ?? p.startTime;
+                const en = p.prgEtm ?? p.endTime;
+                const title = p.prgTitle ?? p.title ?? "";
+                if (!st || !en || !title) continue;
                 total++;
-                xml.push(`  <programme start="${fmt(p.prgStm)}" stop="${fmt(p.prgEtm)}" channel="${esc(res.id)}"><title>${esc(p.prgTitle)}</title></programme>`);
+                xml.push(`  <programme start="${fmt(st)}" stop="${fmt(en)}" channel="${esc(chId)}"><title>${esc(title)}</title></programme>`);
               }
             }
           }
