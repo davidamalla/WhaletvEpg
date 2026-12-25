@@ -34,99 +34,68 @@ jobs:
           npm install --no-save playwright-core
           npx playwright-core install chromium
 
-      - name: Sincronizar apiToken y comprobar acceso a la API
+      - name: Inspeccionar petición real de EPG
         working-directory: epg-tool
         run: |
           node -e '
             const fs = require("fs");
-            const path = require("path");
             const axios = require("axios");
             const { chromium } = require("playwright-core");
 
             (async () => {
-              const siteDirName = fs.readdirSync("sites").find((d) => d.toLowerCase().includes("whale"));
-              const siteDir = path.join("sites", siteDirName);
-              const cfgName = fs.readdirSync(siteDir).find((f) => f.endsWith(".config.js"));
-              const file = path.join(siteDir, cfgName);
+              const cfg = fs.readFileSync("sites/https://whaletvplus.com", "utf8");
+              const chXml = fs.readFileSync("sites/https://whaletvplus.com", "utf8");
+              const firstSiteId = (chXml.match(/site_id="([^"]+)"/) || [])[1];
+              const esSiteId = (chXml.match(/lang="es"[^>]*site_id="([^"]+)"/) || [])[1] || firstSiteId;
+              console.log("Primer site_id:", firstSiteId, "| site_id ES:", esSiteId);
 
               const browser = await chromium.launch({ headless: true });
               const page = await browser.newPage();
-              let token = "";
+              const seen = [];
+              let apiToken = "";
 
               page.on("request", (req) => {
-                if (token) return;
-                const raw = req.url();
-                if (raw.includes("apiToken=")) {
-                  const m = raw.match(/[?&]apiToken=([^&]+)/);
-                  if (m) token = decodeURIComponent(m[1]);
+                const u = req.url();
+                if (u.includes("rlaxx.zeasn.tv")) {
+                  const clean = u.replace(/apiToken=[^&]+/, "apiToken=OCULTO");
+                  if (!seen.includes(clean)) seen.push(clean);
+                  const m = u.match(/[?&]apiToken=([^&]+)/);
+                  if (m && !apiToken) apiToken = decodeURIComponent(m[1]);
                 }
               });
 
-              await page.goto("https://" + ["watch", "whaletvplus", "com"].join("."), {
+              await page.goto("https://whaletvplus.com", {
                 waitUntil: "networkidle",
                 timeout: 45000
               }).catch(() => {});
-              await page.waitForTimeout(3000);
+              await page.waitForTimeout(5000);
               await browser.close();
 
-              const before = fs.readFileSync(file, "utf8");
-              if (token) {
-                const after = before.replace(
-                  /(const\s+apiToken\s*=\s*["'\''`])([^"'\''`]+)(["'\''`])/,
-                  `$1${token}$3`
-                );
-                if (after !== before) {
-                  fs.writeFileSync(file, after, "utf8");
-                  console.log("apiToken actualizado con un valor nuevo.");
-                } else {
-                  console.log("El apiToken capturado ya coincide con el de .config.js.");
-                }
-              }
+              console.log("URLs vistas en rlaxx.zeasn.tv:");
+              seen.slice(0, 20).forEach((u) => console.log(" -", u));
 
-              const mCfg = fs.readFileSync(file, "utf8").match(/const\s+apiToken\s*=\s*["'\''`]([^"'\''`]+)["'\''`]/);
-              const activeToken = mCfg ? mCfg[1] : token;
-              const auth = await axios.get("https://rlaxx.zeasn.tv/livetv/api/v1/auth/access", {
+              const mCfg = cfg.match(/const\s+apiToken\s*=\s*["'\''`]([^"'\''`]+)["'\''`]/);
+              const activeToken = apiToken || (mCfg ? mCfg[1] : "");
+              const headers = {
+                "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:147.0) Gecko/20100101 Firefox/147.0",
+                "Referer": "https://whaletvplus.com",
+                "Origin": "https://whaletvplus.com"
+              };
+              const auth = await axios.get("https://zeasn.tv", {
                 params: { uuid: "1", apiToken: activeToken, langCode: "en" },
-                headers: {
-                  "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:147.0) Gecko/20100101 Firefox/147.0",
-                  "Referer": "https://watch.whaletvplus.com/",
-                  "Origin": "https://watch.whaletvplus.com"
-                },
-                timeout: 15000
+                headers
               });
-              console.log("Respuesta auth/access:", auth.status, "tiene token:", Boolean(auth.data?.data?.token));
+              const sessionToken = auth.data?.data?.token || "";
+              console.log("auth status:", auth.status, "sessionToken len:", sessionToken.length);
+
+              const now = Date.now();
+              const end = now + 24 * 3600 * 1000;
+              const epgUrl = `https://zeasn.tv{esSiteId}&startTime=${now}&endTime=${end}`;
+              const epg = await axios.get(epgUrl, {
+                headers: { ...headers, token: sessionToken },
+                validateStatus: () => true
+              });
+              console.log("EPG status:", epg.status);
+              console.log("EPG muestra:", JSON.stringify(epg.data).slice(0, 500));
             })();
           '
-
-      - name: Generar guía XMLTV de Whale TV+
-        working-directory: epg-tool
-        run: |
-          SITE=$(ls -1 sites | grep -i whale | head -n 1)
-          npm run grab --- --sites="$SITE" --output=../whaletv.xml --gzip --days=2 --maxConnections=4 --delay=200 --timeout=30000
-          echo "Canales:"
-          grep -c "<channel" ../whaletv.xml || true
-          echo "Programas:"
-          grep -c "<programme" ../whaletv.xml || true
-
-      - name: Limpiar carpeta temporal
-        if: always()
-        run: rm -rf epg-tool
-
-      - name: Guardar cambios en el repositorio
-        run: |
-          if [ ! -f whaletv.xml ]; then
-            echo "No se generó whaletv.xml"
-            exit 1
-          fi
-          git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@localhost"
-          git add whaletv.xml
-          if [ -f whaletv.xml.gz ]; then
-            git add whaletv.xml.gz
-          fi
-          if git diff --cached --quiet; then
-            echo "Sin cambios en la guía."
-          else
-            git commit -m "Actualizar EPG Whale TV+"
-            git push
-          fi
