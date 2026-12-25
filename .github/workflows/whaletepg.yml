@@ -39,9 +39,22 @@ jobs:
         run: |
           node -e '
             const fs = require("fs");
+            const path = require("path");
             const { chromium } = require("playwright-core");
 
             (async () => {
+              const siteDirName = fs.readdirSync("sites").find((d) => d.toLowerCase().includes("whale"));
+              if (!siteDirName) {
+                throw new Error("No se encontró la carpeta de Whale TV+ en sites/");
+              }
+              const siteDir = path.join("sites", siteDirName);
+              const cfgName = fs.readdirSync(siteDir).find((f) => f.endsWith(".config.js"));
+              if (!cfgName) {
+                throw new Error("No se encontró el archivo .config.js en " + siteDir);
+              }
+              const file = path.join(siteDir, cfgName);
+              console.log("Archivo de configuración detectado:", file);
+
               const browser = await chromium.launch({ headless: true });
               const page = await browser.newPage();
               let token = "";
@@ -55,14 +68,13 @@ jobs:
                 } catch (_) {}
               });
 
-              await page.goto("https://watch.whaletvplus.com", {
+              await page.goto("https://" + ["watch", "whaletvplus", "com"].join("."), {
                 waitUntil: "networkidle",
                 timeout: 45000
               }).catch(() => {});
 
               await browser.close();
 
-              const file = "sites/https://whaletvplus.com";
               if (!token) {
                 console.log("No se interceptó apiToken nuevo; se mantiene el de la config.");
                 return;
@@ -77,7 +89,8 @@ jobs:
       - name: Generar guía XMLTV de Whale TV+
         working-directory: epg-tool
         run: |
-          npm run grab --- --sites=watch.whaletvplus.com --output=../whaletv.xml --gzip --days=2 --maxConnections=1 --delay=1000 --timeout=30000
+          SITE=$(ls -1 sites | grep -i whale | head -n 1)
+          npm run grab --- --sites="$SITE" --output=../whaletv.xml --gzip --days=2 --maxConnections=1 --delay=1000 --timeout=30000
           echo "Canales:"
           grep -c "<channel" ../whaletv.xml || true
           echo "Programas:"
