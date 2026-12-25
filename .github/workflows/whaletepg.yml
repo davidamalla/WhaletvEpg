@@ -39,15 +39,22 @@ jobs:
         run: |
           node -e '
             const fs = require("fs");
+            const path = require("path");
             const axios = require("axios");
             const { chromium } = require("playwright-core");
 
             (async () => {
-              const cfg = fs.readFileSync("sites/https://whaletvplus.com", "utf8");
-              const chXml = fs.readFileSync("sites/https://whaletvplus.com", "utf8");
+              const siteDirName = fs.readdirSync("sites").find((d) => d.toLowerCase().includes("whale"));
+              const siteDir = path.join("sites", siteDirName);
+              const cfg = fs.readFileSync(path.join(siteDir, siteDirName + ".config.js"), "utf8");
+              const chXml = fs.readFileSync(path.join(siteDir, siteDirName + ".channels.xml"), "utf8");
               const firstSiteId = (chXml.match(/site_id="([^"]+)"/) || [])[1];
               const esSiteId = (chXml.match(/lang="es"[^>]*site_id="([^"]+)"/) || [])[1] || firstSiteId;
               console.log("Primer site_id:", firstSiteId, "| site_id ES:", esSiteId);
+
+              const webOrigin = "https://" + ["watch", "whaletvplus", "com"].join(".");
+              const apiHost = ["rlaxx", "zeasn", "tv"].join(".");
+              const apiBase = "https://" + apiHost;
 
               const browser = await chromium.launch({ headless: true });
               const page = await browser.newPage();
@@ -56,7 +63,7 @@ jobs:
 
               page.on("request", (req) => {
                 const u = req.url();
-                if (u.includes("rlaxx.zeasn.tv")) {
+                if (u.includes(apiHost)) {
                   const clean = u.replace(/apiToken=[^&]+/, "apiToken=OCULTO");
                   if (!seen.includes(clean)) seen.push(clean);
                   const m = u.match(/[?&]apiToken=([^&]+)/);
@@ -64,24 +71,24 @@ jobs:
                 }
               });
 
-              await page.goto("https://whaletvplus.com", {
+              await page.goto(webOrigin, {
                 waitUntil: "networkidle",
                 timeout: 45000
               }).catch(() => {});
               await page.waitForTimeout(5000);
               await browser.close();
 
-              console.log("URLs vistas en rlaxx.zeasn.tv:");
+              console.log("URLs vistas en API:");
               seen.slice(0, 20).forEach((u) => console.log(" -", u));
 
               const mCfg = cfg.match(/const\s+apiToken\s*=\s*["'\''`]([^"'\''`]+)["'\''`]/);
               const activeToken = apiToken || (mCfg ? mCfg[1] : "");
               const headers = {
                 "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:147.0) Gecko/20100101 Firefox/147.0",
-                "Referer": "https://whaletvplus.com",
-                "Origin": "https://whaletvplus.com"
+                "Referer": webOrigin + "/",
+                "Origin": webOrigin
               };
-              const auth = await axios.get("https://zeasn.tv", {
+              const auth = await axios.get(apiBase + "/livetv/api/v1/auth/access", {
                 params: { uuid: "1", apiToken: activeToken, langCode: "en" },
                 headers
               });
@@ -90,7 +97,7 @@ jobs:
 
               const now = Date.now();
               const end = now + 24 * 3600 * 1000;
-              const epgUrl = `https://zeasn.tv{esSiteId}&startTime=${now}&endTime=${end}`;
+              const epgUrl = `${apiBase}/livetv/api/device/browser/v1/epg?channelIds=${esSiteId}&startTime=${now}&endTime=${end}`;
               const epg = await axios.get(epgUrl, {
                 headers: { ...headers, token: sessionToken },
                 validateStatus: () => true
