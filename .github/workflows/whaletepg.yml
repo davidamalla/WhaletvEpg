@@ -15,44 +15,59 @@ jobs:
       - name: Descargar tu repositorio
         uses: actions/checkout@v4
 
-      - name: Descargar configuración de iptv-org/epg
-        uses: actions/checkout@v4
-        with:
-          repository: iptv-org/epg
-          path: epg-tool
-          fetch-depth: 1
-
       - name: Configurar Node.js
         uses: actions/setup-node@v4
         with:
           node-version: 22
 
-      - name: Generar whaletv.xml directo
+      - name: Instalar Playwright Chromium
+        run: |
+          npm install --no-save playwright-core
+          npx playwright-core install chromium
+
+      - name: Generar whaletv.xml con las cabeceras reales del navegador
         run: |
           node --input-type=module <<'EOF'
           import fs from "node:fs";
-          import path from "node:path";
           import zlib from "node:zlib";
-
-          const siteName = fs.readdirSync("epg-tool/sites").find((d) => d.toLowerCase().includes("whale"));
-          const cfgTxt = fs.readFileSync(path.join("epg-tool/sites", siteName, `${siteName}.config.js`), "utf8");
-          const apiToken = (cfgTxt.match(/const\s+apiToken\s*=\s*['"`]([^'"`]+)['"`]/) || [])[1];
-          if (!apiToken) throw new Error("No se encontró apiToken en .config.js");
+          import { chromium } from "playwright-core";
 
           const base = "https://" + ["rlaxx", "zeasn", "tv"].join(".");
           const web = "https://" + ["watch", "whaletvplus", "com"].join(".");
-          const headers = {
-            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:147.0) Gecko/20100101 Firefox/147.0",
-            "Referer": web + "/",
-            "Origin": web
-          };
 
-          const authRes = await fetch(`${base}/livetv/api/v1/auth/access?uuid=1&apiToken=${apiToken}&langCode=en`, { headers });
-          const auth = await authRes.json();
-          const token = auth?.data?.token;
-          if (!token) throw new Error("Sin token de sesión: " + JSON.stringify(auth));
+          const browser = await chromium.launch({ headless: true });
+          const page = await browser.newPage();
 
-          const h = { ...headers, token };
+          let capturedHeaders = null;
+          let epgSampleUrl = "";
+
+          page.on("request", (req) => {
+            const url = req.url();
+            if (!url.includes(base)) return;
+            const hdrs = req.headers();
+            if (url.includes("/epg")) epgSampleUrl = url;
+            if (hdrs.token || hdrs.authorization) {
+              if (!capturedHeaders || url.includes("/category/channels") || url.includes("/epg")) {
+                capturedHeaders = { ...hdrs };
+              }
+            }
+          });
+
+          await page.goto(web, { waitUntil: "networkidle", timeout: 45000 }).catch(() => {});
+          await page.waitForTimeout(5000);
+          await browser.close();
+
+          if (!capturedHeaders) {
+            throw new Error("El navegador no envió cabeceras de sesión a la API.");
+          }
+
+          delete capturedHeaders["content-length"];
+          delete capturedHeaders["host"];
+          console.log("Cabeceras capturadas:", Object.keys(capturedHeaders).join(", "));
+          if (epgSampleUrl) {
+            console.log("URL EPG vista en navegador:", epgSampleUrl.replace(/(apiToken|token)=[^&]+/g, "$1=OCULTO"));
+          }
+
           const countries = [
             "ES", "MX", "AR", "CO", "CL", "US", "GB", "DE", "FR", "IT", "PT",
             "BR", "CA", "IN", "AU", "NZ", "ZA", "PL", "TR", "AT", "CH", "NL",
@@ -60,10 +75,12 @@ jobs:
           ];
           const map = new Map();
           for (const country of countries) {
-            const chRes = await fetch(`${base}/livetv/api/device/browser/v1/category/channels?countryCode=${country}&langCode=en`, { headers: h });
+            const chRes = await fetch(`${base}/livetv/api/device/browser/v1/category/channels?countryCode=${country}&langCode=en`, {
+              headers: capturedHeaders
+            });
             const chJson = await chRes.json().catch(() => ({}));
             if (country === "ES") {
-              console.log("Respuesta ES:", chRes.status, JSON.stringify(chJson).slice(0, 250));
+              console.log("Estado ES:", chRes.status);
             }
             for (const g of chJson?.data || []) {
               for (const c of g.channels || []) {
@@ -71,8 +88,9 @@ jobs:
               }
             }
           }
+
           const channels = [...map.values()];
-          console.log("Canales totales recibidos:", channels.length);
+          console.log("Canales totales:", channels.length);
 
           const esc = (s = "") => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
           const fmt = (ms) => new Date(Number(ms)).toISOString().replace(/[-:T]/g, "").slice(0, 14) + " +0000";
@@ -85,18 +103,28 @@ jobs:
           }
 
           let total = 0;
-          for (const [i, c] of channels.entries()) {
-            const r = await fetch(`${base}/livetv/api/device/browser/v1/epg?channelIds=${c.chlId}&startTime=${start}&endTime=${end}`, { headers: h });
-            const j = await r.json().catch(() => ({}));
-            const list = j?.data?.[0]?.ptList || [];
-            if (i === 0) {
-              console.log("Primer canal EPG:", r.status, "programas:", list.length, JSON.stringify(j).slice(0, 300));
-            }
-            for (const p of list) {
-              total++;
-              xml.push(`  <programme start="${fmt(p.prgStm)}" stop="${fmt(p.prgEtm)}" channel="${esc(c.chlId)}"><title>${esc(p.prgTitle)}</title></programme>`);
+          const batchSize = 6;
+          for (let i = 0; i < channels.length; i += batchSize) {
+            const batch = channels.slice(i, i + batchSize);
+            const results = await Promise.all(batch.map(async (c) => {
+              const r = await fetch(`${base}/livetv/api/device/browser/v1/epg?channelIds=${c.chlId}&startTime=${start}&endTime=${end}`, {
+                headers: capturedHeaders
+              });
+              const j = await r.json().catch(() => ({}));
+              return { status: r.status, j, id: c.chlId };
+            }));
+            for (const [idx, res] of results.entries()) {
+              const list = res.j?.data?.[0]?.ptList || [];
+              if (i === 0 && idx === 0) {
+                console.log("Primer canal EPG:", res.status, "programas:", list.length, JSON.stringify(res.j).slice(0, 260));
+              }
+              for (const p of list) {
+                total++;
+                xml.push(`  <programme start="${fmt(p.prgStm)}" stop="${fmt(p.prgEtm)}" channel="${esc(res.id)}"><title>${esc(p.prgTitle)}</title></programme>`);
+              }
             }
           }
+
           xml.push(`</tv>`);
           console.log("Programas guardados:", total);
 
@@ -105,9 +133,9 @@ jobs:
           fs.writeFileSync("whaletv.xml.gz", zlib.gzipSync(out));
           EOF
 
-      - name: Limpiar carpeta temporal
+      - name: Limpiar paquetes temporales
         if: always()
-        run: rm -rf epg-tool
+        run: rm -rf node_modules package.json package-lock.json
 
       - name: Subir whaletv.xml
         run: |
