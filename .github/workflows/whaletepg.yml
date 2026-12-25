@@ -15,6 +15,13 @@ jobs:
       - name: Descargar tu repositorio
         uses: actions/checkout@v4
 
+      - name: Descargar configuración de iptv-org/epg
+        uses: actions/checkout@v4
+        with:
+          repository: iptv-org/epg
+          path: epg-tool
+          fetch-depth: 1
+
       - name: Configurar Node.js
         uses: actions/setup-node@v4
         with:
@@ -22,66 +29,73 @@ jobs:
 
       - name: Generar whaletv.xml directo
         run: |
-          node --input-type=module -e '
-            import fs from "node:fs";
-            import zlib from "node:zlib";
+          node --input-type=module <<'EOF'
+          import fs from "node:fs";
+          import path from "node:path";
+          import zlib from "node:zlib";
 
-            const base = "https://zeasn.tv";
-            const headers = {
-              "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:147.0) Gecko/20100101 Firefox/147.0",
-              "Referer": "https://whaletvplus.com",
-              "Origin": "https://whaletvplus.com"
-            };
+          const siteName = fs.readdirSync("epg-tool/sites").find((d) => d.toLowerCase().includes("whale"));
+          const cfgTxt = fs.readFileSync(path.join("epg-tool/sites", siteName, `${siteName}.config.js`), "utf8");
+          const apiToken = (cfgTxt.match(/const\s+apiToken\s*=\s*['"`]([^'"`]+)['"`]/) || [])[1];
+          if (!apiToken) throw new Error("No se encontró apiToken en .config.js");
 
-            const cfgRes = await fetch("https://githubusercontent.com");
-            const cfgTxt = await cfgRes.text();
-            const apiToken = (cfgTxt.match(/const\s+apiToken\s*=\s*["'\'`]([^"'\'`]+)["'\'`]/) || [])[1];
+          const base = "https://" + ["rlaxx", "zeasn", "tv"].join(".");
+          const web = "https://" + ["watch", "whaletvplus", "com"].join(".");
+          const headers = {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:147.0) Gecko/20100101 Firefox/147.0",
+            "Referer": web + "/",
+            "Origin": web
+          };
 
-            const authRes = await fetch(`${base}/livetv/api/v1/auth/access?uuid=1&apiToken=${apiToken}&langCode=es`, { headers });
-            const auth = await authRes.json();
-            const token = auth?.data?.token;
-            if (!token) throw new Error("Sin token de sesión: " + JSON.stringify(auth));
+          const authRes = await fetch(`${base}/livetv/api/v1/auth/access?uuid=1&apiToken=${apiToken}&langCode=es`, { headers });
+          const auth = await authRes.json();
+          const token = auth?.data?.token;
+          if (!token) throw new Error("Sin token de sesión: " + JSON.stringify(auth));
 
-            const h = { ...headers, token };
-            const chRes = await fetch(`${base}/livetv/api/device/browser/v1/category/channels?countryCode=ES&langCode=es`, { headers: h });
-            const chJson = await chRes.json();
-            const map = new Map();
-            for (const g of chJson?.data || []) {
-              for (const c of g.channels || []) map.set(c.chlId, c);
+          const h = { ...headers, token };
+          const chRes = await fetch(`${base}/livetv/api/device/browser/v1/category/channels?countryCode=ES&langCode=es`, { headers: h });
+          const chJson = await chRes.json();
+          const map = new Map();
+          for (const g of chJson?.data || []) {
+            for (const c of g.channels || []) map.set(c.chlId, c);
+          }
+          const channels = [...map.values()];
+          console.log("Canales ES recibidos:", channels.length);
+
+          const esc = (s = "") => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+          const fmt = (ms) => new Date(Number(ms)).toISOString().replace(/[-:T]/g, "").slice(0, 14) + " +0000";
+
+          const start = Date.now();
+          const end = start + 2 * 86400 * 1000;
+          const xml = [`<?xml version="1.0" encoding="UTF-8"?>`, `<tv>`];
+          for (const c of channels) {
+            xml.push(`  <channel id="${esc(c.chlId)}"><display-name>${esc(c.chlName.trim())}</display-name></channel>`);
+          }
+
+          let total = 0;
+          for (const [i, c] of channels.entries()) {
+            const r = await fetch(`${base}/livetv/api/device/browser/v1/epg?channelIds=${c.chlId}&startTime=${start}&endTime=${end}`, { headers: h });
+            const j = await r.json();
+            const list = j?.data?.[0]?.ptList || [];
+            if (i === 0 && list.length === 0) {
+              console.log("Respuesta literal del primer canal:", r.status, JSON.stringify(j).slice(0, 400));
             }
-            const channels = [...map.values()];
-            console.log("Canales ES recibidos:", channels.length);
-
-            const esc = (s = "") => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-            const fmt = (ms) => new Date(Number(ms)).toISOString().replace(/[-:T]/g, "").slice(0, 14) + " +0000";
-
-            const start = Date.now();
-            const end = start + 2 * 86400 * 1000;
-            const xml = [`<?xml version="1.0" encoding="UTF-8"?>`, `<tv>`];
-            for (const c of channels) {
-              xml.push(`  <channel id="${esc(c.chlId)}"><display-name>${esc(c.chlName.trim())}</display-name></channel>`);
+            for (const p of list) {
+              total++;
+              xml.push(`  <programme start="${fmt(p.prgStm)}" stop="${fmt(p.prgEtm)}" channel="${esc(c.chlId)}"><title>${esc(p.prgTitle)}</title></programme>`);
             }
+          }
+          xml.push(`</tv>`);
+          console.log("Programas guardados:", total);
 
-            let total = 0;
-            for (const [i, c] of channels.entries()) {
-              const r = await fetch(`${base}/livetv/api/device/browser/v1/epg?channelIds=${c.chlId}&startTime=${start}&endTime=${end}`, { headers: h });
-              const j = await r.json();
-              const list = j?.data?.[0]?.ptList || [];
-              if (i === 0 && list.length === 0) {
-                console.log("Respuesta literal del primer canal:", r.status, JSON.stringify(j).slice(0, 400));
-              }
-              for (const p of list) {
-                total++;
-                xml.push(`  <programme start="${fmt(p.prgStm)}" stop="${fmt(p.prgEtm)}" channel="${esc(c.chlId)}"><title>${esc(p.prgTitle)}</title></programme>`);
-              }
-            }
-            xml.push(`</tv>`);
-            console.log("Programas guardados:", total);
+          const out = xml.join("\n");
+          fs.writeFileSync("whaletv.xml", out);
+          fs.writeFileSync("whaletv.xml.gz", zlib.gzipSync(out));
+          EOF
 
-            const out = xml.join("\n");
-            fs.writeFileSync("whaletv.xml", out);
-            fs.writeFileSync("whaletv.xml.gz", zlib.gzipSync(out));
-          '
+      - name: Limpiar carpeta temporal
+        if: always()
+        run: rm -rf epg-tool
 
       - name: Subir whaletv.xml
         run: |
