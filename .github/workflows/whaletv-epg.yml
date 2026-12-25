@@ -15,21 +15,25 @@ jobs:
       - name: Descargar tu repositorio
         uses: actions/checkout@v4
 
+      - name: Descargar iptv-org/epg
+        uses: actions/checkout@v4
+        with:
+          repository: iptv-org/epg
+          path: epg-tool
+          fetch-depth: 1
+
       - name: Configurar Node.js
         uses: actions/setup-node@v4
         with:
           node-version: 22
 
-      - name: Clonar iptv-org/epg e instalar dependencias
-        run: |
-          git clone --depth 1 https://github.com epg-tool
-          cd epg-tool
-          npm install
+      - name: Instalar dependencias
+        working-directory: epg-tool
+        run: npm install
 
       - name: Generar guía XMLTV de Whale TV+
-        run: |
-          cd epg-tool
-          npm run grab --- --sites=watch.whaletvplus.com --output=../whaletv.xml --gzip --days=3 --maxConnections=4
+        working-directory: epg-tool
+        run: npm run grab --- --sites=https://whaletvplus.com --output=../whaletv.xml --gzip --days=3 --maxConnections=4
 
       - name: Limpiar carpeta temporal
         run: rm -rf epg-tool
@@ -37,7 +41,7 @@ jobs:
       - name: Guardar cambios si el XML se ha actualizado
         run: |
           git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@https://github.com"
+          git config user.email "github-actions[bot]@localhost"
           git add whaletv.xml whaletv.xml.gz
           if git diff --cached --quiet; then
             echo "Sin cambios en la guía."
