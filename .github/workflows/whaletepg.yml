@@ -31,12 +31,12 @@ jobs:
         working-directory: epg-tool
         run: npm install
 
-      - name: Actualizar lista de canales y generar guía XMLTV
+      - name: Actualizar canales y generar guía XMLTV
         working-directory: epg-tool
         run: |
           SITE=$(ls -1 sites | grep -i whale | head -n 1)
-          npm run channels:parse --- --config="sites/$SITE/$SITE.config.js" --output="sites/$SITE/$SITE.channels.xml"
-          npm run grab --- --sites="$SITE" --output=../whaletv.xml --gzip --days=2 --maxConnections=6 --delay=100 --timeout=30000
+          npm run channels:parse --- --config="./sites/$SITE/$SITE.config.js" --output="./sites/$SITE/$SITE.channels.xml"
+          npm run grab --- --site="$SITE" --output=../whaletv.xml --gzip --days=2 --maxConnections=6 --delay=100 --timeout=30000
           echo "Canales:"
           grep -c "<channel" ../whaletv.xml || true
           echo "Programas:"
