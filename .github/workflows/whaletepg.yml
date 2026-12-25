@@ -31,61 +31,35 @@ jobs:
         working-directory: epg-tool
         run: npm install
 
-      - name: Revisar test oficial y respuesta real de la API
+      - name: Actualizar lista de canales y generar guía XMLTV
         working-directory: epg-tool
         run: |
-          node -e '
-            const fs = require("fs");
-            const path = require("path");
-            const axios = require("axios");
+          npm run channels:parse --- --config=sites/https://whaletvplus.com --output=sites/https://whaletvplus.com
+          npm run grab --- --sites=watch.whaletvplus.com --lang=es --output=../whaletv.xml --gzip --days=2 --maxConnections=4 --delay=200 --timeout=30000
+          echo "Canales:"
+          grep -c "<channel" ../whaletv.xml || true
+          echo "Programas:"
+          grep -c "<programme" ../whaletv.xml || true
 
-            (async () => {
-              const siteName = fs.readdirSync("sites").find((d) => d.toLowerCase().includes("whale"));
-              const siteDir = path.join("sites", siteName);
-              const cfg = fs.readFileSync(path.join(siteDir, siteName + ".config.js"), "utf8");
-              const testSrc = fs.readFileSync(path.join(siteDir, siteName + ".test.js"), "utf8");
+      - name: Limpiar carpeta temporal
+        if: always()
+        run: rm -rf epg-tool
 
-              console.log("=== Primeras líneas de .test.js ===");
-              console.log(testSrc.split("\n").slice(0, 25).join("\n"));
-
-              const mToken = cfg.match(/const\s+apiToken\s*=\s*["'\''`]([^"'\''`]+)["'\''`]/);
-              const apiToken = mToken ? mToken[1] : "";
-              const apiBase = "https://" + ["rlaxx", "zeasn", "tv"].join(".");
-              const webOrigin = "https://" + ["watch", "whaletvplus", "com"].join(".");
-              const headers = {
-                "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:147.0) Gecko/20100101 Firefox/147.0",
-                "Referer": webOrigin + "/",
-                "Origin": webOrigin
-              };
-
-              const auth = await axios.get(apiBase + "/livetv/api/v1/auth/access", {
-                params: { uuid: "1", apiToken, langCode: "en" },
-                headers,
-                validateStatus: () => true
-              });
-              const token = auth.data?.data?.token || "";
-              console.log("auth status:", auth.status, "| token len:", token.length);
-
-              const chRes = await axios.get(apiBase + "/livetv/api/device/browser/v1/category/channels", {
-                params: { countryCode: "ES", langCode: "es" },
-                headers: { ...headers, token },
-                validateStatus: () => true
-              });
-              const channelsES = (chRes.data?.data || []).flatMap((g) => g.channels || []);
-              console.log("Canales ES en vivo:", channelsES.length);
-
-              if (channelsES.length > 0) {
-                const sample = channelsES[0];
-                console.log("Ejemplo ES:", sample.chlId, sample.chlName);
-                const start = Date.now();
-                const end = start + 24 * 3600 * 1000;
-                const epgRes = await axios.get(apiBase + "/livetv/api/device/browser/v1/epg", {
-                  params: { channelIds: sample.chlId, startTime: start, endTime: end },
-                  headers: { ...headers, token },
-                  validateStatus: () => true
-                });
-                console.log("EPG ES status:", epgRes.status);
-                console.log("EPG ES body:", JSON.stringify(epgRes.data).slice(0, 450));
-              }
-            })();
-          '
+      - name: Guardar cambios en el repositorio
+        run: |
+          if [ ! -f whaletv.xml ]; then
+            echo "No se generó whaletv.xml"
+            exit 1
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@localhost"
+          git add whaletv.xml
+          if [ -f whaletv.xml.gz ]; then
+            git add whaletv.xml.gz
+          fi
+          if git diff --cached --quiet; then
+            echo "Sin cambios en la guía."
+          else
+            git commit -m "Actualizar EPG Whale TV+"
+            git push
+          fi
