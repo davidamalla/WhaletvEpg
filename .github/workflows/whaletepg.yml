@@ -31,27 +31,31 @@ jobs:
         working-directory: epg-tool
         run: npm install
 
-      - name: Detectar sitio y generar guía XMLTV
+      - name: Generar guía XMLTV de Whale TV+
         working-directory: epg-tool
         run: |
-          SITE=$(ls -1 sites | grep -i whale | head -n 1 || true)
-          if [ -z "$SITE" ]; then
-            echo "No se encontró ninguna carpeta con 'whale' en iptv-org/epg/sites"
-            exit 1
-          fi
-          echo "Sitio detectado: $SITE"
-          npm run grab --- --sites="$SITE" --output=../whaletv.xml --gzip --days=3 --maxConnections=4
+          npm run grab --- --sites=https://whaletvplus.com --output=../whaletv.xml --gzip --days=2 --maxConnections=1 --delay=1000 --timeout=30000
+          echo "Canales:"
+          grep -c "<channel" ../whaletv.xml || true
+          echo "Programas:"
+          grep -c "<programme" ../whaletv.xml || true
 
       - name: Limpiar carpeta temporal
         if: always()
         run: rm -rf epg-tool
 
-      - name: Guardar cambios si el XML se ha actualizado
+      - name: Guardar cambios en el repositorio
         run: |
-          ls -lh whaletv.xml*
+          if [ ! -f whaletv.xml ]; then
+            echo "No se generó whaletv.xml"
+            exit 1
+          fi
           git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@https://github.com"
-          git add whaletv.xml whaletv.xml.gz
+          git config user.email "41898282+github-actions[bot]@https://github.com"
+          git add whaletv.xml
+          if [ -f whaletv.xml.gz ]; then
+            git add whaletv.xml.gz
+          fi
           if git diff --cached --quiet; then
             echo "Sin cambios en la guía."
           else
