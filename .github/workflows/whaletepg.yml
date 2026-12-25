@@ -27,32 +27,51 @@ jobs:
         with:
           node-version: 22
 
-      - name: Instalar dependencias
+      - name: Instalar dependencias e interceptor de navegador
         working-directory: epg-tool
-        run: npm install
+        run: |
+          npm install
+          npm install --no-save playwright-core
+          npx playwright-core install chromium
 
-      - name: Actualizar apiToken en la configuración de Whale TV+
+      - name: Capturar apiToken y actualizar configuración
         working-directory: epg-tool
-        env:
-          WHALETV_API_TOKEN: ${{ secrets.WHALETV_API_TOKEN }}
         run: |
           node -e '
             const fs = require("fs");
-            const file = "sites/https://whaletvplus.com";
-            const token = (process.env.WHALETV_API_TOKEN || "").trim();
-            if (!token) {
-              console.error("Falta el secret WHALETV_API_TOKEN");
-              process.exit(1);
-            }
-            let src = fs.readFileSync(file, "utf8");
-            const re = /(apiToken\s*[:=]\s*["'\''`])([^"'\''`]+)(["'\''`])/g;
-            if (!re.test(src)) {
-              console.error("No se encontró el patrón apiToken en " + file);
-              process.exit(1);
-            }
-            src = src.replace(re, `$1${token}$3`);
-            fs.writeFileSync(file, src, "utf8");
-            console.log("apiToken actualizado correctamente.");
+            const { chromium } = require("playwright-core");
+
+            (async () => {
+              const browser = await chromium.launch({ headless: true });
+              const page = await browser.newPage();
+              let token = "";
+
+              page.on("request", (req) => {
+                if (token) return;
+                try {
+                  const u = new URL(req.url());
+                  const t = u.searchParams.get("apiToken");
+                  if (t) token = t;
+                } catch (_) {}
+              });
+
+              await page.goto("https://watch.whaletvplus.com", {
+                waitUntil: "networkidle",
+                timeout: 45000
+              }).catch(() => {});
+
+              await browser.close();
+
+              const file = "sites/https://whaletvplus.com";
+              if (!token) {
+                console.log("No se interceptó apiToken nuevo; se mantiene el de la config.");
+                return;
+              }
+              let src = fs.readFileSync(file, "utf8");
+              src = src.replace(/(apiToken\s*[:=]\s*["'\''`])([^"'\''`]+)(["'\''`])/g, `$1${token}$3`);
+              fs.writeFileSync(file, src, "utf8");
+              console.log("apiToken capturado y actualizado correctamente.");
+            })();
           '
 
       - name: Generar guía XMLTV de Whale TV+
