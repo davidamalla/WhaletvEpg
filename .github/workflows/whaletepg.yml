@@ -81,6 +81,7 @@ jobs:
                 !url.includes("/ui-icons/") &&
                 !url.includes("cookielaw.org") &&
                 !url.includes("/icons/") &&
+                !url.endsWith(".svg") &&
                 seenMediaImgs.size < 12
               ) {
                 if (!seenMediaImgs.has(url)) {
@@ -218,5 +219,3 @@ jobs:
           fs.writeFileSync("whaletv.xml.gz", zlib.gzipSync(out));
           EOF
 
-      - name: Limpiar paquetes temporales
-        if: always()
