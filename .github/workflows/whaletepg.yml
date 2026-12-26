@@ -13,12 +13,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Descargar tu repositorio
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Configurar Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
-          node-version: 22
+          node-version: 24
 
       - name: Instalar Playwright Chromium
         run: |
@@ -38,6 +38,7 @@ jobs:
           const browser = await chromium.launch({ headless: true });
           const channelsMap = new Map();
           const epgRows = [];
+          let loggedDetailSample = false;
 
           async function collectPass({ label, forceCountry, forceLang }) {
             const context = await browser.newContext({
@@ -66,6 +67,17 @@ jobs:
               if (!url.includes(base) || res.status() !== 200) return;
               try {
                 const j = await res.json();
+                if (url.includes("/detail") && !loggedDetailSample) {
+                  loggedDetailSample = true;
+                  const safeUrl = new URL(url);
+                  if (safeUrl.searchParams.has("apiToken")) {
+                    safeUrl.searchParams.set("apiToken", "REDACTED");
+                  }
+                  const detailObj = j?.data ?? j ?? {};
+                  console.log("DETAIL URL:", safeUrl.toString());
+                  console.log("DETAIL KEYS:", Object.keys(detailObj).join(", "));
+                  console.log("DETAIL SAMPLE:", JSON.stringify(detailObj).slice(0, 350));
+                }
                 if (url.includes("channels") && !url.includes("/epg")) {
                   for (const g of j?.data || []) {
                     const list = Array.isArray(g?.channels) ? g.channels : (g?.chlId ? [g] : []);
@@ -193,6 +205,6 @@ jobs:
       - name: Subir whaletv.xml
         run: |
           git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@localhost"
+          git config user.email "41898282+github-actions[bot]@https://github.com"
           git add whaletv.xml whaletv.xml.gz
           git diff --cached --quiet || (git commit -m "Actualizar EPG Whale TV+" && git push)
