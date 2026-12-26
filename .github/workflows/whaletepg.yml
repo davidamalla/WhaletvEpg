@@ -38,9 +38,11 @@ jobs:
           const browser = await chromium.launch({ headless: true });
           const channelsMap = new Map();
           const epgRows = [];
-          let loggedDetailSample = false;
+          const seenPaths = new Set();
+          let captureAfterClick = false;
+          let clickLogs = 0;
 
-          async function collectPass({ label, forceCountry, forceLang }) {
+          async function collectPass({ label, forceCountry, forceLang, probeProgram }) {
             const context = await browser.newContext({
               viewport: { width: 1920, height: 1080 },
               locale: forceLang === "es" ? "es-ES" : "en-US",
@@ -66,18 +68,24 @@ jobs:
               const url = res.url();
               if (!url.includes(base) || res.status() !== 200) return;
               try {
+                const u = new URL(url);
                 const j = await res.json();
-                if (url.includes("/detail") && !loggedDetailSample) {
-                  loggedDetailSample = true;
-                  const safeUrl = new URL(url);
-                  if (safeUrl.searchParams.has("apiToken")) {
-                    safeUrl.searchParams.set("apiToken", "REDACTED");
-                  }
-                  const detailObj = j?.data ?? j ?? {};
-                  console.log("DETAIL URL:", safeUrl.toString());
-                  console.log("DETAIL KEYS:", Object.keys(detailObj).join(", "));
-                  console.log("DETAIL SAMPLE:", JSON.stringify(detailObj).slice(0, 350));
+
+                if (!seenPaths.has(u.pathname)) {
+                  seenPaths.add(u.pathname);
+                  console.log("API PATH:", u.pathname);
                 }
+
+                if (captureAfterClick && clickLogs < 5) {
+                  clickLogs++;
+                  const safe = new URL(url);
+                  for (const k of ["apiToken", "token"]) {
+                    if (safe.searchParams.has(k)) safe.searchParams.set(k, "REDACTED");
+                  }
+                  console.log("AFTER CLICK URL:", safe.toString());
+                  console.log("AFTER CLICK SAMPLE:", JSON.stringify(j?.data ?? j).slice(0, 400));
+                }
+
                 if (url.includes("channels") && !url.includes("/epg")) {
                   for (const g of j?.data || []) {
                     const list = Array.isArray(g?.channels) ? g.channels : (g?.chlId ? [g] : []);
@@ -104,13 +112,36 @@ jobs:
               await page.waitForTimeout(800);
             }
 
+            if (probeProgram) {
+              const titles = [];
+              for (const row of epgRows) {
+                const list = row.ptList || row.programs || row.epgList || row.programList || [];
+                for (const p of list) {
+                  if (p?.prgTitle) titles.push(p.prgTitle);
+                  if (titles.length >= 25) break;
+                }
+                if (titles.length >= 25) break;
+              }
+              captureAfterClick = true;
+              for (const t of titles) {
+                const loc = page.getByText(t, { exact: false }).first();
+                if (await loc.isVisible().catch(() => false)) {
+                  console.log("CLICK PROGRAM:", t);
+                  await loc.click({ timeout: 2000 }).catch(() => {});
+                  await page.waitForTimeout(2500);
+                  break;
+                }
+              }
+              captureAfterClick = false;
+            }
+
             await context.close();
             console.log(`Pasada ${label} -> canales:`, channelsMap.size, "| filas EPG:", epgRows.length);
           }
 
-          await collectPass({ label: "ES (es)", forceCountry: "ES", forceLang: "es" });
-          await collectPass({ label: "ES (en)", forceCountry: "ES", forceLang: "en" });
-          await collectPass({ label: "por defecto", forceCountry: "", forceLang: "" });
+          await collectPass({ label: "ES (es)", forceCountry: "ES", forceLang: "es", probeProgram: true });
+          await collectPass({ label: "ES (en)", forceCountry: "ES", forceLang: "en", probeProgram: false });
+          await collectPass({ label: "por defecto", forceCountry: "", forceLang: "", probeProgram: false });
 
           await browser.close();
 
@@ -150,7 +181,6 @@ jobs:
           const seen = new Set();
           const programs = [];
           let withDesc = 0;
-          let loggedMissingSample = false;
 
           for (const row of epgRows) {
             const chId = String(row.chlId ?? row.channelId ?? row.id ?? "");
@@ -166,14 +196,7 @@ jobs:
               seen.add(key);
 
               const desc = pickDesc(p);
-              if (desc) {
-                withDesc++;
-              } else if (!loggedMissingSample) {
-                loggedMissingSample = true;
-                console.log("Claves de programa sin descripción:", Object.keys(p).join(", "));
-                console.log("Muestra sin descripción:", JSON.stringify(p).slice(0, 350));
-              }
-
+              if (desc) withDesc++;
               programs.push({ targetCh, start: fmt(startMs), stop: fmt(stopMs), title, desc });
             }
           }
