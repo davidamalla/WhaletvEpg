@@ -34,7 +34,7 @@ jobs:
 
           const base = "https://" + ["rlaxx", "zeasn", "tv"].join(".");
           const web = "https://" + ["watch", "whaletvplus", "com"].join(".");
-          const cdn = "https://d3b6luslimvglo.cloudfront.net/images/79/rlaxximages/channels-rescaled";
+          const cdn = "https://cloudfront.net";
           const cacheFile = "desc-cache.json";
           let cache = { byId: {}, byTitle: {} };
           try {
