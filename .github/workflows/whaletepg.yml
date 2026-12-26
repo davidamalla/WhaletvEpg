@@ -34,25 +34,20 @@ jobs:
 
           const base = "https://" + ["rlaxx", "zeasn", "tv"].join(".");
           const web = "https://" + ["watch", "whaletvplus", "com"].join(".");
-
           const cacheFile = "desc-cache.json";
           let cache = { byId: {}, byTitle: {} };
           try {
             if (fs.existsSync(cacheFile)) {
-              const parsed = JSON.parse(fs.readFileSync(cacheFile, "utf8"));
-              cache = {
-                byId: parsed?.byId && typeof parsed.byId === "object" ? parsed.byId : {},
-                byTitle: parsed?.byTitle && typeof parsed.byTitle === "object" ? parsed.byTitle : {}
-              };
+              const p = JSON.parse(fs.readFileSync(cacheFile, "utf8"));
+              cache = { byId: p?.byId || {}, byTitle: p?.byTitle || {} };
             }
           } catch {}
 
-          const normTitle = (s = "") => String(s).trim().toLowerCase().replace(/\s+/g, " ");
-
+          const norm = (s = "") => String(s).trim().toLowerCase().replace(/\s+/g, " ");
           const browser = await chromium.launch({ headless: true });
           const channelsMap = new Map();
-          const currentById = new Map();
-          const currentByTitle = new Map();
+          const curById = new Map();
+          const curByTitle = new Map();
           const epgRows = [];
 
           async function collectPass({ label, forceCountry, forceLang }) {
@@ -89,39 +84,32 @@ jobs:
                       if (!c?.chlId) continue;
                       const id = String(c.chlId);
                       const prev = channelsMap.get(id);
-                      if (!prev) {
-                        channelsMap.set(id, c);
-                      } else {
-                        channelsMap.set(id, {
-                          ...c,
-                          ...prev,
-                          description: prev.description || c.description || "",
-                          currentProgram: prev.currentProgram || c.currentProgram || null
-                        });
-                      }
+                      channelsMap.set(id, prev ? {
+                        ...c,
+                        ...prev,
+                        description: prev.description || c.description || "",
+                        currentProgram: prev.currentProgram || c.currentProgram || null
+                      } : c);
 
                       const cur = c.currentProgram;
-                      if (cur && typeof cur === "object") {
-                        const d = typeof cur.prgDesc === "string" ? cur.prgDesc.trim() : "";
-                        if (d) {
-                          if (cur.id != null) {
-                            const pid = String(cur.id);
-                            if (!currentById.has(pid)) currentById.set(pid, d);
-                            if (!cache.byId[pid]) cache.byId[pid] = d;
-                          }
-                          const nt = normTitle(cur.prgTitle ?? cur.title ?? "");
-                          if (nt) {
-                            if (!currentByTitle.has(nt)) currentByTitle.set(nt, d);
-                            if (!cache.byTitle[nt]) cache.byTitle[nt] = d;
-                          }
+                      const d = typeof cur?.prgDesc === "string" ? cur.prgDesc.trim() : "";
+                      if (d) {
+                        if (cur.id != null) {
+                          const pid = String(cur.id);
+                          if (!curById.has(pid)) curById.set(pid, d);
+                          if (!cache.byId[pid]) cache.byId[pid] = d;
+                        }
+                        const nt = norm(cur.prgTitle ?? cur.title ?? "");
+                        if (nt) {
+                          if (!curByTitle.has(nt)) curByTitle.set(nt, d);
+                          if (!cache.byTitle[nt]) cache.byTitle[nt] = d;
                         }
                       }
                     }
                   }
                 }
                 if (url.includes("/epg") && !url.includes("/detail")) {
-                  const items = Array.isArray(j?.data) ? j.data : [];
-                  for (const row of items) epgRows.push(row);
+                  for (const row of Array.isArray(j?.data) ? j.data : []) epgRows.push(row);
                 }
               } catch {}
             });
@@ -144,60 +132,33 @@ jobs:
           await collectPass({ label: "ES (es)", forceCountry: "ES", forceLang: "es" });
           await collectPass({ label: "ES (en)", forceCountry: "ES", forceLang: "en" });
           await collectPass({ label: "por defecto", forceCountry: "", forceLang: "" });
-
           await browser.close();
 
           const channels = [...channelsMap.values()];
           const esc = (s = "") =>
-            String(s)
-              .replace(/&/g, "&amp;")
-              .replace(/</g, "&lt;")
-              .replace(/>/g, "&gt;")
-              .replace(/"/g, "&quot;");
-          const endTag = (name) => "\x3c/" + name + ">";
-          const wrapTag = (name, text) => "<" + name + ">" + esc(text) + endTag(name);
-
-          const toEpochMs = (v) => {
+            String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+          const toMs = (v) => {
             const n = Number(v);
-            if (!Number.isFinite(n) || n <= 0) return NaN;
-            return n < 1e12 ? n * 1000 : n;
+            return Number.isFinite(n) && n > 0 ? (n < 1e12 ? n * 1000 : n) : NaN;
           };
-
           const fmt = (ms) => new Date(ms).toISOString().replace(/[-:T]/g, "").slice(0, 14) + " +0000";
-
-          const pickDesc = (obj) => {
-            if (!obj || typeof obj !== "object") return "";
-            const candidates = [
-              obj.prgDesc,
-              obj.prgDescription,
-              obj.desc,
-              obj.description,
-              obj.synopsis,
-              obj.summary,
-              obj.shortDesc,
-              obj.prgSummary,
-              obj.prgSubTitle
-            ];
-            for (const val of candidates) {
-              if (typeof val === "string" && val.trim()) return val.trim();
+          const pickDesc = (o) => {
+            for (const k of ["prgDesc", "prgDescription", "desc", "description", "synopsis", "summary"]) {
+              if (typeof o?.[k] === "string" && o[k].trim()) return o[k].trim();
             }
             return "";
           };
 
           const seen = new Set();
           const programs = [];
-          let fromProgram = 0;
-          let fromCurrent = 0;
-          let fromCache = 0;
-          let fromChannel = 0;
+          let fromProgram = 0, fromCurrent = 0, fromCache = 0, fromChannel = 0;
 
           for (const row of epgRows) {
             const rowChId = String(row.chlId ?? row.channelId ?? row.id ?? "");
-            const list = row.ptList || row.programs || row.epgList || row.programList || [];
-            for (const p of list) {
+            for (const p of row.ptList || row.programs || row.epgList || row.programList || []) {
               const targetCh = String(p.chlId ?? rowChId ?? p.prgchId ?? p.channelId ?? "");
-              const startMs = toEpochMs(p.prgStm ?? p.startTime ?? p.start);
-              const stopMs = toEpochMs(p.prgEtm ?? p.endTime ?? p.stop ?? p.end);
+              const startMs = toMs(p.prgStm ?? p.startTime ?? p.start);
+              const stopMs = toMs(p.prgEtm ?? p.endTime ?? p.stop ?? p.end);
               const title = String(p.prgTitle ?? p.title ?? p.name ?? "").trim();
               if (!targetCh || !Number.isFinite(startMs) || !Number.isFinite(stopMs) || !title) continue;
               const key = `${targetCh}|${startMs}|${stopMs}`;
@@ -205,40 +166,51 @@ jobs:
               seen.add(key);
 
               const pid = p.id != null ? String(p.id) : "";
-              const nt = normTitle(title);
+              const nt = norm(title);
               let desc = pickDesc(p);
-
-              if (desc) {
-                fromProgram++;
-              } else if (pid && currentById.has(pid)) {
-                desc = currentById.get(pid);
-                fromCurrent++;
-              } else if (nt && currentByTitle.has(nt)) {
-                desc = currentByTitle.get(nt);
-                fromCurrent++;
-              } else if (pid && cache.byId[pid]) {
-                desc = cache.byId[pid];
-                fromCache++;
-              } else if (nt && cache.byTitle[nt]) {
-                desc = cache.byTitle[nt];
-                fromCache++;
-              } else {
+              if (desc) fromProgram++;
+              else if (pid && curById.has(pid)) { desc = curById.get(pid); fromCurrent++; }
+              else if (nt && curByTitle.has(nt)) { desc = curByTitle.get(nt); fromCurrent++; }
+              else if (pid && cache.byId[pid]) { desc = cache.byId[pid]; fromCache++; }
+              else if (nt && cache.byTitle[nt]) { desc = cache.byTitle[nt]; fromCache++; }
+              else {
                 const ch = channelsMap.get(targetCh) || channelsMap.get(rowChId);
                 if (typeof ch?.description === "string" && ch.description.trim()) {
                   desc = ch.description.trim();
                   fromChannel++;
                 }
               }
-
               programs.push({ targetCh, start: fmt(startMs), stop: fmt(stopMs), title, desc });
             }
           }
 
           const xml = ['<?xml version="1.0" encoding="UTF-8"?>', "<tv>"];
           for (const c of channels) {
-            const id = String(c.chlId);
-            const name = (c.chlName || c.name || "").trim();
-            xml.push(`  <channel id="${esc(id)}">${wrapTag("display-name", name)}${endTag("channel")}`);
+            xml.push(`  <channel id="${esc(c.chlId)}"><display-name>${esc((c.chlName || c.name || "").trim())}</display-name></channel>`);
           }
           for (const p of programs) {
             xml.push(`  <programme start="${p.start}" stop="${p.stop}" channel="${esc(p.targetCh)}">`);
+            xml.push(`    <title>${esc(p.title)}</title>`);
+            if (p.desc) xml.push(`    <desc>${esc(p.desc)}</desc>`);
+            xml.push("  </programme>");
+          }
+          xml.push("</tv>");
+
+          const withDesc = fromProgram + fromCurrent + fromCache + fromChannel;
+          console.log(`TOTAL -> Canales: ${channels.length} | Programas: ${programs.length} | Con descripción: ${withDesc} (evento: ${fromProgram}, actual: ${fromCurrent}, cache: ${fromCache}, canal: ${fromChannel})`);
+          fs.writeFileSync(cacheFile, JSON.stringify(cache));
+          const out = xml.join("\n");
+          fs.writeFileSync("whaletv.xml", out);
+          fs.writeFileSync("whaletv.xml.gz", zlib.gzipSync(out));
+          EOF
+
+      - name: Limpiar paquetes temporales
+        if: always()
+        run: rm -rf node_modules package.json package-lock.json
+
+      - name: Subir whaletv.xml
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@https://github.com"
+          git add whaletv.xml whaletv.xml.gz desc-cache.json
+          git diff --cached --quiet || (git commit -m "Actualizar EPG Whale TV+" && git push)
