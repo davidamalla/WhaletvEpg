@@ -80,7 +80,7 @@ jobs:
                 res.status() === 200 &&
                 !url.includes("/ui-icons/") &&
                 !url.includes("cookielaw.org") &&
-                !url.includes("https://whaletvplus.com") &&
+                !url.includes("/icons/") &&
                 seenMediaImgs.size < 12
               ) {
                 if (!seenMediaImgs.has(url)) {
@@ -219,3 +219,4 @@ jobs:
           EOF
 
       - name: Limpiar paquetes temporales
+        if: always()
