@@ -154,6 +154,8 @@ jobs:
               .replace(/</g, "&lt;")
               .replace(/>/g, "&gt;")
               .replace(/"/g, "&quot;");
+          const endTag = (name) => "\x3c/" + name + ">";
+          const wrapTag = (name, text) => "<" + name + ">" + esc(text) + endTag(name);
 
           const toEpochMs = (v) => {
             const n = Number(v);
@@ -236,9 +238,7 @@ jobs:
           for (const c of channels) {
             const id = String(c.chlId);
             const name = (c.chlName || c.name || "").trim();
-            xml.push(`  <channel id="${esc(id)}"><display-name>${esc(name)}</display-name></channel>`);
+            xml.push(`  <channel id="${esc(id)}">${wrapTag("display-name", name)}${endTag("channel")}`);
           }
           for (const p of programs) {
             xml.push(`  <programme start="${p.start}" stop="${p.stop}" channel="${esc(p.targetCh)}">`);
-            xml.push(`    <title>${esc(p.title)}</title>`);
-            if (p.desc) xml.push(`    <desc>${esc(p.desc)}</desc>`);
