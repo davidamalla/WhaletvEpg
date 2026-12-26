@@ -49,6 +49,7 @@ jobs:
           const curById = new Map();
           const curByTitle = new Map();
           const epgRows = [];
+          const seenImgUrls = new Set();
 
           async function collectPass({ label, forceCountry, forceLang }) {
             const context = await browser.newContext({
@@ -74,6 +75,12 @@ jobs:
 
             page.on("response", async (res) => {
               const url = res.url();
+              if (res.request().resourceType() === "image" && res.status() === 200 && seenImgUrls.size < 8) {
+                if (!seenImgUrls.has(url)) {
+                  seenImgUrls.add(url);
+                  console.log("PROG IMG REQ:", url);
+                }
+              }
               if (!url.includes(base) || res.status() !== 200) return;
               try {
                 const j = await res.json();
@@ -135,6 +142,12 @@ jobs:
           await browser.close();
 
           const channels = [...channelsMap.values()];
+          const sampleCh = channels.find((c) => c?.imageIdentifier || c?.currentProgram?.prgOriginalId);
+          if (sampleCh) {
+            console.log("SAMPLE imageIdentifier:", JSON.stringify(sampleCh.imageIdentifier));
+            console.log("SAMPLE prgOriginalId:", JSON.stringify(sampleCh.currentProgram?.prgOriginalId));
+          }
+
           const esc = (s = "") =>
             String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
           const toMs = (v) => {
@@ -201,16 +214,3 @@ jobs:
           fs.writeFileSync(cacheFile, JSON.stringify(cache));
           const out = xml.join("\n");
           fs.writeFileSync("whaletv.xml", out);
-          fs.writeFileSync("whaletv.xml.gz", zlib.gzipSync(out));
-          EOF
-
-      - name: Limpiar paquetes temporales
-        if: always()
-        run: rm -rf node_modules package.json package-lock.json
-
-      - name: Subir whaletv.xml
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@https://github.com"
-          git add whaletv.xml whaletv.xml.gz desc-cache.json
-          git diff --cached --quiet || (git commit -m "Actualizar EPG Whale TV+" && git push)
