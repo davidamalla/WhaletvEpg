@@ -25,7 +25,7 @@ jobs:
           npm install --no-save playwright-core
           npx playwright-core install chromium
 
-      - name: Generar whaletv.xml con caché de descripciones
+      - name: Generar whaletv.xml capturando detalles firmados
         run: |
           node --input-type=module <<'EOF'
           import fs from "node:fs";
@@ -46,14 +46,33 @@ jobs:
           const browser = await chromium.launch({ headless: true });
           const channelsMap = new Map();
           const epgRows = [];
+          let sampleDetailLog = "";
 
-          async function collectPass({ label, forceCountry, forceLang, captureDetails }) {
+          async function collectPass({ label, forceCountry, forceLang, fetchDetails }) {
             const context = await browser.newContext({
               viewport: { width: 1920, height: 1080 },
               locale: forceLang === "es" ? "es-ES" : "en-US",
               timezoneId: forceLang === "es" ? "Europe/Madrid" : "America/New_York"
             });
             const page = await context.newPage();
+
+            await page.addInitScript(() => {
+              const origOpen = XMLHttpRequest.prototype.open;
+              const origSet = XMLHttpRequest.prototype.setRequestHeader;
+              window.__apiClient = { headers: {} };
+              XMLHttpRequest.prototype.open = function (method, url, ...rest) {
+                this.__url = String(url || "");
+                this.__hdrs = {};
+                return origOpen.call(this, method, url, ...rest);
+              };
+              XMLHttpRequest.prototype.setRequestHeader = function (k, v) {
+                if (this.__hdrs) this.__hdrs[k.toLowerCase()] = v;
+                if (this.__url && this.__url.includes("/livetv/api/")) {
+                  window.__apiClient.headers = { ...window.__apiClient.headers, ...this.__hdrs };
+                }
+                return origSet.call(this, k, v);
+              };
+            });
 
             if (forceCountry) {
               await page.route(`**/${["rlaxx", "zeasn", "tv"].join(".")}/**`, async (route) => {
@@ -71,7 +90,12 @@ jobs:
 
             page.on("response", async (res) => {
               const url = res.url();
-              if (!url.includes(base) || res.status() !== 200) return;
+              if (!url.includes(base)) return;
+              if (url.includes("/detail") && !sampleDetailLog) {
+                const txt = await res.text().catch(() => "");
+                sampleDetailLog = `${res.status()} ${url.split("?")[0]} -> ${txt.slice(0, 180)}`;
+              }
+              if (res.status() !== 200) return;
               try {
                 const j = await res.json();
                 if (url.includes("channels") && !url.includes("/epg")) {
@@ -106,30 +130,26 @@ jobs:
               await page.waitForTimeout(800);
             }
 
-            if (captureDetails) {
-              const missingIds = [];
-              for (const row of epgRows) {
-                for (const p of row.ptList || row.programs || row.epgList || []) {
-                  const id = p.prgchId ? String(p.prgchId) : "";
-                  if (id && !descCache[id] && !missingIds.includes(id)) {
-                    missingIds.push(id);
-                  }
+            if (fetchDetails) {
+              const bundleInfo = await page.evaluate(async () => {
+                const scripts = [...document.querySelectorAll("script[src]")].map((s) => s.src);
+                for (const src of scripts) {
+                  try {
+                    const code = await fetch(src).then((r) => r.text());
+                    const idx = code.indexOf("epg/detail");
+                    if (idx !== -1) {
+                      return {
+                        src,
+                        snippet: code.slice(Math.max(0, idx - 260), idx + 220)
+                      };
+                    }
+                  } catch {}
                 }
-              }
-              const toFetch = missingIds.slice(0, 250);
-              if (toFetch.length > 0) {
-                await page.evaluate(async ({ base, ids }) => {
-                  const batchSize = 8;
-                  for (let i = 0; i < ids.length; i += batchSize) {
-                    const batch = ids.slice(i, i + batchSize);
-                    await Promise.all(
-                      batch.map((id) =>
-                        fetch(`${base}/livetv/api/device/v2/browser/epg/detail/${id}`).catch(() => {})
-                      )
-                    );
-                  }
-                }, { base, ids: toFetch }).catch(() => {});
-                await page.waitForTimeout(1000);
+                return null;
+              }).catch(() => null);
+
+              if (bundleInfo) {
+                console.log("Fragmento JS epg/detail:", bundleInfo.snippet);
               }
             }
 
@@ -137,11 +157,15 @@ jobs:
             console.log(`Pasada ${label} -> canales:`, channelsMap.size, "| filas EPG:", epgRows.length, "| caché desc:", Object.keys(descCache).length);
           }
 
-          await collectPass({ label: "ES (es)", forceCountry: "ES", forceLang: "es", captureDetails: true });
-          await collectPass({ label: "ES (en)", forceCountry: "ES", forceLang: "en", captureDetails: false });
-          await collectPass({ label: "por defecto", forceCountry: "", forceLang: "", captureDetails: false });
+          await collectPass({ label: "ES (es)", forceCountry: "ES", forceLang: "es", fetchDetails: true });
+          await collectPass({ label: "ES (en)", forceCountry: "ES", forceLang: "en", fetchDetails: false });
+          await collectPass({ label: "por defecto", forceCountry: "", forceLang: "", fetchDetails: false });
 
           await browser.close();
+
+          if (sampleDetailLog) {
+            console.log("Muestra detalle:", sampleDetailLog);
+          }
 
           const channels = [...channelsMap.values()];
           const esc = (s = "") =>
@@ -209,6 +233,3 @@ jobs:
       - name: Subir whaletv.xml y caché
         run: |
           git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@localhost"
-          git add whaletv.xml whaletv.xml.gz desc-cache.json
-          git diff --cached --quiet || (git commit -m "Actualizar EPG Whale TV+" && git push)
