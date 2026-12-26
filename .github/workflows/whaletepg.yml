@@ -115,6 +115,12 @@ jobs:
           await browser.close();
 
           const channels = [...channelsMap.values()];
+          const sampleWithCurrent = channels.find((c) => c?.currentProgram);
+          console.log(
+            "CURRENT_PROGRAM SAMPLE:",
+            sampleWithCurrent ? JSON.stringify(sampleWithCurrent.currentProgram).slice(0, 450) : "ninguno"
+          );
+
           const esc = (s = "") =>
             String(s)
               .replace(/&/g, "&amp;")
