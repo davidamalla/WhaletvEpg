@@ -118,8 +118,28 @@ jobs:
 
           const fmt = (ms) => new Date(ms).toISOString().replace(/[-:T]/g, "").slice(0, 14) + " +0000";
 
+          const pickDesc = (p) => {
+            const candidates = [
+              p.prgDesc,
+              p.desc,
+              p.description,
+              p.synopsis,
+              p.summary,
+              p.shortDesc,
+              p.prgSummary,
+              p.prgSubTitle
+            ];
+            for (const val of candidates) {
+              if (typeof val === "string" && val.trim()) return val.trim();
+            }
+            return "";
+          };
+
           const seen = new Set();
           const programs = [];
+          let withDesc = 0;
+          let loggedMissingSample = false;
+
           for (const row of epgRows) {
             const chId = String(row.chlId ?? row.channelId ?? row.id ?? "");
             const list = row.ptList || row.programs || row.epgList || row.programList || [];
@@ -132,7 +152,16 @@ jobs:
               const key = `${targetCh}|${startMs}|${stopMs}`;
               if (seen.has(key)) continue;
               seen.add(key);
-              const desc = p.prgDesc || p.desc || p.description || "";
+
+              const desc = pickDesc(p);
+              if (desc) {
+                withDesc++;
+              } else if (!loggedMissingSample) {
+                loggedMissingSample = true;
+                console.log("Claves de programa sin descripción:", Object.keys(p).join(", "));
+                console.log("Muestra sin descripción:", JSON.stringify(p).slice(0, 350));
+              }
+
               programs.push({ targetCh, start: fmt(startMs), stop: fmt(stopMs), title, desc });
             }
           }
@@ -151,7 +180,7 @@ jobs:
           }
           xml.push(`</tv>`);
 
-          console.log("TOTAL -> Canales:", channels.length, "| Programas:", programs.length);
+          console.log("TOTAL -> Canales:", channels.length, "| Programas:", programs.length, "| Con descripción:", withDesc);
           const out = xml.join("\n");
           fs.writeFileSync("whaletv.xml", out);
           fs.writeFileSync("whaletv.xml.gz", zlib.gzipSync(out));
