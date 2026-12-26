@@ -25,7 +25,7 @@ jobs:
           npm install --no-save playwright-core
           npx playwright-core install chromium
 
-      - name: Generar whaletv.xml capturando detalles firmados
+      - name: Generar whaletv.xml y capturar descripciones reales
         run: |
           node --input-type=module <<'EOF'
           import fs from "node:fs";
@@ -46,33 +46,15 @@ jobs:
           const browser = await chromium.launch({ headless: true });
           const channelsMap = new Map();
           const epgRows = [];
-          let sampleDetailLog = "";
+          const seenDetailUrls = [];
 
-          async function collectPass({ label, forceCountry, forceLang, fetchDetails }) {
+          async function collectPass({ label, forceCountry, forceLang, clickPrograms }) {
             const context = await browser.newContext({
               viewport: { width: 1920, height: 1080 },
               locale: forceLang === "es" ? "es-ES" : "en-US",
               timezoneId: forceLang === "es" ? "Europe/Madrid" : "America/New_York"
             });
             const page = await context.newPage();
-
-            await page.addInitScript(() => {
-              const origOpen = XMLHttpRequest.prototype.open;
-              const origSet = XMLHttpRequest.prototype.setRequestHeader;
-              window.__apiClient = { headers: {} };
-              XMLHttpRequest.prototype.open = function (method, url, ...rest) {
-                this.__url = String(url || "");
-                this.__hdrs = {};
-                return origOpen.call(this, method, url, ...rest);
-              };
-              XMLHttpRequest.prototype.setRequestHeader = function (k, v) {
-                if (this.__hdrs) this.__hdrs[k.toLowerCase()] = v;
-                if (this.__url && this.__url.includes("/livetv/api/")) {
-                  window.__apiClient.headers = { ...window.__apiClient.headers, ...this.__hdrs };
-                }
-                return origSet.call(this, k, v);
-              };
-            });
 
             if (forceCountry) {
               await page.route(`**/${["rlaxx", "zeasn", "tv"].join(".")}/**`, async (route) => {
@@ -90,12 +72,7 @@ jobs:
 
             page.on("response", async (res) => {
               const url = res.url();
-              if (!url.includes(base)) return;
-              if (url.includes("/detail") && !sampleDetailLog) {
-                const txt = await res.text().catch(() => "");
-                sampleDetailLog = `${res.status()} ${url.split("?")[0]} -> ${txt.slice(0, 180)}`;
-              }
-              if (res.status() !== 200) return;
+              if (!url.includes(base) || res.status() !== 200) return;
               try {
                 const j = await res.json();
                 if (url.includes("channels") && !url.includes("/epg")) {
@@ -110,10 +87,11 @@ jobs:
                   const items = Array.isArray(j?.data) ? j.data : [];
                   for (const row of items) epgRows.push(row);
                 }
-                if (url.includes("/detail") && j?.data) {
-                  const d = j.data;
-                  const id = String(d.prgchId ?? d.id ?? url.split("/").pop().split("?")[0]);
-                  const text = d.prgDesc || d.desc || d.description || d.synopsis || "";
+                if (url.includes("detail") && j?.data) {
+                  if (seenDetailUrls.length < 3) seenDetailUrls.push(url.split("?")[0]);
+                  const d = Array.isArray(j.data) ? j.data[0] : j.data;
+                  const id = String(d?.prgchId ?? d?.id ?? url.split("/").pop().split("?")[0]);
+                  const text = d?.prgDesc || d?.desc || d?.description || d?.synopsis || "";
                   if (id && text) descCache[id] = text;
                 }
               } catch {}
@@ -130,26 +108,22 @@ jobs:
               await page.waitForTimeout(800);
             }
 
-            if (fetchDetails) {
-              const bundleInfo = await page.evaluate(async () => {
-                const scripts = [...document.querySelectorAll("script[src]")].map((s) => s.src);
-                for (const src of scripts) {
-                  try {
-                    const code = await fetch(src).then((r) => r.text());
-                    const idx = code.indexOf("epg/detail");
-                    if (idx !== -1) {
-                      return {
-                        src,
-                        snippet: code.slice(Math.max(0, idx - 260), idx + 220)
-                      };
-                    }
-                  } catch {}
+            if (clickPrograms) {
+              const firstTitles = [];
+              for (const row of epgRows) {
+                for (const p of row.ptList || row.programs || row.epgList || []) {
+                  if (p.prgTitle && firstTitles.length < 15 && !firstTitles.includes(p.prgTitle)) {
+                    firstTitles.push(p.prgTitle);
+                  }
                 }
-                return null;
-              }).catch(() => null);
-
-              if (bundleInfo) {
-                console.log("Fragmento JS epg/detail:", bundleInfo.snippet);
+              }
+              for (const title of firstTitles) {
+                const loc = page.getByText(title, { exact: true }).first();
+                if (await loc.isVisible({ timeout: 400 }).catch(() => false)) {
+                  await loc.click({ timeout: 1200 }).catch(() => {});
+                  await page.waitForTimeout(700);
+                  await page.keyboard.press("Escape").catch(() => {});
+                }
               }
             }
 
@@ -157,15 +131,13 @@ jobs:
             console.log(`Pasada ${label} -> canales:`, channelsMap.size, "| filas EPG:", epgRows.length, "| caché desc:", Object.keys(descCache).length);
           }
 
-          await collectPass({ label: "ES (es)", forceCountry: "ES", forceLang: "es", fetchDetails: true });
-          await collectPass({ label: "ES (en)", forceCountry: "ES", forceLang: "en", fetchDetails: false });
-          await collectPass({ label: "por defecto", forceCountry: "", forceLang: "", fetchDetails: false });
+          await collectPass({ label: "ES (es)", forceCountry: "ES", forceLang: "es", clickPrograms: true });
+          await collectPass({ label: "ES (en)", forceCountry: "ES", forceLang: "en", clickPrograms: false });
+          await collectPass({ label: "por defecto", forceCountry: "", forceLang: "", clickPrograms: false });
 
           await browser.close();
 
-          if (sampleDetailLog) {
-            console.log("Muestra detalle:", sampleDetailLog);
-          }
+          console.log("URLs de detalle vistas:", seenDetailUrls);
 
           const channels = [...channelsMap.values()];
           const esc = (s = "") =>
@@ -233,3 +205,6 @@ jobs:
       - name: Subir whaletv.xml y caché
         run: |
           git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@localhost"
+          git add whaletv.xml whaletv.xml.gz desc-cache.json
+          git diff --cached --quiet || (git commit -m "Actualizar EPG Whale TV+" && git push)
