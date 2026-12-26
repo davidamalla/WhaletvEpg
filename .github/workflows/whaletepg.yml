@@ -127,8 +127,17 @@ jobs:
                 const loc = page.getByText(t, { exact: false }).first();
                 if (await loc.isVisible().catch(() => false)) {
                   console.log("CLICK PROGRAM:", t);
+                  await loc.hover({ timeout: 2000 }).catch(() => {});
+                  await page.waitForTimeout(1000);
                   await loc.click({ timeout: 2000 }).catch(() => {});
-                  await page.waitForTimeout(2500);
+                  await page.waitForTimeout(1500);
+                  await loc.dblclick({ timeout: 2000 }).catch(() => {});
+                  await page.waitForTimeout(1500);
+                  const panelText = await page
+                    .locator("[role='dialog'], .modal, [class*='detail'], [class*='info'], [class*='desc']")
+                    .allInnerTexts()
+                    .catch(() => []);
+                  console.log("PANEL TEXT:", panelText.join(" | ").replace(/\s+/g, " ").slice(0, 350));
                   break;
                 }
               }
@@ -146,6 +155,11 @@ jobs:
           await browser.close();
 
           const channels = [...channelsMap.values()];
+          if (channels.length > 0) {
+            console.log("CHANNEL KEYS:", Object.keys(channels[0]).join(", "));
+            console.log("CHANNEL SAMPLE:", JSON.stringify(channels[0]).slice(0, 350));
+          }
+
           const esc = (s = "") =>
             String(s)
               .replace(/&/g, "&amp;")
@@ -228,6 +242,3 @@ jobs:
       - name: Subir whaletv.xml
         run: |
           git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@https://github.com"
-          git add whaletv.xml whaletv.xml.gz
-          git diff --cached --quiet || (git commit -m "Actualizar EPG Whale TV+" && git push)
