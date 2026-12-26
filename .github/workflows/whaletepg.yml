@@ -24,6 +24,7 @@ jobs:
         run: |
           npm install --no-save playwright-core
           npx playwright-core install chromium
+
       - name: Generar whaletv.xml solo de Whale TV+
         run: |
           node --input-type=module <<'EOF'
@@ -32,6 +33,7 @@ jobs:
           import { chromium } from "playwright-core";
           const base = "https://" + ["rlaxx", "zeasn", "tv"].join(".");
           const web = "https://" + ["watch", "whaletvplus", "com"].join(".");
+          const cdn = "https://cloudfront.net";
           const cacheFile = "desc-cache.json";
           let cache = { byId: {}, byTitle: {} };
           try {
@@ -41,12 +43,20 @@ jobs:
             }
           } catch {}
           const norm = (s = "") => String(s).trim().toLowerCase().replace(/\s+/g, " ");
+          const getSlug = (c) => (typeof c?.imageIdentifier === "string" ? c.imageIdentifier.trim() : "");
+          const getLogo = (c) => {
+            const s = getSlug(c);
+            return s ? `${cdn}/icon-white/${s}_white.png` : "";
+          };
+          const getPromo = (c) => {
+            const s = getSlug(c);
+            return s ? `${cdn}/promographic/${s}_promographic.jpg` : "";
+          };
           const browser = await chromium.launch({ headless: true });
           const channelsMap = new Map();
           const curById = new Map();
           const curByTitle = new Map();
           const epgRows = [];
-          const seenMediaImgs = new Set();
           async function collectPass({ label, forceCountry, forceLang }) {
             const context = await browser.newContext({
               viewport: { width: 1920, height: 1080 },
@@ -69,20 +79,6 @@ jobs:
             }
             page.on("response", async (res) => {
               const url = res.url();
-              if (
-                res.request().resourceType() === "image" &&
-                res.status() === 200 &&
-                !url.includes("/ui-icons/") &&
-                !url.includes("cookielaw.org") &&
-                !url.includes("/icons/") &&
-                !url.endsWith(".svg") &&
-                seenMediaImgs.size < 12
-              ) {
-                if (!seenMediaImgs.has(url)) {
-                  seenMediaImgs.add(url);
-                  console.log("MEDIA IMG:", url);
-                }
-              }
               if (!url.includes(base) || res.status() !== 200) return;
               try {
                 const j = await res.json();
@@ -96,6 +92,7 @@ jobs:
                       channelsMap.set(id, prev ? {
                         ...c,
                         ...prev,
+                        imageIdentifier: prev.imageIdentifier || c.imageIdentifier || "",
                         description: prev.description || c.description || "",
                         currentProgram: prev.currentProgram || c.currentProgram || null
                       } : c);
@@ -153,7 +150,7 @@ jobs:
           };
           const seen = new Set();
           const programs = [];
-          let fromProgram = 0, fromCurrent = 0, fromCache = 0, fromChannel = 0;
+          let fromProgram = 0, fromCurrent = 0, fromCache = 0, fromChannel = 0, withImg = 0;
           for (const row of epgRows) {
             const rowChId = String(row.chlId ?? row.channelId ?? row.id ?? "");
             for (const p of row.ptList || row.programs || row.epgList || row.programList || []) {
@@ -167,37 +164,38 @@ jobs:
               seen.add(key);
               const pid = p.id != null ? String(p.id) : "";
               const nt = norm(title);
+              const ch = channelsMap.get(targetCh) || channelsMap.get(rowChId);
               let desc = pickDesc(p);
               if (desc) fromProgram++;
               else if (pid && curById.has(pid)) { desc = curById.get(pid); fromCurrent++; }
               else if (nt && curByTitle.has(nt)) { desc = curByTitle.get(nt); fromCurrent++; }
               else if (pid && cache.byId[pid]) { desc = cache.byId[pid]; fromCache++; }
               else if (nt && cache.byTitle[nt]) { desc = cache.byTitle[nt]; fromCache++; }
-              else {
-                const ch = channelsMap.get(targetCh) || channelsMap.get(rowChId);
-                if (typeof ch?.description === "string" && ch.description.trim()) {
-                  desc = ch.description.trim();
-                  fromChannel++;
-                }
+              else if (typeof ch?.description === "string" && ch.description.trim()) {
+                desc = ch.description.trim();
+                fromChannel++;
               }
-              programs.push({ targetCh, start: fmt(startMs), stop: fmt(stopMs), title, desc });
+              const icon = getPromo(ch);
+              if (icon) withImg++;
+              programs.push({ targetCh, start: fmt(startMs), stop: fmt(stopMs), title, desc, icon });
             }
           }
           const xml = ['<?xml version="1.0" encoding="UTF-8"?>', "<tv>"];
+          let withLogo = 0;
           for (const c of channels) {
-            xml.push(`  <channel id="${esc(c.chlId)}"><display-name>${esc((c.chlName || c.name || "").trim())}</display-name></channel>`);
+            const logo = getLogo(c);
+            if (logo) withLogo++;
+            xml.push(`  <channel id="${esc(c.chlId)}">`);
+            xml.push(`    <display-name>${esc((c.chlName || c.name || "").trim())}</display-name>`);
+            if (logo) xml.push(`    <icon src="${esc(logo)}"/>`);
+            xml.push("  </channel>");
           }
           for (const p of programs) {
             xml.push(`  <programme start="${p.start}" stop="${p.stop}" channel="${esc(p.targetCh)}">`);
             xml.push(`    <title>${esc(p.title)}</title>`);
             if (p.desc) xml.push(`    <desc>${esc(p.desc)}</desc>`);
+            if (p.icon) xml.push(`    <icon src="${esc(p.icon)}"/>`);
             xml.push("  </programme>");
           }
           xml.push("</tv>");
           const withDesc = fromProgram + fromCurrent + fromCache + fromChannel;
-          console.log(`TOTAL -> Canales: ${channels.length} | Programas: ${programs.length} | Con descripción: ${withDesc} (evento: ${fromProgram}, actual: ${fromCurrent}, cache: ${fromCache}, canal: ${fromChannel})`);
-          fs.writeFileSync(cacheFile, JSON.stringify(cache));
-          const out = xml.join("\n");
-          fs.writeFileSync("whaletv.xml", out);
-          fs.writeFileSync("whaletv.xml.gz", zlib.gzipSync(out));
-          EOF
