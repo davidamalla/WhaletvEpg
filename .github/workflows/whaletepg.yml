@@ -38,11 +38,8 @@ jobs:
           const browser = await chromium.launch({ headless: true });
           const channelsMap = new Map();
           const epgRows = [];
-          const seenPaths = new Set();
-          let captureAfterClick = false;
-          let clickLogs = 0;
 
-          async function collectPass({ label, forceCountry, forceLang, probeProgram }) {
+          async function collectPass({ label, forceCountry, forceLang }) {
             const context = await browser.newContext({
               viewport: { width: 1920, height: 1080 },
               locale: forceLang === "es" ? "es-ES" : "en-US",
@@ -68,29 +65,24 @@ jobs:
               const url = res.url();
               if (!url.includes(base) || res.status() !== 200) return;
               try {
-                const u = new URL(url);
                 const j = await res.json();
-
-                if (!seenPaths.has(u.pathname)) {
-                  seenPaths.add(u.pathname);
-                  console.log("API PATH:", u.pathname);
-                }
-
-                if (captureAfterClick && clickLogs < 5) {
-                  clickLogs++;
-                  const safe = new URL(url);
-                  for (const k of ["apiToken", "token"]) {
-                    if (safe.searchParams.has(k)) safe.searchParams.set(k, "REDACTED");
-                  }
-                  console.log("AFTER CLICK URL:", safe.toString());
-                  console.log("AFTER CLICK SAMPLE:", JSON.stringify(j?.data ?? j).slice(0, 400));
-                }
-
                 if (url.includes("channels") && !url.includes("/epg")) {
                   for (const g of j?.data || []) {
                     const list = Array.isArray(g?.channels) ? g.channels : (g?.chlId ? [g] : []);
                     for (const c of list) {
-                      if (c?.chlId) channelsMap.set(String(c.chlId), c);
+                      if (!c?.chlId) continue;
+                      const id = String(c.chlId);
+                      const prev = channelsMap.get(id);
+                      if (!prev) {
+                        channelsMap.set(id, c);
+                      } else {
+                        channelsMap.set(id, {
+                          ...c,
+                          ...prev,
+                          description: prev.description || c.description || "",
+                          currentProgram: prev.currentProgram || c.currentProgram || null
+                        });
+                      }
                     }
                   }
                 }
@@ -112,54 +104,17 @@ jobs:
               await page.waitForTimeout(800);
             }
 
-            if (probeProgram) {
-              const titles = [];
-              for (const row of epgRows) {
-                const list = row.ptList || row.programs || row.epgList || row.programList || [];
-                for (const p of list) {
-                  if (p?.prgTitle) titles.push(p.prgTitle);
-                  if (titles.length >= 25) break;
-                }
-                if (titles.length >= 25) break;
-              }
-              captureAfterClick = true;
-              for (const t of titles) {
-                const loc = page.getByText(t, { exact: false }).first();
-                if (await loc.isVisible().catch(() => false)) {
-                  console.log("CLICK PROGRAM:", t);
-                  await loc.hover({ timeout: 2000 }).catch(() => {});
-                  await page.waitForTimeout(1000);
-                  await loc.click({ timeout: 2000 }).catch(() => {});
-                  await page.waitForTimeout(1500);
-                  await loc.dblclick({ timeout: 2000 }).catch(() => {});
-                  await page.waitForTimeout(1500);
-                  const panelText = await page
-                    .locator("[role='dialog'], .modal, [class*='detail'], [class*='info'], [class*='desc']")
-                    .allInnerTexts()
-                    .catch(() => []);
-                  console.log("PANEL TEXT:", panelText.join(" | ").replace(/\s+/g, " ").slice(0, 350));
-                  break;
-                }
-              }
-              captureAfterClick = false;
-            }
-
             await context.close();
             console.log(`Pasada ${label} -> canales:`, channelsMap.size, "| filas EPG:", epgRows.length);
           }
 
-          await collectPass({ label: "ES (es)", forceCountry: "ES", forceLang: "es", probeProgram: true });
-          await collectPass({ label: "ES (en)", forceCountry: "ES", forceLang: "en", probeProgram: false });
-          await collectPass({ label: "por defecto", forceCountry: "", forceLang: "", probeProgram: false });
+          await collectPass({ label: "ES (es)", forceCountry: "ES", forceLang: "es" });
+          await collectPass({ label: "ES (en)", forceCountry: "ES", forceLang: "en" });
+          await collectPass({ label: "por defecto", forceCountry: "", forceLang: "" });
 
           await browser.close();
 
           const channels = [...channelsMap.values()];
-          if (channels.length > 0) {
-            console.log("CHANNEL KEYS:", Object.keys(channels[0]).join(", "));
-            console.log("CHANNEL SAMPLE:", JSON.stringify(channels[0]).slice(0, 350));
-          }
-
           const esc = (s = "") =>
             String(s)
               .replace(/&/g, "&amp;")
@@ -175,16 +130,18 @@ jobs:
 
           const fmt = (ms) => new Date(ms).toISOString().replace(/[-:T]/g, "").slice(0, 14) + " +0000";
 
-          const pickDesc = (p) => {
+          const pickDesc = (obj) => {
+            if (!obj || typeof obj !== "object") return "";
             const candidates = [
-              p.prgDesc,
-              p.desc,
-              p.description,
-              p.synopsis,
-              p.summary,
-              p.shortDesc,
-              p.prgSummary,
-              p.prgSubTitle
+              obj.prgDesc,
+              obj.prgDescription,
+              obj.desc,
+              obj.description,
+              obj.synopsis,
+              obj.summary,
+              obj.shortDesc,
+              obj.prgSummary,
+              obj.prgSubTitle
             ];
             for (const val of candidates) {
               if (typeof val === "string" && val.trim()) return val.trim();
@@ -194,23 +151,50 @@ jobs:
 
           const seen = new Set();
           const programs = [];
-          let withDesc = 0;
+          let fromProgram = 0;
+          let fromCurrent = 0;
+          let fromChannel = 0;
 
           for (const row of epgRows) {
             const chId = String(row.chlId ?? row.channelId ?? row.id ?? "");
             const list = row.ptList || row.programs || row.epgList || row.programList || [];
             for (const p of list) {
-              const targetCh = String(p.chlId ?? p.channelId ?? chId);
+              const targetCh = String(p.prgchId ?? p.chlId ?? p.channelId ?? chId);
               const startMs = toEpochMs(p.prgStm ?? p.startTime ?? p.start);
               const stopMs = toEpochMs(p.prgEtm ?? p.endTime ?? p.stop ?? p.end);
-              const title = p.prgTitle ?? p.title ?? p.name ?? "";
+              const title = String(p.prgTitle ?? p.title ?? p.name ?? "").trim();
               if (!targetCh || !Number.isFinite(startMs) || !Number.isFinite(stopMs) || !title) continue;
               const key = `${targetCh}|${startMs}|${stopMs}`;
               if (seen.has(key)) continue;
               seen.add(key);
 
-              const desc = pickDesc(p);
-              if (desc) withDesc++;
+              const ch = channelsMap.get(targetCh);
+              const cur = ch?.currentProgram;
+              let desc = pickDesc(p);
+
+              if (desc) {
+                fromProgram++;
+              } else if (cur && typeof cur === "object") {
+                const curId = cur.id != null ? String(cur.id) : "";
+                const pId = p.id != null ? String(p.id) : "";
+                const curStart = toEpochMs(cur.prgStm ?? cur.startTime ?? cur.start);
+                const curTitle = String(cur.prgTitle ?? cur.title ?? cur.name ?? "").trim();
+                const matchesCurrent =
+                  (pId && curId && pId === curId) ||
+                  (Number.isFinite(curStart) && curStart === startMs) ||
+                  (curTitle && curTitle === title);
+                const curDesc = matchesCurrent ? pickDesc(cur) : "";
+                if (curDesc) {
+                  desc = curDesc;
+                  fromCurrent++;
+                }
+              }
+
+              if (!desc && typeof ch?.description === "string" && ch.description.trim()) {
+                desc = ch.description.trim();
+                fromChannel++;
+              }
+
               programs.push({ targetCh, start: fmt(startMs), stop: fmt(stopMs), title, desc });
             }
           }
@@ -229,7 +213,10 @@ jobs:
           }
           xml.push(`</tv>`);
 
-          console.log("TOTAL -> Canales:", channels.length, "| Programas:", programs.length, "| Con descripción:", withDesc);
+          const withDesc = fromProgram + fromCurrent + fromChannel;
+          console.log(
+            `TOTAL -> Canales: ${channels.length} | Programas: ${programs.length} | Con descripción: ${withDesc} (evento: ${fromProgram}, actual: ${fromCurrent}, canal: ${fromChannel})`
+          );
           const out = xml.join("\n");
           fs.writeFileSync("whaletv.xml", out);
           fs.writeFileSync("whaletv.xml.gz", zlib.gzipSync(out));
@@ -242,3 +229,6 @@ jobs:
       - name: Subir whaletv.xml
         run: |
           git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@https://github.com"
+          git add whaletv.xml whaletv.xml.gz
+          git diff --cached --quiet || (git commit -m "Actualizar EPG Whale TV+" && git push)
