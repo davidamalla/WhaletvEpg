@@ -927,10 +927,10 @@
     <desc>El caanal dedicado al fútbol, con momento legendarios de la Copa Mundial™, partidos en directo y documentales que revelan las historias, la pasión y la cultura del deporte rey.</desc>
     <icon src="https://d3b6luslimvglo.cloudfront.net/images/79/rlaxximages/channels-rescaled/promographic/fifaplus_promographic.jpg"/>
   </programme>
-  <programme start="20261226180400 +0000" stop="20261226185900 +0000" channel="999420644834214636">
-    <title>Crimen en Cámara</title>
-    <desc>El canal que investiga los grandes enigmas criminales de la historia a través de películas, series y documentales llenos de misterio y suspense. Desde asesinos en serie hasta mafias históricas, explora los casos más impactantes de todos los tiempos.</desc>
-    <icon src="https://d3b6luslimvglo.cloudfront.net/images/79/rlaxximages/channels-rescaled/promographic/crimenhistoria_promographic.jpg"/>
+  <programme start="20261227074712 +0000" stop="20261227081521 +0000" channel="999420644834214633">
+    <title>La Chance Perdida: Messi En Rusia 2018™</title>
+    <desc>El caanal dedicado al fútbol, con momento legendarios de la Copa Mundial™, partidos en directo y documentales que revelan las historias, la pasión y la cultura del deporte rey.</desc>
+    <icon src="https://d3b6luslimvglo.cloudfront.net/images/79/rlaxximages/channels-rescaled/promographic/fifaplus_promographic.jpg"/>
   </programme>
   <programme start="20261226185900 +0000" stop="20261226195400 +0000" channel="999420644834214636">
     <title>Crimen en Cámara</title>
@@ -939,7 +939,7 @@
   </programme>
   <programme start="20261226195400 +0000" stop="20261226204800 +0000" channel="999420644834214636">
     <title>Crimen en Cámara</title>
-    <desc>El canal que investiga los grandes enigmas criminales de la historia a través de películas, series y documentales llenos de misterio y suspense. Desde asesinos en serie hasta mafias históricas, explora los casos más impactantes de todos los tiempos.</desc>
+    <desc>Cómo los crímenes más mortales se resuelven gracias a los testigos que nunca mienten: las cámaras de seguridad</desc>
     <icon src="https://d3b6luslimvglo.cloudfront.net/images/79/rlaxximages/channels-rescaled/promographic/crimenhistoria_promographic.jpg"/>
   </programme>
   <programme start="20261226204800 +0000" stop="20261226214200 +0000" channel="999420644834214636">
@@ -1002,10 +1002,10 @@
     <desc>El canal que investiga los grandes enigmas criminales de la historia a través de películas, series y documentales llenos de misterio y suspense. Desde asesinos en serie hasta mafias históricas, explora los casos más impactantes de todos los tiempos.</desc>
     <icon src="https://d3b6luslimvglo.cloudfront.net/images/79/rlaxximages/channels-rescaled/promographic/crimenhistoria_promographic.jpg"/>
   </programme>
-  <programme start="20261226184955 +0000" stop="20261226192034 +0000" channel="1088385876566278493">
-    <title>Put Your Car On TV</title>
-    <desc>Where speed meets style, this channel explores every side of automotive culture from high-speed racing and iconic cars to road-trip adventures, engineering, and the stories behind the world's most remarkable machines.</desc>
-    <icon src="https://d3b6luslimvglo.cloudfront.net/images/79/rlaxximages/channels-rescaled/promographic/wedotvcars_promographic.jpg"/>
+  <programme start="20261227074400 +0000" stop="20261227083900 +0000" channel="999420644834214636">
+    <title>Crimen en Cámara</title>
+    <desc>El canal que investiga los grandes enigmas criminales de la historia a través de películas, series y documentales llenos de misterio y suspense. Desde asesinos en serie hasta mafias históricas, explora los casos más impactantes de todos los tiempos.</desc>
+    <icon src="https://d3b6luslimvglo.cloudfront.net/images/79/rlaxximages/channels-rescaled/promographic/crimenhistoria_promographic.jpg"/>
   </programme>
   <programme start="20261226192034 +0000" stop="20261226195202 +0000" channel="1088385876566278493">
     <title>4x4</title>
@@ -1014,7 +1014,7 @@
   </programme>
   <programme start="20261226195202 +0000" stop="20261226202157 +0000" channel="1088385876566278493">
     <title>4x4</title>
-    <desc>Where speed meets style, this channel explores every side of automotive culture from high-speed racing and iconic cars to road-trip adventures, engineering, and the stories behind the world's most remarkable machines.</desc>
+    <desc>Functional transporters offer high payload and lots of storage space, and the new Volkswagen Crafter is no exception. How does it fare in comparison to the iconic Mercedes Sprinter. Also - the nearly indestructible and also iconic Unimog by Mercedes.</desc>
     <icon src="https://d3b6luslimvglo.cloudfront.net/images/79/rlaxximages/channels-rescaled/promographic/wedotvcars_promographic.jpg"/>
   </programme>
   <programme start="20261226202157 +0000" stop="20261226205129 +0000" channel="1088385876566278493">
@@ -1134,6 +1134,11 @@
   </programme>
   <programme start="20261227072227 +0000" stop="20261227075118 +0000" channel="1088385876566278493">
     <title>Car History</title>
+    <desc>Where speed meets style, this channel explores every side of automotive culture from high-speed racing and iconic cars to road-trip adventures, engineering, and the stories behind the world's most remarkable machines.</desc>
+    <icon src="https://d3b6luslimvglo.cloudfront.net/images/79/rlaxximages/channels-rescaled/promographic/wedotvcars_promographic.jpg"/>
+  </programme>
+  <programme start="20261227075118 +0000" stop="20261227082010 +0000" channel="1088385876566278493">
+    <title>Supercars</title>
     <desc>Where speed meets style, this channel explores every side of automotive culture from high-speed racing and iconic cars to road-trip adventures, engineering, and the stories behind the world's most remarkable machines.</desc>
     <icon src="https://d3b6luslimvglo.cloudfront.net/images/79/rlaxximages/channels-rescaled/promographic/wedotvcars_promographic.jpg"/>
   </programme>
@@ -1357,10 +1362,10 @@
     <desc>wedotv amor: Piel Salvaje entrega un gran drama y emociones apasionadas, mientras Camila Espino enfrenta los altibajos del amor, la traición y los giros de la vida. Una telenovela audaz sobre la resiliencia y el deseo, que cautiva a los espectadores en cada episodio.</desc>
     <icon src="https://d3b6luslimvglo.cloudfront.net/images/79/rlaxximages/channels-rescaled/promographic/wedoamorpeleselvagem_promographic.jpg"/>
   </programme>
-  <programme start="20261226184349 +0000" stop="20261226191617 +0000" channel="1098521474803237799">
-    <title>Viviendo en Guizhou- El sabor de los colores miao (parte 2)</title>
-    <desc>China se revela a través de sus impresionantes paisajes, su patrimonio milenario, su arte contemporáneo y sus tradiciones centenarias. Una rica narrativa e imágenes vívidas muestran la cultura, la artesanía, la creatividad y el espíritu en constante evolución del país.</desc>
-    <icon src="https://d3b6luslimvglo.cloudfront.net/images/79/rlaxximages/channels-rescaled/promographic/cgtnes_promographic.jpg"/>
+  <programme start="20261227074532 +0000" stop="20261227083840 +0000" channel="942280082834594522">
+    <title>Piel Salvaje</title>
+    <desc>Total chaos in the church after the shooting. Max is wounded. Ezequiel, takes her by the arm and leads her away, although he feels sorry for his son. Fausto and Roger are the protagonists of this thwarted murder. Ezequiel and Camila tell each other harsh truths.</desc>
+    <icon src="https://d3b6luslimvglo.cloudfront.net/images/79/rlaxximages/channels-rescaled/promographic/wedoamorpeleselvagem_promographic.jpg"/>
   </programme>
   <programme start="20261226191617 +0000" stop="20261226195047 +0000" channel="1098521474803237799">
     <title>Delicias Culturales: Hainan</title>
@@ -1370,7 +1375,7 @@ En esta edición de “Delicias Culturales”, nuestros anfitriones visitan algu
   </programme>
   <programme start="20261226195047 +0000" stop="20261226202445 +0000" channel="1098521474803237799">
     <title>Delicias Culturales: Xishuangbanna&amp;Pu'er</title>
-    <desc>China se revela a través de sus impresionantes paisajes, su patrimonio milenario, su arte contemporáneo y sus tradiciones centenarias. Una rica narrativa e imágenes vívidas muestran la cultura, la artesanía, la creatividad y el espíritu en constante evolución del país.</desc>
+    <desc>En este episodio, acompaña a nuestros presentadores a explorar la selva tropical en una aventura natural única, disfrutar del emocionante Festival de Salpicadura de Agua en el parque de la etnia dai, probar exóticas frutas tropicales en el mercado local, experimentar la atmósfera romántica del mercado nocturno bajo las estrellas de Xishuangbanna y recorrer la histórica Ruta del Té y los Caballos. Además, conoce la experiencia única de Pu’er de tener “el té en una mano y el café en la otra”, y a descubrir todas las delicias que esta región del suroeste de China tiene para ofrecer.</desc>
     <icon src="https://d3b6luslimvglo.cloudfront.net/images/79/rlaxximages/channels-rescaled/promographic/cgtnes_promographic.jpg"/>
   </programme>
   <programme start="20261226202445 +0000" stop="20261226205239 +0000" channel="1098521474803237799">
@@ -1426,7 +1431,7 @@ En esta edición de “Delicias Culturales”, nuestros anfitriones visitan algu
   </programme>
   <programme start="20261227015047 +0000" stop="20261227022445 +0000" channel="1098521474803237799">
     <title>Delicias Culturales: Xishuangbanna&amp;Pu'er</title>
-    <desc>China se revela a través de sus impresionantes paisajes, su patrimonio milenario, su arte contemporáneo y sus tradiciones centenarias. Una rica narrativa e imágenes vívidas muestran la cultura, la artesanía, la creatividad y el espíritu en constante evolución del país.</desc>
+    <desc>En este episodio, acompaña a nuestros presentadores a explorar la selva tropical en una aventura natural única, disfrutar del emocionante Festival de Salpicadura de Agua en el parque de la etnia dai, probar exóticas frutas tropicales en el mercado local, experimentar la atmósfera romántica del mercado nocturno bajo las estrellas de Xishuangbanna y recorrer la histórica Ruta del Té y los Caballos. Además, conoce la experiencia única de Pu’er de tener “el té en una mano y el café en la otra”, y a descubrir todas las delicias que esta región del suroeste de China tiene para ofrecer.</desc>
     <icon src="https://d3b6luslimvglo.cloudfront.net/images/79/rlaxximages/channels-rescaled/promographic/cgtnes_promographic.jpg"/>
   </programme>
   <programme start="20261227022445 +0000" stop="20261227025239 +0000" channel="1098521474803237799">
@@ -1478,6 +1483,11 @@ En esta edición de “Delicias Culturales”, nuestros anfitriones visitan algu
     <title>Delicias Culturales: Hainan</title>
     <desc>Hainan es la provincia más meridional de China, y consta de varias islas ubicadas en el mar Meridional de China. Como consecuencia de su insularidad, civilizaciones, etnias, pueblos y culturas se desarrollaron aprovechando los frutos del mar y de la tierra. Hoy en día, sus paisajes naturales, sus playas y su clima lo convierten en un destino turístico paradisíaco para muchos visitantes, que además también descubren aquí la inmensa riqueza cultural y el estilo de vida único de sus habitantes. 
 En esta edición de “Delicias Culturales”, nuestros anfitriones visitan algunos de los lugares más atractivos de Hainan como la ciudad de Sanya, los distritos de Baoting y Lingshui, y las playas de la paradisíaca isla del Oeste. Aquí exploran las particularidades de las etnias li y miao, el estilo de vida del pueblo dan, y disfrutan de las delicias gastronómicas de Hainan en el marco de sus exquisitos paisajes naturales.</desc>
+    <icon src="https://d3b6luslimvglo.cloudfront.net/images/79/rlaxximages/channels-rescaled/promographic/cgtnes_promographic.jpg"/>
+  </programme>
+  <programme start="20261227075047 +0000" stop="20261227082445 +0000" channel="1098521474803237799">
+    <title>Delicias Culturales: Xishuangbanna&amp;Pu'er</title>
+    <desc>En este episodio, acompaña a nuestros presentadores a explorar la selva tropical en una aventura natural única, disfrutar del emocionante Festival de Salpicadura de Agua en el parque de la etnia dai, probar exóticas frutas tropicales en el mercado local, experimentar la atmósfera romántica del mercado nocturno bajo las estrellas de Xishuangbanna y recorrer la histórica Ruta del Té y los Caballos. Además, conoce la experiencia única de Pu’er de tener “el té en una mano y el café en la otra”, y a descubrir todas las delicias que esta región del suroeste de China tiene para ofrecer.</desc>
     <icon src="https://d3b6luslimvglo.cloudfront.net/images/79/rlaxximages/channels-rescaled/promographic/cgtnes_promographic.jpg"/>
   </programme>
   <programme start="20261226181500 +0000" stop="20261226191000 +0000" channel="999420644834214652">
@@ -1550,11 +1560,6 @@ En esta edición de “Delicias Culturales”, nuestros anfitriones visitan algu
     <desc>El canal que te invita a descubrir todo sobre el vino. Recorridos por viñedos, visitas a bodegas, catas y las historias detrás de cada botella muestran el fascinante viaje de la uva a la copa, siempre con elegancia y buen gusto.</desc>
     <icon src="https://d3b6luslimvglo.cloudfront.net/images/79/rlaxximages/channels-rescaled/promographic/lovewine_promographic.jpg"/>
   </programme>
-  <programme start="20261226180808 +0000" stop="20261226185845 +0000" channel="956148002287389586">
-    <title>Las hermanitas Calle</title>
-    <desc>La familia se apellida Calle. Son 4 hermanas, 1 hermano, la mamá, un tío y los novios. Dos de las hermanas son cantantes populares y consiguen un contrato discográfico, pero todos los miembros de la familia, incluyéndolas, atraviesan situaciones dramáticas. Tienen que enfrentar muchos problemas que no dejan de aparecer. Las dos protagonistas son las hermanas cantantes. Además, deben enfrentarse al alcalde corrupto y malvado, quien acusa falsamente a una de ellas y hace que termine en la cárcel.</desc>
-    <icon src="https://d3b6luslimvglo.cloudfront.net/images/79/rlaxximages/channels-rescaled/promographic/todonovelas_promographic.jpg"/>
-  </programme>
   <programme start="20261226185845 +0000" stop="20261226195126 +0000" channel="956148002287389586">
     <title>Las hermanitas Calle</title>
     <desc>La familia se apellida Calle. Son 4 hermanas, 1 hermano, la mamá, un tío y los novios. Dos de las hermanas son cantantes populares y consiguen un contrato discográfico, pero todos los miembros de la familia, incluyéndolas, atraviesan situaciones dramáticas. Tienen que enfrentar muchos problemas que no dejan de aparecer. Las dos protagonistas son las hermanas cantantes. Además, deben enfrentarse al alcalde corrupto y malvado, quien acusa falsamente a una de ellas y hace que termine en la cárcel.</desc>
@@ -1623,6 +1628,11 @@ En esta edición de “Delicias Culturales”, nuestros anfitriones visitan algu
   <programme start="20261227064738 +0000" stop="20261227074429 +0000" channel="956148002287389586">
     <title>PIEL SALVAJE</title>
     <desc>Todo Novelas es el destino definitivo para los fanáticos de las telenovelas, con historias cautivadoras de amor, venganza, desamor y resiliencia. Los espectadores pueden disfrutar a diario de episodios llenos de drama y emoción.</desc>
+    <icon src="https://d3b6luslimvglo.cloudfront.net/images/79/rlaxximages/channels-rescaled/promographic/todonovelas_promographic.jpg"/>
+  </programme>
+  <programme start="20261227074429 +0000" stop="20261227083806 +0000" channel="956148002287389586">
+    <title>Las hermanitas Calle</title>
+    <desc>La familia se apellida Calle. Son 4 hermanas, 1 hermano, la mamá, un tío y los novios. Dos de las hermanas son cantantes populares y consiguen un contrato discográfico, pero todos los miembros de la familia, incluyéndolas, atraviesan situaciones dramáticas. Tienen que enfrentar muchos problemas que no dejan de aparecer. Las dos protagonistas son las hermanas cantantes. Además, deben enfrentarse al alcalde corrupto y malvado, quien acusa falsamente a una de ellas y hace que termine en la cárcel.</desc>
     <icon src="https://d3b6luslimvglo.cloudfront.net/images/79/rlaxximages/channels-rescaled/promographic/todonovelas_promographic.jpg"/>
   </programme>
   <programme start="20261226183000 +0000" stop="20261226192200 +0000" channel="999420644834214643">
@@ -1705,11 +1715,6 @@ En esta edición de “Delicias Culturales”, nuestros anfitriones visitan algu
     <desc>El canal que explora el pasado a través de documentales enriquecedores, mostrando civilizaciones antiguas, imperios legendarios y los eventos y culturas que han dado forma a la historia humana.</desc>
     <icon src="https://d3b6luslimvglo.cloudfront.net/images/79/rlaxximages/channels-rescaled/promographic/historiayvida_promographic.jpg"/>
   </programme>
-  <programme start="20261226174600 +0000" stop="20261226184500 +0000" channel="999420644834214650">
-    <title>Callejeando</title>
-    <desc>El canal que combina viajes y gastrononmía, llevando a los espectadoras a explorar destinos y sabores del mundo.</desc>
-    <icon src="https://d3b6luslimvglo.cloudfront.net/images/79/rlaxximages/channels-rescaled/promographic/viajessabores_promographic.jpg"/>
-  </programme>
   <programme start="20261226184500 +0000" stop="20261226194900 +0000" channel="999420644834214650">
     <title>Callejeando</title>
     <desc>Paseamos por las calles más importantes, bonitas o curiosas de Andalucía.</desc>
@@ -1717,7 +1722,7 @@ En esta edición de “Delicias Culturales”, nuestros anfitriones visitan algu
   </programme>
   <programme start="20261226194900 +0000" stop="20261226205500 +0000" channel="999420644834214650">
     <title>Tierra de Sabores</title>
-    <desc>El canal que combina viajes y gastrononmía, llevando a los espectadoras a explorar destinos y sabores del mundo.</desc>
+    <desc>Descubrimos la esencia de los pueblos de Andalucía a través de sus recetas de toda la vida.</desc>
     <icon src="https://d3b6luslimvglo.cloudfront.net/images/79/rlaxximages/channels-rescaled/promographic/viajessabores_promographic.jpg"/>
   </programme>
   <programme start="20261226205500 +0000" stop="20261226220000 +0000" channel="999420644834214650">
@@ -1747,7 +1752,7 @@ En esta edición de “Delicias Culturales”, nuestros anfitriones visitan algu
   </programme>
   <programme start="20261227015000 +0000" stop="20261227025000 +0000" channel="999420644834214650">
     <title>Tierra de Sabores</title>
-    <desc>El canal que combina viajes y gastrononmía, llevando a los espectadoras a explorar destinos y sabores del mundo.</desc>
+    <desc>Descubrimos la esencia de los pueblos de Andalucía a través de sus recetas de toda la vida.</desc>
     <icon src="https://d3b6luslimvglo.cloudfront.net/images/79/rlaxximages/channels-rescaled/promographic/viajessabores_promographic.jpg"/>
   </programme>
   <programme start="20261227025000 +0000" stop="20261227034500 +0000" channel="999420644834214650">
@@ -1777,13 +1782,8 @@ En esta edición de “Delicias Culturales”, nuestros anfitriones visitan algu
   </programme>
   <programme start="20261227073600 +0000" stop="20261227083500 +0000" channel="999420644834214650">
     <title>Tierra de Sabores</title>
-    <desc>El canal que combina viajes y gastrononmía, llevando a los espectadoras a explorar destinos y sabores del mundo.</desc>
+    <desc>Descubrimos la esencia de los pueblos de Andalucía a través de sus recetas de toda la vida.</desc>
     <icon src="https://d3b6luslimvglo.cloudfront.net/images/79/rlaxximages/channels-rescaled/promographic/viajessabores_promographic.jpg"/>
-  </programme>
-  <programme start="20261226184800 +0000" stop="20261226191900 +0000" channel="999420644834214637">
-    <title>Close Up</title>
-    <desc>El canal dedicado a lo más reciente del cine y la televisión. Presenta próximos estrenos, adelantos de series, material detrás de las cámaras y lo mejor de la industria del entretenimiento, todo en una transmisión continua.</desc>
-    <icon src="https://d3b6luslimvglo.cloudfront.net/images/79/rlaxximages/channels-rescaled/promographic/trailers_promographic.jpg"/>
   </programme>
   <programme start="20261226191900 +0000" stop="20261226195000 +0000" channel="999420644834214637">
     <title>Close Up</title>
@@ -1792,7 +1792,7 @@ En esta edición de “Delicias Culturales”, nuestros anfitriones visitan algu
   </programme>
   <programme start="20261226195000 +0000" stop="20261226202000 +0000" channel="999420644834214637">
     <title>Close Up</title>
-    <desc>El canal dedicado a lo más reciente del cine y la televisión. Presenta próximos estrenos, adelantos de series, material detrás de las cámaras y lo mejor de la industria del entretenimiento, todo en una transmisión continua.</desc>
+    <desc>La historia, el glamour, la cinematografía y los cotilleos de tus estrellas favoritas de Hollywood.</desc>
     <icon src="https://d3b6luslimvglo.cloudfront.net/images/79/rlaxximages/channels-rescaled/promographic/trailers_promographic.jpg"/>
   </programme>
   <programme start="20261226202000 +0000" stop="20261226205100 +0000" channel="999420644834214637">
@@ -1852,7 +1852,7 @@ En esta edición de “Delicias Culturales”, nuestros anfitriones visitan algu
   </programme>
   <programme start="20261227015700 +0000" stop="20261227022700 +0000" channel="999420644834214637">
     <title>Close Up</title>
-    <desc>El canal dedicado a lo más reciente del cine y la televisión. Presenta próximos estrenos, adelantos de series, material detrás de las cámaras y lo mejor de la industria del entretenimiento, todo en una transmisión continua.</desc>
+    <desc>La historia, el glamour, la cinematografía y los cotilleos de tus estrellas favoritas de Hollywood.</desc>
     <icon src="https://d3b6luslimvglo.cloudfront.net/images/79/rlaxximages/channels-rescaled/promographic/trailers_promographic.jpg"/>
   </programme>
   <programme start="20261227022700 +0000" stop="20261227025900 +0000" channel="999420644834214637">
@@ -1915,11 +1915,6 @@ En esta edición de “Delicias Culturales”, nuestros anfitriones visitan algu
     <desc>El canal dedicado a lo más reciente del cine y la televisión. Presenta próximos estrenos, adelantos de series, material detrás de las cámaras y lo mejor de la industria del entretenimiento, todo en una transmisión continua.</desc>
     <icon src="https://d3b6luslimvglo.cloudfront.net/images/79/rlaxximages/channels-rescaled/promographic/trailers_promographic.jpg"/>
   </programme>
-  <programme start="20261226175200 +0000" stop="20261226185100 +0000" channel="999420644834214649">
-    <title>Iconos de la Vida Salvaje</title>
-    <desc>El canal que muestra la belleza y diversidad del planeta, los desafíos medioambientales y cómo vivir de manera más consciente.</desc>
-    <icon src="https://d3b6luslimvglo.cloudfront.net/images/79/rlaxximages/channels-rescaled/promographic/lovetheplanet_promographic.jpg"/>
-  </programme>
   <programme start="20261226185100 +0000" stop="20261226195000 +0000" channel="999420644834214649">
     <title>Iconos de la Vida Salvaje</title>
     <desc>Tortugas, camaleones y otros animales pequeños se tuvieron que adaptar para sobrevivir a 30 cm del suelo.</desc>
@@ -1927,7 +1922,7 @@ En esta edición de “Delicias Culturales”, nuestros anfitriones visitan algu
   </programme>
   <programme start="20261226195000 +0000" stop="20261226205000 +0000" channel="999420644834214649">
     <title>Iconos de la Vida Salvaje</title>
-    <desc>El canal que muestra la belleza y diversidad del planeta, los desafíos medioambientales y cómo vivir de manera más consciente.</desc>
+    <desc>Como la carne es un recurso impredecible en la sabana, ningún mamífero puede depender exclusivamente de ella.</desc>
     <icon src="https://d3b6luslimvglo.cloudfront.net/images/79/rlaxximages/channels-rescaled/promographic/lovetheplanet_promographic.jpg"/>
   </programme>
   <programme start="20261226205000 +0000" stop="20261226214200 +0000" channel="999420644834214649">
@@ -1962,7 +1957,7 @@ En esta edición de “Delicias Culturales”, nuestros anfitriones visitan algu
   </programme>
   <programme start="20261227022400 +0000" stop="20261227032400 +0000" channel="999420644834214649">
     <title>Iconos de la Vida Salvaje</title>
-    <desc>El canal que muestra la belleza y diversidad del planeta, los desafíos medioambientales y cómo vivir de manera más consciente.</desc>
+    <desc>Como la carne es un recurso impredecible en la sabana, ningún mamífero puede depender exclusivamente de ella.</desc>
     <icon src="https://d3b6luslimvglo.cloudfront.net/images/79/rlaxximages/channels-rescaled/promographic/lovetheplanet_promographic.jpg"/>
   </programme>
   <programme start="20261227032400 +0000" stop="20261227041600 +0000" channel="999420644834214649">
@@ -2130,11 +2125,6 @@ En esta edición de “Delicias Culturales”, nuestros anfitriones visitan algu
     <desc>H2O &amp; Friends is a collection of beloved coming-of-age stories in which friendship, adventure, and magic play a central role. With stories ranging from mermaids to boarding schools to supernatural powers, every episode captures the excitement of growing up.</desc>
     <icon src="https://d3b6luslimvglo.cloudfront.net/images/79/rlaxximages/channels-rescaled/promographic/h2oandfriends_promographic.jpg"/>
   </programme>
-  <programme start="20261226161755 +0000" stop="20261226180905 +0000" channel="931186243466302955">
-    <title>Love Is a Piece of Cake</title>
-    <desc>Todo Pasión combina drama, thriller y suspense con un toque de comedia romántica, llevando a la pantalla historias cautivadoras, emociones profundas y personajes inolvidables.</desc>
-    <icon src="https://d3b6luslimvglo.cloudfront.net/images/79/rlaxximages/channels-rescaled/promographic/todopasion_promographic.jpg"/>
-  </programme>
   <programme start="20261226180905 +0000" stop="20261226195223 +0000" channel="931186243466302955">
     <title>The Engagement Dress</title>
     <desc>Cuando Claudia consigue llevar el afortunado vestido de dama de honor que ha hecho que todas sus amigas se casen, se da cuenta de que ha estado buscando el amor en los lugares equivocados.</desc>
@@ -2142,7 +2132,7 @@ En esta edición de “Delicias Culturales”, nuestros anfitriones visitan algu
   </programme>
   <programme start="20261226195223 +0000" stop="20261226213719 +0000" channel="931186243466302955">
     <title>Elf-Man</title>
-    <desc>Todo Pasión combina drama, thriller y suspense con un toque de comedia romántica, llevando a la pantalla historias cautivadoras, emociones profundas y personajes inolvidables.</desc>
+    <desc>Un elfo es dejado por Santa para ayudar a rescatar a la familia Harper de una Navidad desastrosa. El elfo y la familia reciben más de lo esperado, ya que los niños ayudan al elfo a descubrir sus poderes especiales y su verdadera identidad como un superhéroe en formación.</desc>
     <icon src="https://d3b6luslimvglo.cloudfront.net/images/79/rlaxximages/channels-rescaled/promographic/todopasion_promographic.jpg"/>
   </programme>
   <programme start="20261226213719 +0000" stop="20261226231920 +0000" channel="931186243466302955">
@@ -3065,11 +3055,6 @@ En esta edición de “Delicias Culturales”, nuestros anfitriones visitan algu
     <desc>Qwest TV celebra la música negra y global a través de documentales premium, transmisiones en vivo, conciertos y entrevistas exclusivas. La programación curada ofrece una experiencia única en mundos musicales ricos, acercando a los espectadores al arte de la música.</desc>
     <icon src="https://d3b6luslimvglo.cloudfront.net/images/79/rlaxximages/channels-rescaled/promographic/qwesttv_promographic.jpg"/>
   </programme>
-  <programme start="20261226181809 +0000" stop="20261226190551 +0000" channel="1047721653058412082">
-    <title>Legacy - S01:E04 - Episode 04</title>
-    <desc>Este canal explora un imperio familiar marcado por la riqueza, el poder y la ambición, donde rivalidades, secretos ocultos y conflictos familiares desatan intensos dramas de alto impacto.</desc>
-    <icon src="https://d3b6luslimvglo.cloudfront.net/images/79/rlaxximages/channels-rescaled/promographic/legacy_promographic.jpg"/>
-  </programme>
   <programme start="20261226190551 +0000" stop="20261226195346 +0000" channel="1047721653058412082">
     <title>Legacy - S01:E05 - Episode 05</title>
     <desc>A cornered Dineo refuses to reveal a secret that could save her. Felicity is stabbed in the back by someone she trusts.</desc>
@@ -3077,7 +3062,7 @@ En esta edición de “Delicias Culturales”, nuestros anfitriones visitan algu
   </programme>
   <programme start="20261226195346 +0000" stop="20261226204518 +0000" channel="1047721653058412082">
     <title>Legacy - S01:E06 - Episode 06</title>
-    <desc>Este canal explora un imperio familiar marcado por la riqueza, el poder y la ambición, donde rivalidades, secretos ocultos y conflictos familiares desatan intensos dramas de alto impacto.</desc>
+    <desc>The walls are closing in on Dineo, while SJ learns something about his siblings that breaks his heart. Angelique has a few bombs to drop that leave everyone shocked.</desc>
     <icon src="https://d3b6luslimvglo.cloudfront.net/images/79/rlaxximages/channels-rescaled/promographic/legacy_promographic.jpg"/>
   </programme>
   <programme start="20261226204518 +0000" stop="20261226213356 +0000" channel="1047721653058412082">
@@ -3112,7 +3097,7 @@ En esta edición de “Delicias Culturales”, nuestros anfitriones visitan algu
   </programme>
   <programme start="20261227013552 +0000" stop="20261227022514 +0000" channel="1047721653058412082">
     <title>Legacy - S01:E06 - Episode 06</title>
-    <desc>Este canal explora un imperio familiar marcado por la riqueza, el poder y la ambición, donde rivalidades, secretos ocultos y conflictos familiares desatan intensos dramas de alto impacto.</desc>
+    <desc>The walls are closing in on Dineo, while SJ learns something about his siblings that breaks his heart. Angelique has a few bombs to drop that leave everyone shocked.</desc>
     <icon src="https://d3b6luslimvglo.cloudfront.net/images/79/rlaxximages/channels-rescaled/promographic/legacy_promographic.jpg"/>
   </programme>
   <programme start="20261227022514 +0000" stop="20261227031352 +0000" channel="1047721653058412082">
@@ -3147,7 +3132,7 @@ En esta edición de “Delicias Culturales”, nuestros anfitriones visitan algu
   </programme>
   <programme start="20261227073747 +0000" stop="20261227082709 +0000" channel="1047721653058412082">
     <title>Legacy - S01:E06 - Episode 06</title>
-    <desc>Este canal explora un imperio familiar marcado por la riqueza, el poder y la ambición, donde rivalidades, secretos ocultos y conflictos familiares desatan intensos dramas de alto impacto.</desc>
+    <desc>The walls are closing in on Dineo, while SJ learns something about his siblings that breaks his heart. Angelique has a few bombs to drop that leave everyone shocked.</desc>
     <icon src="https://d3b6luslimvglo.cloudfront.net/images/79/rlaxximages/channels-rescaled/promographic/legacy_promographic.jpg"/>
   </programme>
   <programme start="20261226180000 +0000" stop="20261226190000 +0000" channel="1088385876566278489">
@@ -3325,6 +3310,12 @@ personajes, en grandes aventuras en un gran planeta, buscando grandes respuestas
   </programme>
   <programme start="20261227071320 +0000" stop="20261227074432 +0000" channel="878883053316345437">
     <title>Oddly Satisfying Science - S01:E09 - No creas lo que ven tus ojos</title>
+    <desc>Bienvenido a un mundo de grandes condiciones meteorológicas, grandes animales y grandes
+personajes, en grandes aventuras en un gran planeta, buscando grandes respuestas a las grandes preguntas que nos afectan a todos. Bienvenido a las grandes historias de wedotv Big Stories.</desc>
+    <icon src="https://d3b6luslimvglo.cloudfront.net/images/79/rlaxximages/channels-rescaled/promographic/wedotvbigstories_promographic.jpg"/>
+  </programme>
+  <programme start="20261227074432 +0000" stop="20261227081153 +0000" channel="878883053316345437">
+    <title>Oddly Satisfying Science - S01:E06 - Ciencia Extrañamente Satisfactoria: Calor y Mensajes Secretos</title>
     <desc>Bienvenido a un mundo de grandes condiciones meteorológicas, grandes animales y grandes
 personajes, en grandes aventuras en un gran planeta, buscando grandes respuestas a las grandes preguntas que nos afectan a todos. Bienvenido a las grandes historias de wedotv Big Stories.</desc>
     <icon src="https://d3b6luslimvglo.cloudfront.net/images/79/rlaxximages/channels-rescaled/promographic/wedotvbigstories_promographic.jpg"/>
@@ -3696,6 +3687,11 @@ personajes, en grandes aventuras en un gran planeta, buscando grandes respuestas
   </programme>
   <programme start="20261227072327 +0000" stop="20261227074444 +0000" channel="1124170646201895272">
     <title>Most Corrupt: The Elizabeth Warren Files</title>
+    <desc>Michael Droberg y Colin Heaton revelan historias olvidadas y acontecimientos históricos que pasaron desapercibidos, explorando los misterios y las controversias que dieron forma al pasado.</desc>
+    <icon src="https://d3b6luslimvglo.cloudfront.net/images/79/rlaxximages/channels-rescaled/promographic/forgottenhistory_promographic.jpg"/>
+  </programme>
+  <programme start="20261227074444 +0000" stop="20261227093858 +0000" channel="1124170646201895272">
+    <title>Forgotten History: The Complex Legacy of John F. Kennedy</title>
     <desc>Michael Droberg y Colin Heaton revelan historias olvidadas y acontecimientos históricos que pasaron desapercibidos, explorando los misterios y las controversias que dieron forma al pasado.</desc>
     <icon src="https://d3b6luslimvglo.cloudfront.net/images/79/rlaxximages/channels-rescaled/promographic/forgottenhistory_promographic.jpg"/>
   </programme>
@@ -4201,6 +4197,11 @@ personajes, en grandes aventuras en un gran planeta, buscando grandes respuestas
   </programme>
   <programme start="20261227070000 +0000" stop="20261227075400 +0000" channel="1022033001796209271">
     <title>La Casa de mis Sueños: Megan y Greg</title>
+    <desc>El canal de estilo de vida dedicado al diseño de interiores, renovaciones creativas y la transformación de jardines. Elegante e inspirador, con ideas para que cada espacio refleje tu personalidad.</desc>
+    <icon src="https://d3b6luslimvglo.cloudfront.net/images/79/rlaxximages/channels-rescaled/promographic/elmueble_promographic.jpg"/>
+  </programme>
+  <programme start="20261227075400 +0000" stop="20261227084700 +0000" channel="1022033001796209271">
+    <title>Nuestro Propio Castillo - DIY Ep.7</title>
     <desc>El canal de estilo de vida dedicado al diseño de interiores, renovaciones creativas y la transformación de jardines. Elegante e inspirador, con ideas para que cada espacio refleje tu personalidad.</desc>
     <icon src="https://d3b6luslimvglo.cloudfront.net/images/79/rlaxximages/channels-rescaled/promographic/elmueble_promographic.jpg"/>
   </programme>
@@ -5074,11 +5075,6 @@ personajes, en grandes aventuras en un gran planeta, buscando grandes respuestas
     <desc>Homerun TV está dedicado al popular deporte del béisbol, con cobertura, análisis y acceso exclusivo detrás de cámaras.</desc>
     <icon src="https://d3b6luslimvglo.cloudfront.net/images/79/rlaxximages/channels-rescaled/promographic/homeruntv_promographic.jpg"/>
   </programme>
-  <programme start="20261226184713 +0000" stop="20261226191759 +0000" channel="1022125030546936762">
-    <title>Homegrown Hunter TV</title>
-    <desc>Hunt Fish TV es el canal por excelencia para vivir la emoción de la caza y la pesca, capturando el espíritu del aire libre y la emoción de la captura.</desc>
-    <icon src="https://d3b6luslimvglo.cloudfront.net/images/79/rlaxximages/channels-rescaled/promographic/huntfishtv_promographic.jpg"/>
-  </programme>
   <programme start="20261226191759 +0000" stop="20261226194845 +0000" channel="1022125030546936762">
     <title>Homegrown Hunter TV</title>
     <desc>Bone meal for plants is highly beneficial, here is how we fertilize.</desc>
@@ -5086,7 +5082,7 @@ personajes, en grandes aventuras en un gran planeta, buscando grandes respuestas
   </programme>
   <programme start="20261226194845 +0000" stop="20261226201930 +0000" channel="1022125030546936762">
     <title>Homegrown Hunter TV</title>
-    <desc>Hunt Fish TV es el canal por excelencia para vivir la emoción de la caza y la pesca, capturando el espíritu del aire libre y la emoción de la captura.</desc>
+    <desc>The grunt brings this guy in from 237 yards like he was on a string.</desc>
     <icon src="https://d3b6luslimvglo.cloudfront.net/images/79/rlaxximages/channels-rescaled/promographic/huntfishtv_promographic.jpg"/>
   </programme>
   <programme start="20261226201930 +0000" stop="20261226205016 +0000" channel="1022125030546936762">
@@ -5134,11 +5130,6 @@ personajes, en grandes aventuras en un gran planeta, buscando grandes respuestas
     <desc>Hunt Fish TV es el canal por excelencia para vivir la emoción de la caza y la pesca, capturando el espíritu del aire libre y la emoción de la captura.</desc>
     <icon src="https://d3b6luslimvglo.cloudfront.net/images/79/rlaxximages/channels-rescaled/promographic/huntfishtv_promographic.jpg"/>
   </programme>
-  <programme start="20261226184845 +0000" stop="20261226191817 +0000" channel="1022125030546936776">
-    <title>Clemente</title>
-    <desc>El canal sigue a Dan Hernandez mientras recorre la costa oeste del Pacífico, compartiendo décadas de experiencia y aventuras en la pesca.</desc>
-    <icon src="https://d3b6luslimvglo.cloudfront.net/images/79/rlaxximages/channels-rescaled/promographic/sportfishingtv_promographic.jpg"/>
-  </programme>
   <programme start="20261226191817 +0000" stop="20261226194750 +0000" channel="1022125030546936776">
     <title>Eclipse Episode 1</title>
     <desc>Dan goes fishing aboard the Eclipse for Tuna and yellowtail</desc>
@@ -5146,7 +5137,7 @@ personajes, en grandes aventuras en un gran planeta, buscando grandes respuestas
   </programme>
   <programme start="20261226194750 +0000" stop="20261226201722 +0000" channel="1022125030546936776">
     <title>Mirage</title>
-    <desc>El canal sigue a Dan Hernandez mientras recorre la costa oeste del Pacífico, compartiendo décadas de experiencia y aventuras en la pesca.</desc>
+    <desc>Dan Hernandez goes Fishing aboard in Mirage to the Channel Islands for Adventurous Rock Fishing.He also guides to Hook a Buck tail for Fishing &amp; Learn How to cook delicious Rock Fish.</desc>
     <icon src="https://d3b6luslimvglo.cloudfront.net/images/79/rlaxximages/channels-rescaled/promographic/sportfishingtv_promographic.jpg"/>
   </programme>
   <programme start="20261226201722 +0000" stop="20261226204654 +0000" channel="1022125030546936776">
@@ -5156,7 +5147,7 @@ personajes, en grandes aventuras en un gran planeta, buscando grandes respuestas
   </programme>
   <programme start="20261226204654 +0000" stop="20261226211627 +0000" channel="1022125030546936776">
     <title>Mirage</title>
-    <desc>El canal sigue a Dan Hernandez mientras recorre la costa oeste del Pacífico, compartiendo décadas de experiencia y aventuras en la pesca.</desc>
+    <desc>Dan Hernandez goes Fishing aboard in Mirage to the Channel Islands for Adventurous Rock Fishing.He also guides to Hook a Buck tail for Fishing &amp; Learn How to cook delicious Rock Fish.</desc>
     <icon src="https://d3b6luslimvglo.cloudfront.net/images/79/rlaxximages/channels-rescaled/promographic/sportfishingtv_promographic.jpg"/>
   </programme>
   <programme start="20261226211627 +0000" stop="20261226214559 +0000" channel="1022125030546936776">
@@ -5261,6 +5252,11 @@ personajes, en grandes aventuras en un gran planeta, buscando grandes respuestas
   </programme>
   <programme start="20261227071759 +0000" stop="20261227074733 +0000" channel="1022125030546936776">
     <title>Enterprise</title>
+    <desc>El canal sigue a Dan Hernandez mientras recorre la costa oeste del Pacífico, compartiendo décadas de experiencia y aventuras en la pesca.</desc>
+    <icon src="https://d3b6luslimvglo.cloudfront.net/images/79/rlaxximages/channels-rescaled/promographic/sportfishingtv_promographic.jpg"/>
+  </programme>
+  <programme start="20261227074733 +0000" stop="20261227081706 +0000" channel="1022125030546936776">
+    <title>Gail Force</title>
     <desc>El canal sigue a Dan Hernandez mientras recorre la costa oeste del Pacífico, compartiendo décadas de experiencia y aventuras en la pesca.</desc>
     <icon src="https://d3b6luslimvglo.cloudfront.net/images/79/rlaxximages/channels-rescaled/promographic/sportfishingtv_promographic.jpg"/>
   </programme>
@@ -5619,6 +5615,11 @@ personajes, en grandes aventuras en un gran planeta, buscando grandes respuestas
     <desc>Yu-Gi-Oh! Follows the adventures of high school student Yugi, who has a magical secret that comes to life when he plays his favorite card game: 'Duel Monsters.'</desc>
     <icon src="https://d3b6luslimvglo.cloudfront.net/images/79/rlaxximages/channels-rescaled/promographic/yugioh_promographic.jpg"/>
   </programme>
+  <programme start="20261227074410 +0000" stop="20261227080914 +0000" channel="756082902361969311">
+    <title>Yu-Gi-Oh!</title>
+    <desc>Yu-Gi-Oh! Follows the adventures of high school student Yugi, who has a magical secret that comes to life when he plays his favorite card game: 'Duel Monsters.'</desc>
+    <icon src="https://d3b6luslimvglo.cloudfront.net/images/79/rlaxximages/channels-rescaled/promographic/yugioh_promographic.jpg"/>
+  </programme>
   <programme start="20261226165851 +0000" stop="20261226184233 +0000" channel="1057801252425569159">
     <title>Hasta El Viento Tiene Miedo</title>
     <desc>El canal celebra la Época de Oro del cine mexicano con clásicos atemporales, estrellas icónicas e historias inolvidables que han marcado el legado cinematográfico de la nación.</desc>
@@ -5657,6 +5658,11 @@ personajes, en grandes aventuras en un gran planeta, buscando grandes respuestas
   <programme start="20261227054616 +0000" stop="20261227074955 +0000" channel="1057801252425569159">
     <title>Aquí Está Tu Enamorado</title>
     <desc>El canal celebra la Época de Oro del cine mexicano con clásicos atemporales, estrellas icónicas e historias inolvidables que han marcado el legado cinematográfico de la nación.</desc>
+    <icon src="https://d3b6luslimvglo.cloudfront.net/images/79/rlaxximages/channels-rescaled/promographic/freetvclasico_promographic.jpg"/>
+  </programme>
+  <programme start="20261227074955 +0000" stop="20261227093751 +0000" channel="1057801252425569159">
+    <title>Aventura en Río</title>
+    <desc>Alicia sufre amnesia en las calles de Río de Janeiro. Mientras su esposo, un respetable médico mexicano, la cree muerta, ella se relaciona con un gánster y acaba trabajando en un cabaré. Pronto, la verdad comenzará a revelarse.</desc>
     <icon src="https://d3b6luslimvglo.cloudfront.net/images/79/rlaxximages/channels-rescaled/promographic/freetvclasico_promographic.jpg"/>
   </programme>
   <programme start="20261226181500 +0000" stop="20261226191500 +0000" channel="411587302688038218">
@@ -5859,6 +5865,11 @@ personajes, en grandes aventuras en un gran planeta, buscando grandes respuestas
     <desc>wedotv Amor muestra el drama, la pasión y el romance de las queridas telenovelas, incluyendo éxitos como Piel Salvaje, Mi Gorda Bella y La Trepadora. Una celebración de historias de amor atemporales llenas de intriga y emoción.</desc>
     <icon src="https://d3b6luslimvglo.cloudfront.net/images/79/rlaxximages/channels-rescaled/promographic/wedotvamor_promographic.jpg"/>
   </programme>
+  <programme start="20261227074645 +0000" stop="20261227083904 +0000" channel="878875545159867257">
+    <title>Piel Salvaje</title>
+    <desc>wedotv Amor muestra el drama, la pasión y el romance de las queridas telenovelas, incluyendo éxitos como Piel Salvaje, Mi Gorda Bella y La Trepadora. Una celebración de historias de amor atemporales llenas de intriga y emoción.</desc>
+    <icon src="https://d3b6luslimvglo.cloudfront.net/images/79/rlaxximages/channels-rescaled/promographic/wedotvamor_promographic.jpg"/>
+  </programme>
   <programme start="20261226165020 +0000" stop="20261226184328 +0000" channel="584532704499467702">
     <title>La Que Se Fue</title>
     <desc>Pelimex es un canal que ofrece las mejores y únicas películas del cine mexicano para poder disfrutar desde la comodidad de tu hogar o desde cualquier lugar donde te encuentres.</desc>
@@ -5901,6 +5912,11 @@ personajes, en grandes aventuras en un gran planeta, buscando grandes respuestas
   </programme>
   <programme start="20261227060617 +0000" stop="20261227074637 +0000" channel="584532704499467702">
     <title>Mi Amigo El Trampas</title>
+    <desc>Pelimex es un canal que ofrece las mejores y únicas películas del cine mexicano para poder disfrutar desde la comodidad de tu hogar o desde cualquier lugar donde te encuentres.</desc>
+    <icon src="https://d3b6luslimvglo.cloudfront.net/images/79/rlaxximages/channels-rescaled/promographic/pelimex_promographic.jpg"/>
+  </programme>
+  <programme start="20261227074637 +0000" stop="20261227093609 +0000" channel="584532704499467702">
+    <title>Rodeo De Media Noche 2</title>
     <desc>Pelimex es un canal que ofrece las mejores y únicas películas del cine mexicano para poder disfrutar desde la comodidad de tu hogar o desde cualquier lugar donde te encuentres.</desc>
     <icon src="https://d3b6luslimvglo.cloudfront.net/images/79/rlaxximages/channels-rescaled/promographic/pelimex_promographic.jpg"/>
   </programme>
@@ -6269,6 +6285,11 @@ personajes, en grandes aventuras en un gran planeta, buscando grandes respuestas
     <desc>Movie Mania es el canal de películas definitivo para los amantes del cine. Con una gran selección de estrenos y clásicos, teniendo algo para todos los gustos.</desc>
     <icon src="https://d3b6luslimvglo.cloudfront.net/images/79/rlaxximages/channels-rescaled/promographic/moviemania_promographic.jpg"/>
   </programme>
+  <programme start="20261227075103 +0000" stop="20261227090945 +0000" channel="643123131363958663">
+    <title>Santa World: Christmas Bedtime Stories</title>
+    <desc>Movie Mania es el canal de películas definitivo para los amantes del cine. Con una gran selección de estrenos y clásicos, teniendo algo para todos los gustos.</desc>
+    <icon src="https://d3b6luslimvglo.cloudfront.net/images/79/rlaxximages/channels-rescaled/promographic/moviemania_promographic.jpg"/>
+  </programme>
   <programme start="20261226181651 +0000" stop="20261226193020 +0000" channel="609411515976060398">
     <title>Thunder In The Making</title>
     <desc>Filmzie ofrece una amplia selección de películas independientes, documentales y programas de televisión, así como algunos éxitos conocidos de cineastas independientes y pequeños estudios. El catálogo de contenido presenta varios géneros, desde drama y acción hasta comedia y romance.</desc>
@@ -6349,11 +6370,6 @@ personajes, en grandes aventuras en un gran planeta, buscando grandes respuestas
     <desc>Este canal ofrece durante todo el día la mejor programación de películas y series nigerianas, incluyendo producciones premium de Nollywood. Celebra la narrativa africana a través de relatos poderosos, personajes diversos y excelencia cinematográfica.</desc>
     <icon src="https://d3b6luslimvglo.cloudfront.net/images/79/rlaxximages/channels-rescaled/promographic/avaz_promographic.jpg"/>
   </programme>
-  <programme start="20261226190425 +0000" stop="20261226192751 +0000" channel="1022125030546936773">
-    <title>The Liar</title>
-    <desc>WeShort presenta algunos de los mejores cortometrajes del mundo, ofreciendo una experiencia cinematográfica rica y compacta para cada estado de ánimo.</desc>
-    <icon src="https://d3b6luslimvglo.cloudfront.net/images/79/rlaxximages/channels-rescaled/promographic/weshort_promographic.jpg"/>
-  </programme>
   <programme start="20261226192751 +0000" stop="20261226195105 +0000" channel="1022125030546936773">
     <title>Manuel</title>
     <desc>1943. A Jewish family tries to escape Nazi-Fascist sweeps by hiding in an attic. Adam, a ten-year-old boy, following a strange dream, begins a mysterious countdown.</desc>
@@ -6361,7 +6377,7 @@ personajes, en grandes aventuras en un gran planeta, buscando grandes respuestas
   </programme>
   <programme start="20261226195105 +0000" stop="20261226202232 +0000" channel="1022125030546936773">
     <title>LA DEMOCRAZIA E IL SAPONE</title>
-    <desc>WeShort presenta algunos de los mejores cortometrajes del mundo, ofreciendo una experiencia cinematográfica rica y compacta para cada estado de ánimo.</desc>
+    <desc>A 90-year-old man, born in Rome during the fascist regime, recounts the &quot;birth&quot; of democracy within a 15-year-old boy born and indoctrinated by the principles of dictatorship.</desc>
     <icon src="https://d3b6luslimvglo.cloudfront.net/images/79/rlaxximages/channels-rescaled/promographic/weshort_promographic.jpg"/>
   </programme>
   <programme start="20261226202232 +0000" stop="20261226205441 +0000" channel="1022125030546936773">
@@ -6496,6 +6512,11 @@ personajes, en grandes aventuras en un gran planeta, buscando grandes respuestas
   </programme>
   <programme start="20261227052038 +0000" stop="20261227075354 +0000" channel="979187723418476860">
     <title>Escape to Athena</title>
+    <desc>Una selección de películas clásicas internacionales con historias influyentes, actuaciones aclamadas y escenas icónicas.</desc>
+    <icon src="https://d3b6luslimvglo.cloudfront.net/images/79/rlaxximages/channels-rescaled/promographic/azclassicflix_promographic.jpg"/>
+  </programme>
+  <programme start="20261227075354 +0000" stop="20261227101119 +0000" channel="979187723418476860">
+    <title>Alexander Nevsky</title>
     <desc>Una selección de películas clásicas internacionales con historias influyentes, actuaciones aclamadas y escenas icónicas.</desc>
     <icon src="https://d3b6luslimvglo.cloudfront.net/images/79/rlaxximages/channels-rescaled/promographic/azclassicflix_promographic.jpg"/>
   </programme>
@@ -6901,6 +6922,11 @@ personajes, en grandes aventuras en un gran planeta, buscando grandes respuestas
   </programme>
   <programme start="20261227063000 +0000" stop="20261227074500 +0000" channel="942280082834594512">
     <title>Walter Williams: Suffer No Fools</title>
+    <desc>Afroland Nollywood presenta lo mejor del cine de Nollywood, incluidas historias de amor y dramas intensos. Una muestra vibrante de la industria cinematográfica nigeriana.</desc>
+    <icon src="https://d3b6luslimvglo.cloudfront.net/images/79/rlaxximages/channels-rescaled/promographic/afrolandnollywood_promographic.jpg"/>
+  </programme>
+  <programme start="20261227074500 +0000" stop="20261227090000 +0000" channel="942280082834594512">
+    <title>Easy Gold</title>
     <desc>Afroland Nollywood presenta lo mejor del cine de Nollywood, incluidas historias de amor y dramas intensos. Una muestra vibrante de la industria cinematográfica nigeriana.</desc>
     <icon src="https://d3b6luslimvglo.cloudfront.net/images/79/rlaxximages/channels-rescaled/promographic/afrolandnollywood_promographic.jpg"/>
   </programme>
@@ -7333,6 +7359,11 @@ personajes, en grandes aventuras en un gran planeta, buscando grandes respuestas
   <programme start="20261227070155 +0000" stop="20261227075035 +0000" channel="1034986045911343825">
     <title>Murders By Masses</title>
     <desc>Renuka is locked up in a room thirsty and hungry for several days and is communicating with her girlfriend, Sunaina. Pratyush and Nishant are getting more closer to each other every passing day. The courtroom hearing begins with Nisha revealing Pratyush's identity and framing him to be guilty of all accused charges.</desc>
+    <icon src="https://d3b6luslimvglo.cloudfront.net/images/79/rlaxximages/channels-rescaled/promographic/bollywoodtv_promographic.jpg"/>
+  </programme>
+  <programme start="20261227075035 +0000" stop="20261227081621 +0000" channel="1034986045911343825">
+    <title>Sultanat</title>
+    <desc>Una celebración del cine hindi con una gran colección de películas y series que capturan la magia y el espíritu narrativo de Bollywood.</desc>
     <icon src="https://d3b6luslimvglo.cloudfront.net/images/79/rlaxximages/channels-rescaled/promographic/bollywoodtv_promographic.jpg"/>
   </programme>
   <programme start="20261226191200 +0000" stop="20261226193515 +0000" channel="756063841859148746">
@@ -7770,11 +7801,6 @@ personajes, en grandes aventuras en un gran planeta, buscando grandes respuestas
     <desc>El canal peruano que ofrece una combinación de noticias de última hora, dramas y entretenimiento.  Su programación variada refleja la energía, cultura y creatividad de América Latina.</desc>
     <icon src="https://d3b6luslimvglo.cloudfront.net/images/79/rlaxximages/channels-rescaled/promographic/tvgo_promographic.jpg"/>
   </programme>
-  <programme start="20261226191500 +0000" stop="20261226193000 +0000" channel="999420644834214642">
-    <title>Noticias en 30 minutos</title>
-    <desc>La última hora de todo lo que sucede en España y el mundo.</desc>
-    <icon src="https://d3b6luslimvglo.cloudfront.net/images/79/rlaxximages/channels-rescaled/promographic/actualidad360_promographic.jpg"/>
-  </programme>
   <programme start="20261226193000 +0000" stop="20261226194500 +0000" channel="999420644834214642">
     <title>Noticias en 30 minutos</title>
     <desc>La última hora de todo lo que sucede en España y el mundo.</desc>
@@ -8020,6 +8046,11 @@ personajes, en grandes aventuras en un gran planeta, buscando grandes respuestas
     <desc>La última hora de todo lo que sucede en España y el mundo.</desc>
     <icon src="https://d3b6luslimvglo.cloudfront.net/images/79/rlaxximages/channels-rescaled/promographic/actualidad360_promographic.jpg"/>
   </programme>
+  <programme start="20261227074500 +0000" stop="20261227080000 +0000" channel="999420644834214642">
+    <title>Noticias en 30 minutos</title>
+    <desc>La última hora de todo lo que sucede en España y el mundo.</desc>
+    <icon src="https://d3b6luslimvglo.cloudfront.net/images/79/rlaxximages/channels-rescaled/promographic/actualidad360_promographic.jpg"/>
+  </programme>
   <programme start="20261226190000 +0000" stop="20261226193000 +0000" channel="530039548714487333">
     <title>Worlds Greatest</title>
     <desc>La única cadena mundial de noticias en directo 24 horas que cubre las principales noticias sobre finanzas y mercados cuando suceden, desde donde suceden.</desc>
@@ -8027,42 +8058,42 @@ personajes, en grandes aventuras en un gran planeta, buscando grandes respuestas
   </programme>
   <programme start="20261226193000 +0000" stop="20261226200000 +0000" channel="530039548714487333">
     <title>Paid Programming</title>
-    <desc>La única cadena mundial de noticias en directo 24 horas que cubre las principales noticias sobre finanzas y mercados cuando suceden, desde donde suceden.</desc>
+    <desc>PAID PROGRAMMING</desc>
     <icon src="https://d3b6luslimvglo.cloudfront.net/images/79/rlaxximages/channels-rescaled/promographic/bloombergtv_promographic.jpg"/>
   </programme>
   <programme start="20261226200000 +0000" stop="20261226203000 +0000" channel="530039548714487333">
     <title>Paid Programming</title>
-    <desc>La única cadena mundial de noticias en directo 24 horas que cubre las principales noticias sobre finanzas y mercados cuando suceden, desde donde suceden.</desc>
+    <desc>PAID PROGRAMMING</desc>
     <icon src="https://d3b6luslimvglo.cloudfront.net/images/79/rlaxximages/channels-rescaled/promographic/bloombergtv_promographic.jpg"/>
   </programme>
   <programme start="20261226203000 +0000" stop="20261226210000 +0000" channel="530039548714487333">
     <title>Paid Programming</title>
-    <desc>La única cadena mundial de noticias en directo 24 horas que cubre las principales noticias sobre finanzas y mercados cuando suceden, desde donde suceden.</desc>
+    <desc>PAID PROGRAMMING</desc>
     <icon src="https://d3b6luslimvglo.cloudfront.net/images/79/rlaxximages/channels-rescaled/promographic/bloombergtv_promographic.jpg"/>
   </programme>
   <programme start="20261226210000 +0000" stop="20261226213000 +0000" channel="530039548714487333">
     <title>Paid Programming</title>
-    <desc>La única cadena mundial de noticias en directo 24 horas que cubre las principales noticias sobre finanzas y mercados cuando suceden, desde donde suceden.</desc>
+    <desc>PAID PROGRAMMING</desc>
     <icon src="https://d3b6luslimvglo.cloudfront.net/images/79/rlaxximages/channels-rescaled/promographic/bloombergtv_promographic.jpg"/>
   </programme>
   <programme start="20261226213000 +0000" stop="20261226220000 +0000" channel="530039548714487333">
     <title>Paid Programming</title>
-    <desc>La única cadena mundial de noticias en directo 24 horas que cubre las principales noticias sobre finanzas y mercados cuando suceden, desde donde suceden.</desc>
+    <desc>PAID PROGRAMMING</desc>
     <icon src="https://d3b6luslimvglo.cloudfront.net/images/79/rlaxximages/channels-rescaled/promographic/bloombergtv_promographic.jpg"/>
   </programme>
   <programme start="20261226220000 +0000" stop="20261226223000 +0000" channel="530039548714487333">
     <title>Paid Programming</title>
-    <desc>La única cadena mundial de noticias en directo 24 horas que cubre las principales noticias sobre finanzas y mercados cuando suceden, desde donde suceden.</desc>
+    <desc>PAID PROGRAMMING</desc>
     <icon src="https://d3b6luslimvglo.cloudfront.net/images/79/rlaxximages/channels-rescaled/promographic/bloombergtv_promographic.jpg"/>
   </programme>
   <programme start="20261226223000 +0000" stop="20261226230000 +0000" channel="530039548714487333">
     <title>Paid Programming</title>
-    <desc>La única cadena mundial de noticias en directo 24 horas que cubre las principales noticias sobre finanzas y mercados cuando suceden, desde donde suceden.</desc>
+    <desc>PAID PROGRAMMING</desc>
     <icon src="https://d3b6luslimvglo.cloudfront.net/images/79/rlaxximages/channels-rescaled/promographic/bloombergtv_promographic.jpg"/>
   </programme>
   <programme start="20261226230000 +0000" stop="20261226233000 +0000" channel="530039548714487333">
     <title>Paid Programming</title>
-    <desc>La única cadena mundial de noticias en directo 24 horas que cubre las principales noticias sobre finanzas y mercados cuando suceden, desde donde suceden.</desc>
+    <desc>PAID PROGRAMMING</desc>
     <icon src="https://d3b6luslimvglo.cloudfront.net/images/79/rlaxximages/channels-rescaled/promographic/bloombergtv_promographic.jpg"/>
   </programme>
   <programme start="20261226233000 +0000" stop="20261227000000 +0000" channel="530039548714487333">
@@ -8077,17 +8108,17 @@ personajes, en grandes aventuras en un gran planeta, buscando grandes respuestas
   </programme>
   <programme start="20261227003000 +0000" stop="20261227010000 +0000" channel="530039548714487333">
     <title>Paid Programming</title>
-    <desc>La única cadena mundial de noticias en directo 24 horas que cubre las principales noticias sobre finanzas y mercados cuando suceden, desde donde suceden.</desc>
+    <desc>PAID PROGRAMMING</desc>
     <icon src="https://d3b6luslimvglo.cloudfront.net/images/79/rlaxximages/channels-rescaled/promographic/bloombergtv_promographic.jpg"/>
   </programme>
   <programme start="20261227010000 +0000" stop="20261227013000 +0000" channel="530039548714487333">
     <title>Paid Programming</title>
-    <desc>La única cadena mundial de noticias en directo 24 horas que cubre las principales noticias sobre finanzas y mercados cuando suceden, desde donde suceden.</desc>
+    <desc>PAID PROGRAMMING</desc>
     <icon src="https://d3b6luslimvglo.cloudfront.net/images/79/rlaxximages/channels-rescaled/promographic/bloombergtv_promographic.jpg"/>
   </programme>
   <programme start="20261227013000 +0000" stop="20261227020000 +0000" channel="530039548714487333">
     <title>Paid Programming</title>
-    <desc>La única cadena mundial de noticias en directo 24 horas que cubre las principales noticias sobre finanzas y mercados cuando suceden, desde donde suceden.</desc>
+    <desc>PAID PROGRAMMING</desc>
     <icon src="https://d3b6luslimvglo.cloudfront.net/images/79/rlaxximages/channels-rescaled/promographic/bloombergtv_promographic.jpg"/>
   </programme>
   <programme start="20261227020000 +0000" stop="20261227050000 +0000" channel="530039548714487333">
@@ -8487,12 +8518,12 @@ personajes, en grandes aventuras en un gran planeta, buscando grandes respuestas
   </programme>
   <programme start="20261226220000 +0000" stop="20261226223000 +0000" channel="879563029959157019">
     <title>Paid Programming</title>
-    <desc>Fundada en 2001, NTD es una red global con sede en Nueva York dedicada a proporcionar noticias veraces y sin censura. Como el principal canal independiente, ofrece noticias imparciales, análisis, documentales y programación cultural sin influencias externas.</desc>
+    <desc>PAID PROGRAMMING</desc>
     <icon src="https://d3b6luslimvglo.cloudfront.net/images/79/rlaxximages/channels-rescaled/promographic/ntdnews_promographic.jpg"/>
   </programme>
   <programme start="20261226223000 +0000" stop="20261226230000 +0000" channel="879563029959157019">
     <title>Paid Programming</title>
-    <desc>Fundada en 2001, NTD es una red global con sede en Nueva York dedicada a proporcionar noticias veraces y sin censura. Como el principal canal independiente, ofrece noticias imparciales, análisis, documentales y programación cultural sin influencias externas.</desc>
+    <desc>PAID PROGRAMMING</desc>
     <icon src="https://d3b6luslimvglo.cloudfront.net/images/79/rlaxximages/channels-rescaled/promographic/ntdnews_promographic.jpg"/>
   </programme>
   <programme start="20261226230000 +0000" stop="20261226233000 +0000" channel="879563029959157019">
@@ -9170,11 +9201,6 @@ personajes, en grandes aventuras en un gran planeta, buscando grandes respuestas
     <desc>Playing for Change celebra el poder de la música para unir a las personas, con actuaciones e historias que acercan a los fans de distintas culturas y países.</desc>
     <icon src="https://d3b6luslimvglo.cloudfront.net/images/79/rlaxximages/channels-rescaled/promographic/playingforchange_promographic.jpg"/>
   </programme>
-  <programme start="20261226155117 +0000" stop="20261226172450 +0000" channel="903571625302628817">
-    <title>New Kpop Choice</title>
-    <desc>El canal ofrece la última selección premium de programas de televisión de K-Pop, incluyendo géneros como música variada, reality shows, dramas y documentales, entre muchos otros.</desc>
-    <icon src="https://d3b6luslimvglo.cloudfront.net/images/79/rlaxximages/channels-rescaled/promographic/newkpop_promographic.jpg"/>
-  </programme>
   <programme start="20261226172450 +0000" stop="20261226194327 +0000" channel="903571625302628817">
     <title>New Kpop Choice</title>
     <desc>(G)I-DLE - OH MY GOD / ATEEZ - WONDERLAND / ITZY - In the morning / Monsta X - FANTASIA</desc>
@@ -9335,10 +9361,10 @@ personajes, en grandes aventuras en un gran planeta, buscando grandes respuestas
     <desc>Royalworld ofrece una amplia colección de documentales sobre familias reales, dinastías aristocráticas y más. Con la mayor biblioteca de contenido exclusivo, es el destino definitivo para aquellos cautivados por el mundo de la nobleza y la alta sociedad.</desc>
     <icon src="https://d3b6luslimvglo.cloudfront.net/images/79/rlaxximages/channels-rescaled/promographic/royalworld_promographic.jpg"/>
   </programme>
-  <programme start="20261226183739 +0000" stop="20261226191406 +0000" channel="1034986045911343826">
-    <title>Tiempo para nuestro cuerpo y mente</title>
-    <desc>Un canal de bienestar que guía el crecimiento personal mediante yoga, meditación, alimentación saludable y deportes que promueven el equilibrio y la calidad de vida.</desc>
-    <icon src="https://d3b6luslimvglo.cloudfront.net/images/79/rlaxximages/channels-rescaled/promographic/armoniatevesana_promographic.jpg"/>
+  <programme start="20261227074840 +0000" stop="20261227083712 +0000" channel="840435549931571265">
+    <title>El Rey Carlos III: Una Nueva Era</title>
+    <desc>Royalworld ofrece una amplia colección de documentales sobre familias reales, dinastías aristocráticas y más. Con la mayor biblioteca de contenido exclusivo, es el destino definitivo para aquellos cautivados por el mundo de la nobleza y la alta sociedad.</desc>
+    <icon src="https://d3b6luslimvglo.cloudfront.net/images/79/rlaxximages/channels-rescaled/promographic/royalworld_promographic.jpg"/>
   </programme>
   <programme start="20261226191406 +0000" stop="20261226195033 +0000" channel="1034986045911343826">
     <title>Armonia Vintage</title>
@@ -9347,7 +9373,7 @@ personajes, en grandes aventuras en un gran planeta, buscando grandes respuestas
   </programme>
   <programme start="20261226195033 +0000" stop="20261226201339 +0000" channel="1034986045911343826">
     <title>Alimentacion Saludable</title>
-    <desc>Un canal de bienestar que guía el crecimiento personal mediante yoga, meditación, alimentación saludable y deportes que promueven el equilibrio y la calidad de vida.</desc>
+    <desc>Visitamos una fabrica de helado artesanal y aprendimos</desc>
     <icon src="https://d3b6luslimvglo.cloudfront.net/images/79/rlaxximages/channels-rescaled/promographic/armoniatevesana_promographic.jpg"/>
   </programme>
   <programme start="20261226201339 +0000" stop="20261226203915 +0000" channel="1034986045911343826">
@@ -9525,26 +9551,6 @@ personajes, en grandes aventuras en un gran planeta, buscando grandes respuestas
     <desc>El canal NESTING TV ofrece programas centrados en el sector inmobiliario, el diseño de interiores, la arquitectura, la construcción, las tendencias y la vida urbana sostenible, entre otros temas.</desc>
     <icon src="https://d3b6luslimvglo.cloudfront.net/images/79/rlaxximages/channels-rescaled/promographic/nestingtv_promographic.jpg"/>
   </programme>
-  <programme start="20261226193935 +0000" stop="20261226194312 +0000" channel="979187723418476862">
-    <title>What's going on - Ibiza Polo Club</title>
-    <desc>Música, naturaleza y estilo de vida en un canal que fusiona imágenes envolventes, cultura local y belleza natural. Todo desde Ibiza.</desc>
-    <icon src="https://d3b6luslimvglo.cloudfront.net/images/79/rlaxximages/channels-rescaled/promographic/playibiza_promographic.jpg"/>
-  </programme>
-  <programme start="20261226194312 +0000" stop="20261226194725 +0000" channel="979187723418476862">
-    <title>Feel the Nature - Cala Roig</title>
-    <desc>Cala Roig is a small rocky cove in the municipality of Sant Josep de Sa Talaia, in Ibiza, known for its tranquility and difficult access to foot, car or boat.</desc>
-    <icon src="https://d3b6luslimvglo.cloudfront.net/images/79/rlaxximages/channels-rescaled/promographic/playibiza_promographic.jpg"/>
-  </programme>
-  <programme start="20261226194725 +0000" stop="20261226194921 +0000" channel="979187723418476862">
-    <title>Feel the Nature - The sea</title>
-    <desc>Música, naturaleza y estilo de vida en un canal que fusiona imágenes envolventes, cultura local y belleza natural. Todo desde Ibiza.</desc>
-    <icon src="https://d3b6luslimvglo.cloudfront.net/images/79/rlaxximages/channels-rescaled/promographic/playibiza_promographic.jpg"/>
-  </programme>
-  <programme start="20261226194921 +0000" stop="20261226195121 +0000" channel="979187723418476862">
-    <title>Feel the Nature - Intense reds</title>
-    <desc>Música, naturaleza y estilo de vida en un canal que fusiona imágenes envolventes, cultura local y belleza natural. Todo desde Ibiza.</desc>
-    <icon src="https://d3b6luslimvglo.cloudfront.net/images/79/rlaxximages/channels-rescaled/promographic/playibiza_promographic.jpg"/>
-  </programme>
   <programme start="20261226195121 +0000" stop="20261226195259 +0000" channel="979187723418476862">
     <title>Luxury life style - Destino Pacha Ibiza Resort</title>
     <desc>Música, naturaleza y estilo de vida en un canal que fusiona imágenes envolventes, cultura local y belleza natural. Todo desde Ibiza.</desc>
@@ -9552,7 +9558,7 @@ personajes, en grandes aventuras en un gran planeta, buscando grandes respuestas
   </programme>
   <programme start="20261226195259 +0000" stop="20261226195713 +0000" channel="979187723418476862">
     <title>Ibiza Beats Pacha  - Dj Luciano (Part 1)</title>
-    <desc>Música, naturaleza y estilo de vida en un canal que fusiona imágenes envolventes, cultura local y belleza natural. Todo desde Ibiza.</desc>
+    <desc>Pacha's closing party by DJ Luciano</desc>
     <icon src="https://d3b6luslimvglo.cloudfront.net/images/79/rlaxximages/channels-rescaled/promographic/playibiza_promographic.jpg"/>
   </programme>
   <programme start="20261226195713 +0000" stop="20261226203453 +0000" channel="979187723418476862">
@@ -9635,10 +9641,10 @@ personajes, en grandes aventuras en un gran planeta, buscando grandes respuestas
     <desc>Música, naturaleza y estilo de vida en un canal que fusiona imágenes envolventes, cultura local y belleza natural. Todo desde Ibiza.</desc>
     <icon src="https://d3b6luslimvglo.cloudfront.net/images/79/rlaxximages/channels-rescaled/promographic/playibiza_promographic.jpg"/>
   </programme>
-  <programme start="20261226191639 +0000" stop="20261226193056 +0000" channel="979187723418476861">
-    <title>Viajar por mi país - Ischigualasto Provincial Park, Valle de la Luna</title>
-    <desc>Viajes por Latinoamérica que exploran destinos regionales, monumentos y experiencias culturales. Un recorrido visual por la diversidad del continente.</desc>
-    <icon src="https://d3b6luslimvglo.cloudfront.net/images/79/rlaxximages/channels-rescaled/promographic/viajartv_promographic.jpg"/>
+  <programme start="20261227075222 +0000" stop="20261227075622 +0000" channel="979187723418476862">
+    <title>Ibiza's fundation - Dalt Vila</title>
+    <desc>Música, naturaleza y estilo de vida en un canal que fusiona imágenes envolventes, cultura local y belleza natural. Todo desde Ibiza.</desc>
+    <icon src="https://d3b6luslimvglo.cloudfront.net/images/79/rlaxximages/channels-rescaled/promographic/playibiza_promographic.jpg"/>
   </programme>
   <programme start="20261226193056 +0000" stop="20261226194712 +0000" channel="979187723418476861">
     <title>Viajar por mi país - Best trails in Lago del Desierto</title>
@@ -9647,7 +9653,7 @@ personajes, en grandes aventuras en un gran planeta, buscando grandes respuestas
   </programme>
   <programme start="20261226194712 +0000" stop="20261226201619 +0000" channel="979187723418476861">
     <title>Los ojos del cielo - Quebrada de las Flechas</title>
-    <desc>Viajes por Latinoamérica que exploran destinos regionales, monumentos y experiencias culturales. Un recorrido visual por la diversidad del continente.</desc>
+    <desc>We flew over the Quebrada de Las Flechas, a geographical feature located in the San Carlos Department of the province of Salta, north of the Argentine Republic.</desc>
     <icon src="https://d3b6luslimvglo.cloudfront.net/images/79/rlaxximages/channels-rescaled/promographic/viajartv_promographic.jpg"/>
   </programme>
   <programme start="20261226201619 +0000" stop="20261226203031 +0000" channel="979187723418476861">
@@ -10155,6 +10161,11 @@ personajes, en grandes aventuras en un gran planeta, buscando grandes respuestas
     <desc>Un canal para amantes de los perros con consejos de expertos, historias conmovedoras, ideas para adiestramiento y cuidados para mascotas. Muestra la alegría, las peculiaridades y la compañía que los perros aportan a la vida diaria.</desc>
     <icon src="https://d3b6luslimvglo.cloudfront.net/images/79/rlaxximages/channels-rescaled/promographic/unleashed_promographic.jpg"/>
   </programme>
+  <programme start="20261227074857 +0000" stop="20261227075745 +0000" channel="989293714931712085">
+    <title>The Pet Machine</title>
+    <desc>Un canal para amantes de los perros con consejos de expertos, historias conmovedoras, ideas para adiestramiento y cuidados para mascotas. Muestra la alegría, las peculiaridades y la compañía que los perros aportan a la vida diaria.</desc>
+    <icon src="https://d3b6luslimvglo.cloudfront.net/images/79/rlaxximages/channels-rescaled/promographic/unleashed_promographic.jpg"/>
+  </programme>
   <programme start="20261226191117 +0000" stop="20261226194217 +0000" channel="411588003363298938">
     <title>Countdown: The Funniest Pets</title>
     <desc>The Pet Collective es el canal para todos los amantes de las mascotas y aporta gran diversión a las mascotas y sus dueños con los mejores vídeos, noticias, productos, tutoriales.</desc>
@@ -10400,10 +10411,10 @@ personajes, en grandes aventuras en un gran planeta, buscando grandes respuestas
     <desc>People are Awasome presenta una gran variedad de deportes extremos, actividades y hazañas increíbles, desde parkour a fútbol estilo libre, acrobacias o salto BASE. El canal fomenta la creatividad, el talento y los logros humanos.</desc>
     <icon src="https://d3b6luslimvglo.cloudfront.net/images/79/rlaxximages/channels-rescaled/promographic/peopleareawesome_promographic.jpg"/>
   </programme>
-  <programme start="20261226184757 +0000" stop="20261226191857 +0000" channel="411588392116624389">
-    <title>World's Most Expensive Fails</title>
-    <desc>FailArmy abraza el lado más ligero de la vida, donde la risa es la cura para esos momentos inevitables en los que todos fracasamos. El canal ofrece la mejor colección de vídeos de fracasos, chistes divertidos y comedia.</desc>
-    <icon src="https://d3b6luslimvglo.cloudfront.net/images/79/rlaxximages/channels-rescaled/promographic/failarmy_promographic.jpg"/>
+  <programme start="20261227074742 +0000" stop="20261227081942 +0000" channel="411588625798144805">
+    <title>Exhibition Awesome</title>
+    <desc>People are Awasome presenta una gran variedad de deportes extremos, actividades y hazañas increíbles, desde parkour a fútbol estilo libre, acrobacias o salto BASE. El canal fomenta la creatividad, el talento y los logros humanos.</desc>
+    <icon src="https://d3b6luslimvglo.cloudfront.net/images/79/rlaxximages/channels-rescaled/promographic/peopleareawesome_promographic.jpg"/>
   </programme>
   <programme start="20261226191857 +0000" stop="20261226194957 +0000" channel="411588392116624389">
     <title>World's Most Expensive Fails</title>
@@ -11390,11 +11401,6 @@ personajes, en grandes aventuras en un gran planeta, buscando grandes respuestas
     <desc>Afroland Faith presenta historias centradas en la fe que exploran la redención, el crecimiento espiritual y la conexión con las comunidades africanas.</desc>
     <icon src="https://d3b6luslimvglo.cloudfront.net/images/79/rlaxximages/channels-rescaled/promographic/afrolandfaith_promographic.jpg"/>
   </programme>
-  <programme start="20261226192253 +0000" stop="20261226193529 +0000" channel="1034986045911343821">
-    <title>Julian Kartun es Lauri Mami</title>
-    <desc>Entre el grupo de mamis la organizacion de los cumples y la tarea del cole Lauri se hace un huequito para la vianda de los reyes de la casa</desc>
-    <icon src="https://d3b6luslimvglo.cloudfront.net/images/79/rlaxximages/channels-rescaled/promographic/trufatv_promographic.jpg"/>
-  </programme>
   <programme start="20261226193529 +0000" stop="20261226194739 +0000" channel="1034986045911343821">
     <title>Picante con Felipe Colombo</title>
     <desc>Con Felipe Colombo visitamos Fuego un espacio donde conviven clases de cocina y cenas a puertas cerradas Aprendimos a preparar dos chutneys picantes acompanados con queso brie y morcilla</desc>
@@ -11685,6 +11691,11 @@ personajes, en grandes aventuras en un gran planeta, buscando grandes respuestas
     <desc>Con Felipe Colombo visitamos Fuego un espacio donde conviven clases de cocina y cenas a puertas cerradas Aprendimos a preparar dos chutneys picantes acompanados con queso brie y morcilla</desc>
     <icon src="https://d3b6luslimvglo.cloudfront.net/images/79/rlaxximages/channels-rescaled/promographic/trufatv_promographic.jpg"/>
   </programme>
+  <programme start="20261227074711 +0000" stop="20261227080020 +0000" channel="1034986045911343821">
+    <title>Picante con Felipe Colombo</title>
+    <desc>Con Felipe Colombo visitamos Fuego un espacio donde conviven clases de cocina y cenas a puertas cerradas Aprendimos a preparar dos chutneys picantes acompanados con queso brie y morcilla</desc>
+    <icon src="https://d3b6luslimvglo.cloudfront.net/images/79/rlaxximages/channels-rescaled/promographic/trufatv_promographic.jpg"/>
+  </programme>
   <programme start="20261226190131 +0000" stop="20261226192912 +0000" channel="1065522377628650141">
     <title>PIQUE ASSIETTE S09</title>
     <desc>Sabores, historias y arte culinario se unen en un canal que explora la gastronomía mundial a través de chefs célebres, tradiciones locales, vibrantes culturas alimentarias y la pasión detrás de cada plato inolvidable.</desc>
@@ -11855,20 +11866,10 @@ personajes, en grandes aventuras en un gran planeta, buscando grandes respuestas
     <desc>Sabores, historias y arte culinario se unen en un canal que explora la gastronomía mundial a través de chefs célebres, tradiciones locales, vibrantes culturas alimentarias y la pasión detrás de cada plato inolvidable.</desc>
     <icon src="https://d3b6luslimvglo.cloudfront.net/images/79/rlaxximages/channels-rescaled/promographic/tv5mondepluschefs_promographic.jpg"/>
   </programme>
-  <programme start="20261226194148 +0000" stop="20261226194315 +0000" channel="956148002287389585">
-    <title>Brewing with AeroPress Go after Ice Skating by Brandon Royce</title>
-    <desc>crema.tv explora todo lo relacionado con el café: desde consejos de preparación y equipamiento hasta cultura y estilo de vida cafetero. Los espectadores acompañan a apasionados amantes del café que comparten historias sobre sus granos favoritos y el alma detrás de cada taza.</desc>
-    <icon src="https://d3b6luslimvglo.cloudfront.net/images/79/rlaxximages/channels-rescaled/promographic/crematv_promographic.jpg"/>
-  </programme>
-  <programme start="20261226194315 +0000" stop="20261226194916 +0000" channel="956148002287389585">
-    <title>Towards the Wind - Aneecha</title>
-    <desc>Feel the crema vibes!</desc>
-    <icon src="https://d3b6luslimvglo.cloudfront.net/images/79/rlaxximages/channels-rescaled/promographic/crematv_promographic.jpg"/>
-  </programme>
-  <programme start="20261226194916 +0000" stop="20261226195015 +0000" channel="956148002287389585">
-    <title>Dalgona Coffee</title>
-    <desc>crema.tv explora todo lo relacionado con el café: desde consejos de preparación y equipamiento hasta cultura y estilo de vida cafetero. Los espectadores acompañan a apasionados amantes del café que comparten historias sobre sus granos favoritos y el alma detrás de cada taza.</desc>
-    <icon src="https://d3b6luslimvglo.cloudfront.net/images/79/rlaxximages/channels-rescaled/promographic/crematv_promographic.jpg"/>
+  <programme start="20261227075118 +0000" stop="20261227081821 +0000" channel="1065522377628650141">
+    <title>PIQUE ASSIETTE S07</title>
+    <desc>Sabores, historias y arte culinario se unen en un canal que explora la gastronomía mundial a través de chefs célebres, tradiciones locales, vibrantes culturas alimentarias y la pasión detrás de cada plato inolvidable.</desc>
+    <icon src="https://d3b6luslimvglo.cloudfront.net/images/79/rlaxximages/channels-rescaled/promographic/tv5mondepluschefs_promographic.jpg"/>
   </programme>
   <programme start="20261226195015 +0000" stop="20261226195355 +0000" channel="956148002287389585">
     <title>Kooka Coffee New Coffee Truck</title>
@@ -11877,7 +11878,7 @@ personajes, en grandes aventuras en un gran planeta, buscando grandes respuestas
   </programme>
   <programme start="20261226195355 +0000" stop="20261226195752 +0000" channel="956148002287389585">
     <title>48 Hours in Bangkok in Thailand</title>
-    <desc>crema.tv explora todo lo relacionado con el café: desde consejos de preparación y equipamiento hasta cultura y estilo de vida cafetero. Los espectadores acompañan a apasionados amantes del café que comparten historias sobre sus granos favoritos y el alma detrás de cada taza.</desc>
+    <desc>Feel the crema vibes!</desc>
     <icon src="https://d3b6luslimvglo.cloudfront.net/images/79/rlaxximages/channels-rescaled/promographic/crematv_promographic.jpg"/>
   </programme>
   <programme start="20261226195752 +0000" stop="20261226200000 +0000" channel="956148002287389585">
@@ -12372,7 +12373,7 @@ personajes, en grandes aventuras en un gran planeta, buscando grandes respuestas
   </programme>
   <programme start="20261227035355 +0000" stop="20261227035752 +0000" channel="956148002287389585">
     <title>48 Hours in Bangkok in Thailand</title>
-    <desc>crema.tv explora todo lo relacionado con el café: desde consejos de preparación y equipamiento hasta cultura y estilo de vida cafetero. Los espectadores acompañan a apasionados amantes del café que comparten historias sobre sus granos favoritos y el alma detrás de cada taza.</desc>
+    <desc>Feel the crema vibes!</desc>
     <icon src="https://d3b6luslimvglo.cloudfront.net/images/79/rlaxximages/channels-rescaled/promographic/crematv_promographic.jpg"/>
   </programme>
   <programme start="20261227035752 +0000" stop="20261227040000 +0000" channel="956148002287389585">
@@ -12612,6 +12613,21 @@ personajes, en grandes aventuras en un gran planeta, buscando grandes respuestas
   </programme>
   <programme start="20261227074044 +0000" stop="20261227074748 +0000" channel="956148002287389585">
     <title>Best Coffee In The World in Mexico in Chiapas</title>
+    <desc>crema.tv explora todo lo relacionado con el café: desde consejos de preparación y equipamiento hasta cultura y estilo de vida cafetero. Los espectadores acompañan a apasionados amantes del café que comparten historias sobre sus granos favoritos y el alma detrás de cada taza.</desc>
+    <icon src="https://d3b6luslimvglo.cloudfront.net/images/79/rlaxximages/channels-rescaled/promographic/crematv_promographic.jpg"/>
+  </programme>
+  <programme start="20261227074748 +0000" stop="20261227075157 +0000" channel="956148002287389585">
+    <title>Cafe shops in Chiang mai</title>
+    <desc>crema.tv explora todo lo relacionado con el café: desde consejos de preparación y equipamiento hasta cultura y estilo de vida cafetero. Los espectadores acompañan a apasionados amantes del café que comparten historias sobre sus granos favoritos y el alma detrás de cada taza.</desc>
+    <icon src="https://d3b6luslimvglo.cloudfront.net/images/79/rlaxximages/channels-rescaled/promographic/crematv_promographic.jpg"/>
+  </programme>
+  <programme start="20261227075157 +0000" stop="20261227075342 +0000" channel="956148002287389585">
+    <title>Caparezza Espresso Bar on Relocating to the City</title>
+    <desc>crema.tv explora todo lo relacionado con el café: desde consejos de preparación y equipamiento hasta cultura y estilo de vida cafetero. Los espectadores acompañan a apasionados amantes del café que comparten historias sobre sus granos favoritos y el alma detrás de cada taza.</desc>
+    <icon src="https://d3b6luslimvglo.cloudfront.net/images/79/rlaxximages/channels-rescaled/promographic/crematv_promographic.jpg"/>
+  </programme>
+  <programme start="20261227075342 +0000" stop="20261227080000 +0000" channel="956148002287389585">
+    <title>Changing the Kopi Game with Third Generation Hawkers</title>
     <desc>crema.tv explora todo lo relacionado con el café: desde consejos de preparación y equipamiento hasta cultura y estilo de vida cafetero. Los espectadores acompañan a apasionados amantes del café que comparten historias sobre sus granos favoritos y el alma detrás de cada taza.</desc>
     <icon src="https://d3b6luslimvglo.cloudfront.net/images/79/rlaxximages/channels-rescaled/promographic/crematv_promographic.jpg"/>
   </programme>
@@ -12888,6 +12904,11 @@ personajes, en grandes aventuras en un gran planeta, buscando grandes respuestas
   <programme start="20261227071202 +0000" stop="20261227074601 +0000" channel="1034986045911343820">
     <title>El Gran Vuelo de Francia, Provenza Alpes Costa Azul</title>
     <desc>Un viaje apasionante a través del patrimonio natural y cultural del planeta, capturando la belleza de la vida y la biodiversidad para preservar la memoria viva del mundo.</desc>
+    <icon src="https://d3b6luslimvglo.cloudfront.net/images/79/rlaxximages/channels-rescaled/promographic/theexplorers_promographic.jpg"/>
+  </programme>
+  <programme start="20261227074601 +0000" stop="20261227084118 +0000" channel="1034986045911343820">
+    <title>Indonesia: Bosques de lo extraño</title>
+    <desc>Los Exploradores se adentran en un mundo extraño y desconcertante en los últimos bosques de Indonesia. Los árboles son el epítome de la rareza, como las higueras estranguladoras: estos gigantes asfixian al árbol que los cobija y al mismo tiempo dan cobijo a una fauna increíble.</desc>
     <icon src="https://d3b6luslimvglo.cloudfront.net/images/79/rlaxximages/channels-rescaled/promographic/theexplorers_promographic.jpg"/>
   </programme>
   <programme start="20261226160000 +0000" stop="20261226180000 +0000" channel="530040610393425513">
@@ -13265,11 +13286,6 @@ personajes, en grandes aventuras en un gran planeta, buscando grandes respuestas
     <desc>Docu Vision es una colección curada de documentales que exploran historia, ciencia, cultura, investigaciones y debates provocativos de todo el mundo.</desc>
     <icon src="https://d3b6luslimvglo.cloudfront.net/images/79/rlaxximages/channels-rescaled/promographic/docuvision_promographic.jpg"/>
   </programme>
-  <programme start="20261226181008 +0000" stop="20261226184105 +0000" channel="1022125030546936777">
-    <title>Zenith</title>
-    <desc>Una mirada inmersiva al universo a través de documentales que investigan maravillas cósmicas, eventos astronómicos y exploración espacial.</desc>
-    <icon src="https://d3b6luslimvglo.cloudfront.net/images/79/rlaxximages/channels-rescaled/promographic/spaceseries_promographic.jpg"/>
-  </programme>
   <programme start="20261226184105 +0000" stop="20261226194637 +0000" channel="1022125030546936777">
     <title>Aurora</title>
     <desc>Field equations related to General Relativity revealed the possibility of celestial bodies with mass so great that nothing, not even light, could escape from them. Einstein thought this was an anomaly, but by the 1960s, evidence of the existence of Black Holes was growing. In 2017, a collaboration between radio telescopes around the world managed to capture an image of the swirling activity surrounding a Black Hole.</desc>
@@ -13277,7 +13293,7 @@ personajes, en grandes aventuras en un gran planeta, buscando grandes respuestas
   </programme>
   <programme start="20261226194637 +0000" stop="20261226201859 +0000" channel="1022125030546936777">
     <title>Zenith</title>
-    <desc>Una mirada inmersiva al universo a través de documentales que investigan maravillas cósmicas, eventos astronómicos y exploración espacial.</desc>
+    <desc>Currently the only destination for Astronauts and Cosmonauts is the orbiting research platform known as the International Space Station.</desc>
     <icon src="https://d3b6luslimvglo.cloudfront.net/images/79/rlaxximages/channels-rescaled/promographic/spaceseries_promographic.jpg"/>
   </programme>
   <programme start="20261226201859 +0000" stop="20261226204938 +0000" channel="1022125030546936777">
@@ -13517,6 +13533,11 @@ personajes, en grandes aventuras en un gran planeta, buscando grandes respuestas
   </programme>
   <programme start="20261227073424 +0000" stop="20261227074750 +0000" channel="879572040829901641">
     <title>Coral Comeback</title>
+    <desc>WaterBear selecciona cortometrajes, documentales y series galardonados sobre biodiversidad, acción climática, sostenibilidad y más. Con un enfoque en inspirar la acción y fomentar la comprensión, el canal tiene como objetivo despertar la pasión por un futuro más sostenible.</desc>
+    <icon src="https://d3b6luslimvglo.cloudfront.net/images/79/rlaxximages/channels-rescaled/promographic/waterbear_promographic.jpg"/>
+  </programme>
+  <programme start="20261227074750 +0000" stop="20261227080123 +0000" channel="879572040829901641">
+    <title>Seabird Sanctuary</title>
     <desc>WaterBear selecciona cortometrajes, documentales y series galardonados sobre biodiversidad, acción climática, sostenibilidad y más. Con un enfoque en inspirar la acción y fomentar la comprensión, el canal tiene como objetivo despertar la pasión por un futuro más sostenible.</desc>
     <icon src="https://d3b6luslimvglo.cloudfront.net/images/79/rlaxximages/channels-rescaled/promographic/waterbear_promographic.jpg"/>
   </programme>
@@ -13914,11 +13935,6 @@ MotoRRacing covers a plethora of past and current events and championships highl
     <title>Shifting Gears</title>
     <desc>Drive + Speed ofrece la experiencia más completa de la Fórmula 1, con circuitos legendarios, pilotos célebres y carreras inolvidables del emocionante mundo del automovilismo.</desc>
     <icon src="https://d3b6luslimvglo.cloudfront.net/images/79/rlaxximages/channels-rescaled/promographic/driveplusspeed_promographic.jpg"/>
-  </programme>
-  <programme start="20261226180000 +0000" stop="20261226190000 +0000" channel="403930522944276154">
-    <title>Chasing Speed: Episode 2</title>
-    <desc>NHRA TV es el canal para todos los amantes del automovilismo. Muchos contenidos de carreras, eventos en directo y una amplia biblioteca de archivos de la NHRA con programas que se emiten por primera vez.</desc>
-    <icon src="https://d3b6luslimvglo.cloudfront.net/images/79/rlaxximages/channels-rescaled/promographic/nhratv_promographic.jpg"/>
   </programme>
   <programme start="20261226190000 +0000" stop="20261226195359 +0000" channel="403930522944276154">
     <title>Chasing Speed: Episode 3</title>
@@ -14775,11 +14791,6 @@ MotoRRacing covers a plethora of past and current events and championships highl
     <desc>Deluxe Lounge ofrece música de salón con vistas panorámicas de la ciudad. Deja pasar el día y disfruta de un tiempo para ti mismo, o utiliza este canal para concentrarte, relajarte, aprender o escuchar música de fondo.</desc>
     <icon src="https://d3b6luslimvglo.cloudfront.net/images/79/rlaxximages/channels-rescaled/promographic/deluxeloungehd_promographic.jpg"/>
   </programme>
-  <programme start="20261226190325 +0000" stop="20261226191406 +0000" channel="942280082834594500">
-    <title>Los Americanos</title>
-    <desc>From vibrant cities to remote landscapes, this channel showcases award-winning travel stories, documentaries, and series that celebrate exploration, culture, and unforgettable experiences around the globe.</desc>
-    <icon src="https://d3b6luslimvglo.cloudfront.net/images/79/rlaxximages/channels-rescaled/promographic/journytv_promographic.jpg"/>
-  </programme>
   <programme start="20261226191406 +0000" stop="20261226194804 +0000" channel="942280082834594500">
     <title>Ciudades de Aventura</title>
     <desc>Jonathan Thompson explora los lados aventureros de Sacramento, Long Beach y Portland.</desc>
@@ -14787,7 +14798,7 @@ MotoRRacing covers a plethora of past and current events and championships highl
   </programme>
   <programme start="20261226194804 +0000" stop="20261226200933 +0000" channel="942280082834594500">
     <title>Ritmos Americanos</title>
-    <desc>From vibrant cities to remote landscapes, this channel showcases award-winning travel stories, documentaries, and series that celebrate exploration, culture, and unforgettable experiences around the globe.</desc>
+    <desc>Chunz y Makh descubren la música de montaña de los Apalaches y el clogging en Asheville, Carolina del Norte.</desc>
     <icon src="https://d3b6luslimvglo.cloudfront.net/images/79/rlaxximages/channels-rescaled/promographic/journytv_promographic.jpg"/>
   </programme>
   <programme start="20261226200933 +0000" stop="20261226202047 +0000" channel="942280082834594500">
@@ -14955,11 +14966,6 @@ MotoRRacing covers a plethora of past and current events and championships highl
     <desc>From vibrant cities to remote landscapes, this channel showcases award-winning travel stories, documentaries, and series that celebrate exploration, culture, and unforgettable experiences around the globe.</desc>
     <icon src="https://d3b6luslimvglo.cloudfront.net/images/79/rlaxximages/channels-rescaled/promographic/journytv_promographic.jpg"/>
   </programme>
-  <programme start="20261226185524 +0000" stop="20261226192404 +0000" channel="1065522377628650143">
-    <title>Passe moi les jumelles S12</title>
-    <desc>A stylish journey through travel, design, fashion, and modern living, featuring inspiring destinations, creative minds, and cultural trends that are shaping the art of living around the world.</desc>
-    <icon src="https://d3b6luslimvglo.cloudfront.net/images/79/rlaxximages/channels-rescaled/promographic/tv5mondeplusvoyage_promographic.jpg"/>
-  </programme>
   <programme start="20261226192404 +0000" stop="20261226195218 +0000" channel="1065522377628650143">
     <title>VERSION FRANCAISE-S11</title>
     <desc>La Cité du vitrail de Troyes retrace près de dix siècles d'histoire. À Paris, l'artiste textile Aude Franjou fait grimper le lin sur la colonne de Juillet, place de la Bastille. Dans un esprit théâtral, Palomo Spain brouille les genres. Rencontre avec l'artiste et ébéniste Maxim, créateur de l'atelier Oodelally.</desc>
@@ -14967,7 +14973,7 @@ MotoRRacing covers a plethora of past and current events and championships highl
   </programme>
   <programme start="20261226195218 +0000" stop="20261226200000 +0000" channel="1065522377628650143">
     <title>#VF S09</title>
-    <desc>A stylish journey through travel, design, fashion, and modern living, featuring inspiring destinations, creative minds, and cultural trends that are shaping the art of living around the world.</desc>
+    <desc>Mode, design, gastronomie, art de vivre... Découvrez le chic à la française !</desc>
     <icon src="https://d3b6luslimvglo.cloudfront.net/images/79/rlaxximages/channels-rescaled/promographic/tv5mondeplusvoyage_promographic.jpg"/>
   </programme>
   <programme start="20261226200000 +0000" stop="20261226202513 +0000" channel="1065522377628650143">
@@ -15150,15 +15156,10 @@ MotoRRacing covers a plethora of past and current events and championships highl
     <desc>A stylish journey through travel, design, fashion, and modern living, featuring inspiring destinations, creative minds, and cultural trends that are shaping the art of living around the world.</desc>
     <icon src="https://d3b6luslimvglo.cloudfront.net/images/79/rlaxximages/channels-rescaled/promographic/tv5mondeplusvoyage_promographic.jpg"/>
   </programme>
-  <programme start="20261226183959 +0000" stop="20261226185454 +0000" channel="968837716807123414">
-    <title>Rapa Nui - Easter Island</title>
-    <desc>Aventuras viajeras e historias gastronómicas desde todos los rincones del mundo. Cocina local, mercados y culturas que se descubren a través del paladar.</desc>
-    <icon src="https://d3b6luslimvglo.cloudfront.net/images/79/rlaxximages/channels-rescaled/promographic/travelandfoodtv_promographic.jpg"/>
-  </programme>
-  <programme start="20261226185454 +0000" stop="20261226194553 +0000" channel="968837716807123414">
-    <title>Florence - Italy</title>
-    <desc>Florence - Italy.</desc>
-    <icon src="https://d3b6luslimvglo.cloudfront.net/images/79/rlaxximages/channels-rescaled/promographic/travelandfoodtv_promographic.jpg"/>
+  <programme start="20261227075337 +0000" stop="20261227082316 +0000" channel="1065522377628650143">
+    <title>DESTINATION FRANCOPHONIE 2025-2026</title>
+    <desc>A stylish journey through travel, design, fashion, and modern living, featuring inspiring destinations, creative minds, and cultural trends that are shaping the art of living around the world.</desc>
+    <icon src="https://d3b6luslimvglo.cloudfront.net/images/79/rlaxximages/channels-rescaled/promographic/tv5mondeplusvoyage_promographic.jpg"/>
   </programme>
   <programme start="20261226194553 +0000" stop="20261226194902 +0000" channel="968837716807123414">
     <title>Rickys Fish Tacos Tacologia</title>
@@ -15167,7 +15168,7 @@ MotoRRacing covers a plethora of past and current events and championships highl
   </programme>
   <programme start="20261226194902 +0000" stop="20261226201006 +0000" channel="968837716807123414">
     <title>Cook Like A Champion | Season 3; Episode 9</title>
-    <desc>Aventuras viajeras e historias gastronómicas desde todos los rincones del mundo. Cocina local, mercados y culturas que se descubren a través del paladar.</desc>
+    <desc>Cook Like A Champion | Season 3; Episode 9.</desc>
     <icon src="https://d3b6luslimvglo.cloudfront.net/images/79/rlaxximages/channels-rescaled/promographic/travelandfoodtv_promographic.jpg"/>
   </programme>
   <programme start="20261226201006 +0000" stop="20261226202509 +0000" channel="968837716807123414">
@@ -15345,10 +15346,10 @@ MotoRRacing covers a plethora of past and current events and championships highl
     <desc>Aventuras viajeras e historias gastronómicas desde todos los rincones del mundo. Cocina local, mercados y culturas que se descubren a través del paladar.</desc>
     <icon src="https://d3b6luslimvglo.cloudfront.net/images/79/rlaxximages/channels-rescaled/promographic/travelandfoodtv_promographic.jpg"/>
   </programme>
-  <programme start="20261226185527 +0000" stop="20261226192439 +0000" channel="910027172377794537">
-    <title>Piri’s Tiki Tour S5 - &quot;Bluff&quot;</title>
-    <desc>INTRAVEL explora destinos impresionantes, conexiones culturales y experiencias inolvidables. Los espectadores pueden sumergirse en paisajes diversos, tradiciones únicas y la belleza de la exploración, ofreciendo una nueva perspectiva sobre los viajes y la aventura.</desc>
-    <icon src="https://d3b6luslimvglo.cloudfront.net/images/79/rlaxximages/channels-rescaled/promographic/intravel_promographic.jpg"/>
+  <programme start="20261227074509 +0000" stop="20261227075611 +0000" channel="968837716807123414">
+    <title>The Bomb Barbeque</title>
+    <desc>Aventuras viajeras e historias gastronómicas desde todos los rincones del mundo. Cocina local, mercados y culturas que se descubren a través del paladar.</desc>
+    <icon src="https://d3b6luslimvglo.cloudfront.net/images/79/rlaxximages/channels-rescaled/promographic/travelandfoodtv_promographic.jpg"/>
   </programme>
   <programme start="20261226192439 +0000" stop="20261226195357 +0000" channel="910027172377794537">
     <title>Piri’s Tiki Tour S5 - &quot;Wellington&quot;</title>
@@ -15357,7 +15358,7 @@ MotoRRacing covers a plethora of past and current events and championships highl
   </programme>
   <programme start="20261226195357 +0000" stop="20261226202311 +0000" channel="910027172377794537">
     <title>Piri’s Tiki Tour S5 - &quot;Raglan&quot;</title>
-    <desc>INTRAVEL explora destinos impresionantes, conexiones culturales y experiencias inolvidables. Los espectadores pueden sumergirse en paisajes diversos, tradiciones únicas y la belleza de la exploración, ofreciendo una nueva perspectiva sobre los viajes y la aventura.</desc>
+    <desc>Piri’s hosted by his high school friend, Jordan, &amp; Ex All Black ,Liam Messam, where they target snapper, and he learns some jetski water safety from the team at Aotearoa Water Patrol.</desc>
     <icon src="https://d3b6luslimvglo.cloudfront.net/images/79/rlaxximages/channels-rescaled/promographic/intravel_promographic.jpg"/>
   </programme>
   <programme start="20261226202311 +0000" stop="20261226212628 +0000" channel="910027172377794537">
@@ -15775,11 +15776,6 @@ MotoRRacing covers a plethora of past and current events and championships highl
     <desc>Escape TV explora los paraísos más deslumbrantes del mundo con una mirada inmersiva que revela paisajes serenos y destinos de ensueño.</desc>
     <icon src="https://d3b6luslimvglo.cloudfront.net/images/79/rlaxximages/channels-rescaled/promographic/escapetv_promographic.jpg"/>
   </programme>
-  <programme start="20261226185801 +0000" stop="20261226192025 +0000" channel="886575206863735142">
-    <title>Ideas En 5 minutos</title>
-    <desc>Ideas en 5 minutos es la marca digital de bricolaje más vista del mundo y es conocido por sus manualidades creativas y constructivas que muestran una variedad de soluciones divertidas a problemas cotidianos.</desc>
-    <icon src="https://d3b6luslimvglo.cloudfront.net/images/79/rlaxximages/channels-rescaled/promographic/5minutecraftses_promographic.jpg"/>
-  </programme>
   <programme start="20261226192025 +0000" stop="20261226194805 +0000" channel="886575206863735142">
     <title>Ideas En 5 minutos</title>
     <desc>Descubre unos árboles maravillosos de Navidad que puedes crear de inmediato, así como unos trucos.</desc>
@@ -15787,7 +15783,7 @@ MotoRRacing covers a plethora of past and current events and championships highl
   </programme>
   <programme start="20261226194805 +0000" stop="20261226201008 +0000" channel="886575206863735142">
     <title>Ideas En 5 minutos</title>
-    <desc>Ideas en 5 minutos es la marca digital de bricolaje más vista del mundo y es conocido por sus manualidades creativas y constructivas que muestran una variedad de soluciones divertidas a problemas cotidianos.</desc>
+    <desc>Decoración navideña DIY económica: adornos de tiendas de descuento, letreros de cartón y centros.</desc>
     <icon src="https://d3b6luslimvglo.cloudfront.net/images/79/rlaxximages/channels-rescaled/promographic/5minutecraftses_promographic.jpg"/>
   </programme>
   <programme start="20261226201008 +0000" stop="20261226203135 +0000" channel="886575206863735142">
@@ -15940,10 +15936,10 @@ MotoRRacing covers a plethora of past and current events and championships highl
     <desc>Ideas en 5 minutos es la marca digital de bricolaje más vista del mundo y es conocido por sus manualidades creativas y constructivas que muestran una variedad de soluciones divertidas a problemas cotidianos.</desc>
     <icon src="https://d3b6luslimvglo.cloudfront.net/images/79/rlaxximages/channels-rescaled/promographic/5minutecraftses_promographic.jpg"/>
   </programme>
-  <programme start="20261226185901 +0000" stop="20261226192631 +0000" channel="886573793437944348">
-    <title>123GO! Spanish</title>
-    <desc>123 GO! Con trucos fáciles de maquillaje y moda, bromas desenfadadas y observaciones divertidas, 123 GO! ofrece videos entretenidos y positivos sobre todo lo que está de moda en este momento.</desc>
-    <icon src="https://d3b6luslimvglo.cloudfront.net/images/79/rlaxximages/channels-rescaled/promographic/123goes_promographic.jpg"/>
+  <programme start="20261227075219 +0000" stop="20261227082210 +0000" channel="886575206863735142">
+    <title>Ideas En 5 minutos</title>
+    <desc>Ideas en 5 minutos es la marca digital de bricolaje más vista del mundo y es conocido por sus manualidades creativas y constructivas que muestran una variedad de soluciones divertidas a problemas cotidianos.</desc>
+    <icon src="https://d3b6luslimvglo.cloudfront.net/images/79/rlaxximages/channels-rescaled/promographic/5minutecraftses_promographic.jpg"/>
   </programme>
   <programme start="20261226192631 +0000" stop="20261226194958 +0000" channel="886573793437944348">
     <title>123GO! Spanish</title>
@@ -15952,7 +15948,7 @@ MotoRRacing covers a plethora of past and current events and championships highl
   </programme>
   <programme start="20261226194958 +0000" stop="20261226202121 +0000" channel="886573793437944348">
     <title>123GO! Spanish</title>
-    <desc>123 GO! Con trucos fáciles de maquillaje y moda, bromas desenfadadas y observaciones divertidas, 123 GO! ofrece videos entretenidos y positivos sobre todo lo que está de moda en este momento.</desc>
+    <desc>La Navidad ya está aquí.</desc>
     <icon src="https://d3b6luslimvglo.cloudfront.net/images/79/rlaxximages/channels-rescaled/promographic/123goes_promographic.jpg"/>
   </programme>
   <programme start="20261226202121 +0000" stop="20261226205305 +0000" channel="886573793437944348">
@@ -16332,6 +16328,11 @@ MotoRRacing covers a plethora of past and current events and championships highl
   </programme>
   <programme start="20261227073801 +0000" stop="20261227074855 +0000" channel="1022125030546936774">
     <title>Navratri Special Rangoli</title>
+    <desc>DIY Art es un centro creativo lleno de tutoriales sencillos en origami, rangoli y una amplia variedad de manualidades, inspirando la expresión artística para todas las edades.</desc>
+    <icon src="https://d3b6luslimvglo.cloudfront.net/images/79/rlaxximages/channels-rescaled/promographic/diyart_promographic.jpg"/>
+  </programme>
+  <programme start="20261227074855 +0000" stop="20261227080137 +0000" channel="1022125030546936774">
+    <title>Navratri Rangoli</title>
     <desc>DIY Art es un centro creativo lleno de tutoriales sencillos en origami, rangoli y una amplia variedad de manualidades, inspirando la expresión artística para todas las edades.</desc>
     <icon src="https://d3b6luslimvglo.cloudfront.net/images/79/rlaxximages/channels-rescaled/promographic/diyart_promographic.jpg"/>
   </programme>
@@ -16935,6 +16936,11 @@ MotoRRacing covers a plethora of past and current events and championships highl
     <desc>From vibrant cities to remote landscapes, this channel showcases award-winning travel stories, documentaries, and series that celebrate exploration, culture, and unforgettable experiences around the globe.</desc>
     <icon src="https://d3b6luslimvglo.cloudfront.net/images/79/rlaxximages/channels-rescaled/promographic/journytv_promographic.jpg"/>
   </programme>
+  <programme start="20261227074811 +0000" stop="20261227081616 +0000" channel="905558162617737047">
+    <title>Jet Set</title>
+    <desc>From vibrant cities to remote landscapes, this channel showcases award-winning travel stories, documentaries, and series that celebrate exploration, culture, and unforgettable experiences around the globe.</desc>
+    <icon src="https://d3b6luslimvglo.cloudfront.net/images/79/rlaxximages/channels-rescaled/promographic/journytv_promographic.jpg"/>
+  </programme>
   <programme start="20261226180000 +0000" stop="20261226190000 +0000" channel="1022680398146637012">
     <title>CNA Originals</title>
     <desc>Este canal de documentales y actualidad ofrece una mirada profunda a Asia mediante relatos reveladores, periodismo de investigación y reportajes premiados. Aborda temas sociales, políticos y culturales desde una perspectiva regional única.</desc>
@@ -17110,11 +17116,6 @@ MotoRRacing covers a plethora of past and current events and championships highl
     <desc>time2Rlx takes viewers on a soothing visual journey through Earth’s stunning landscapes and ever-changing seasons. From vast oceans to serene nature scenes, the channel showcases the beauty and tranquility of the natural world.</desc>
     <icon src="https://d3b6luslimvglo.cloudfront.net/images/79/rlaxximages/channels-rescaled/promographic/wedotvtime2rlx_promographic.jpg"/>
   </programme>
-  <programme start="20261226184955 +0000" stop="20261226192034 +0000" channel="1088385876566278484">
-    <title>Put Your Car On TV</title>
-    <desc>Where speed meets style, this channel explores every side of automotive culture from high-speed racing and iconic cars to road-trip adventures, engineering, and the stories behind the world's most remarkable machines.</desc>
-    <icon src="https://d3b6luslimvglo.cloudfront.net/images/79/rlaxximages/channels-rescaled/promographic/wedotvcars_promographic.jpg"/>
-  </programme>
   <programme start="20261226192034 +0000" stop="20261226195202 +0000" channel="1088385876566278484">
     <title>4x4</title>
     <desc>Even though the Mercedes-AMG A45 Performmaster has just four cylinders, its sound is similar to its V8-colleagues by AMG. Also - the car tuning company MTM offers a similarly powerful alternative, based on an Audi - the RS3 R.</desc>
@@ -17122,7 +17123,7 @@ MotoRRacing covers a plethora of past and current events and championships highl
   </programme>
   <programme start="20261226195202 +0000" stop="20261226202157 +0000" channel="1088385876566278484">
     <title>4x4</title>
-    <desc>Where speed meets style, this channel explores every side of automotive culture from high-speed racing and iconic cars to road-trip adventures, engineering, and the stories behind the world's most remarkable machines.</desc>
+    <desc>Functional transporters offer high payload and lots of storage space, and the new Volkswagen Crafter is no exception. How does it fare in comparison to the iconic Mercedes Sprinter. Also - the nearly indestructible and also iconic Unimog by Mercedes.</desc>
     <icon src="https://d3b6luslimvglo.cloudfront.net/images/79/rlaxximages/channels-rescaled/promographic/wedotvcars_promographic.jpg"/>
   </programme>
   <programme start="20261226202157 +0000" stop="20261226205129 +0000" channel="1088385876566278484">
@@ -17242,6 +17243,11 @@ MotoRRacing covers a plethora of past and current events and championships highl
   </programme>
   <programme start="20261227072227 +0000" stop="20261227075118 +0000" channel="1088385876566278484">
     <title>Car History</title>
+    <desc>Where speed meets style, this channel explores every side of automotive culture from high-speed racing and iconic cars to road-trip adventures, engineering, and the stories behind the world's most remarkable machines.</desc>
+    <icon src="https://d3b6luslimvglo.cloudfront.net/images/79/rlaxximages/channels-rescaled/promographic/wedotvcars_promographic.jpg"/>
+  </programme>
+  <programme start="20261227075118 +0000" stop="20261227082010 +0000" channel="1088385876566278484">
+    <title>Supercars</title>
     <desc>Where speed meets style, this channel explores every side of automotive culture from high-speed racing and iconic cars to road-trip adventures, engineering, and the stories behind the world's most remarkable machines.</desc>
     <icon src="https://d3b6luslimvglo.cloudfront.net/images/79/rlaxximages/channels-rescaled/promographic/wedotvcars_promographic.jpg"/>
   </programme>
@@ -17595,16 +17601,6 @@ MotoRRacing covers a plethora of past and current events and championships highl
     <desc>In Touch+ delivers faith-based programming rooted in Dr. Charles Stanley's 45 years of ministry. With a vast library of inspiring content, it offers uplifting teachings and timeless messages that resonate with audiences across generations.</desc>
     <icon src="https://d3b6luslimvglo.cloudfront.net/images/79/rlaxximages/channels-rescaled/promographic/intouchplus_promographic.jpg"/>
   </programme>
-  <programme start="20261226193215 +0000" stop="20261226194021 +0000" channel="956148002287389580">
-    <title>Going Green Architecture &amp; Design</title>
-    <desc>SHG Living offers curated content on smart, healthy, and sustainable living. From eco-friendly home improvements to smart innovations, expert-led shows cover architecture, design, gardening, and wellness for a greener lifestyle.</desc>
-    <icon src="https://d3b6luslimvglo.cloudfront.net/images/79/rlaxximages/channels-rescaled/promographic/smarthealthygreenliving_promographic.jpg"/>
-  </programme>
-  <programme start="20261226194021 +0000" stop="20261226194600 +0000" channel="956148002287389580">
-    <title>Going Green Architecture &amp; Design</title>
-    <desc>The BedZED eco-village is a sustainable housing development based in London, UK. We went to the eco-village to see both the green building design and the sustainable community.</desc>
-    <icon src="https://d3b6luslimvglo.cloudfront.net/images/79/rlaxximages/channels-rescaled/promographic/smarthealthygreenliving_promographic.jpg"/>
-  </programme>
   <programme start="20261226194600 +0000" stop="20261226195515 +0000" channel="956148002287389580">
     <title>Going Green Architecture &amp; Design</title>
     <desc>SHG Living offers curated content on smart, healthy, and sustainable living. From eco-friendly home improvements to smart innovations, expert-led shows cover architecture, design, gardening, and wellness for a greener lifestyle.</desc>
@@ -17612,7 +17608,7 @@ MotoRRacing covers a plethora of past and current events and championships highl
   </programme>
   <programme start="20261226195515 +0000" stop="20261226200215 +0000" channel="956148002287389580">
     <title>Ideas For Your Home</title>
-    <desc>SHG Living offers curated content on smart, healthy, and sustainable living. From eco-friendly home improvements to smart innovations, expert-led shows cover architecture, design, gardening, and wellness for a greener lifestyle.</desc>
+    <desc>Ever wonder how some people get such well-organized mudroom spaces? Sabine walk you through her design choices when it came to the mudroom at The Greenwich House. From lots of cubby storage to a full closet for coats, to why she doesn't like to see hooks on the wall. Get her secrets in this episode of Ideas for Your Home.</desc>
     <icon src="https://d3b6luslimvglo.cloudfront.net/images/79/rlaxximages/channels-rescaled/promographic/smarthealthygreenliving_promographic.jpg"/>
   </programme>
   <programme start="20261226200215 +0000" stop="20261226203927 +0000" channel="956148002287389580">
@@ -17807,7 +17803,7 @@ MotoRRacing covers a plethora of past and current events and championships highl
   </programme>
   <programme start="20261227044933 +0000" stop="20261227045336 +0000" channel="956148002287389580">
     <title>Ideas For Your Home</title>
-    <desc>SHG Living offers curated content on smart, healthy, and sustainable living. From eco-friendly home improvements to smart innovations, expert-led shows cover architecture, design, gardening, and wellness for a greener lifestyle.</desc>
+    <desc>Ever wonder how some people get such well-organized mudroom spaces? Sabine walk you through her design choices when it came to the mudroom at The Greenwich House. From lots of cubby storage to a full closet for coats, to why she doesn't like to see hooks on the wall. Get her secrets in this episode of Ideas for Your Home.</desc>
     <icon src="https://d3b6luslimvglo.cloudfront.net/images/79/rlaxximages/channels-rescaled/promographic/smarthealthygreenliving_promographic.jpg"/>
   </programme>
   <programme start="20261227045336 +0000" stop="20261227050215 +0000" channel="956148002287389580">
@@ -18370,11 +18366,6 @@ MotoRRacing covers a plethora of past and current events and championships highl
     <desc>Nosey brings iconic daytime TV, including Jerry Springer, The Steve Wilkos Show, and Sally. Packed with family drama, betrayal, shocking secrets, and unforgettable moments, Nosey offers a nonstop lineup of outrageous entertainment.</desc>
     <icon src="https://d3b6luslimvglo.cloudfront.net/images/79/rlaxximages/channels-rescaled/promographic/nosey_promographic.jpg"/>
   </programme>
-  <programme start="20261226185750 +0000" stop="20261226192619 +0000" channel="925725895506330246">
-    <title>The Red Green Show</title>
-    <desc>The Red Green Show follows a hapless handyman, Red Green, as he welcomes viewers to Possum Lake, Canada where Red, his nerdy nephew Harold and other colorful characters film a do-it-yourself TV show.</desc>
-    <icon src="https://d3b6luslimvglo.cloudfront.net/images/79/rlaxximages/channels-rescaled/promographic/theredgreenchannel_promographic.jpg"/>
-  </programme>
   <programme start="20261226192619 +0000" stop="20261226195434 +0000" channel="925725895506330246">
     <title>The Red Green Show</title>
     <desc>The Lodge members hold a huge auction, when they learn of tourists' liking of spending money on anything.</desc>
@@ -18382,7 +18373,7 @@ MotoRRacing covers a plethora of past and current events and championships highl
   </programme>
   <programme start="20261226195434 +0000" stop="20261226202112 +0000" channel="925725895506330246">
     <title>The Red Green Show</title>
-    <desc>The Red Green Show follows a hapless handyman, Red Green, as he welcomes viewers to Possum Lake, Canada where Red, his nerdy nephew Harold and other colorful characters film a do-it-yourself TV show.</desc>
+    <desc>Red tries to avoid cleaning the boat ramp by throwing the boats directly into the lake.</desc>
     <icon src="https://d3b6luslimvglo.cloudfront.net/images/79/rlaxximages/channels-rescaled/promographic/theredgreenchannel_promographic.jpg"/>
   </programme>
   <programme start="20261226202112 +0000" stop="20261226205004 +0000" channel="925725895506330246">
@@ -18790,10 +18781,10 @@ MotoRRacing covers a plethora of past and current events and championships highl
     <desc>Liao Fan y Bai Yu indagan un crimen con mil testigos y confesión, que da un vuelco total antes del juicio.</desc>
     <icon src="https://d3b6luslimvglo.cloudfront.net/images/79/rlaxximages/channels-rescaled/promographic/freetvasia_promographic.jpg"/>
   </programme>
-  <programme start="20261226163941 +0000" stop="20261226181338 +0000" channel="989293714931712081">
-    <title>Disaster at Devil's Jaw</title>
-    <desc>A gripping channel dedicated to true crime, mixing documentaries, dramatized series, thrillers, and action-filled stories. Blending fact and fiction, it explores suspense, drama, and the darker side of human nature.</desc>
-    <icon src="https://d3b6luslimvglo.cloudfront.net/images/79/rlaxximages/channels-rescaled/promographic/delito_promographic.jpg"/>
+  <programme start="20261227074551 +0000" stop="20261227083858 +0000" channel="1057801252425569161">
+    <title>Bajo El Poder</title>
+    <desc>A dynamic channel showcasing the best in Asian drama, fantasy and action entertainment, featuring anime, K-dramas, tokusatsu, martial arts and other popular genres in a vivid, story-driven line-up.</desc>
+    <icon src="https://d3b6luslimvglo.cloudfront.net/images/79/rlaxximages/channels-rescaled/promographic/freetvasia_promographic.jpg"/>
   </programme>
   <programme start="20261226181338 +0000" stop="20261226195251 +0000" channel="989293714931712081">
     <title>Irma</title>
@@ -18802,7 +18793,7 @@ MotoRRacing covers a plethora of past and current events and championships highl
   </programme>
   <programme start="20261226195251 +0000" stop="20261226201626 +0000" channel="989293714931712081">
     <title>The Conspiracy Show</title>
-    <desc>A gripping channel dedicated to true crime, mixing documentaries, dramatized series, thrillers, and action-filled stories. Blending fact and fiction, it explores suspense, drama, and the darker side of human nature.</desc>
+    <desc>Richard Syrett crea un espacio calmado donde expertos y testigos de conspiraciones dialogan sobre lo paranormal, historia, gobierno y salud.</desc>
     <icon src="https://d3b6luslimvglo.cloudfront.net/images/79/rlaxximages/channels-rescaled/promographic/delito_promographic.jpg"/>
   </programme>
   <programme start="20261226201626 +0000" stop="20261226203908 +0000" channel="989293714931712081">
@@ -20050,11 +20041,6 @@ MotoRRacing covers a plethora of past and current events and championships highl
     <desc>The channel focuses on sustainability and the Earth. It features stories about environmental challenges, the beauty of the planet, and ways to live more consciously.</desc>
     <icon src="https://d3b6luslimvglo.cloudfront.net/images/79/rlaxximages/channels-rescaled/promographic/lovetheplanet_promographic.jpg"/>
   </programme>
-  <programme start="20261226160000 +0000" stop="20261226171500 +0000" channel="942280082834594515">
-    <title>The System: America's Epidemic</title>
-    <desc>Afroland Docus brings in-depth African documentaries covering history, social issues, the environment, and inspiring personal journeys.</desc>
-    <icon src="https://d3b6luslimvglo.cloudfront.net/images/79/rlaxximages/channels-rescaled/promographic/afrolanddocus_promographic.jpg"/>
-  </programme>
   <programme start="20261226171500 +0000" stop="20261226194500 +0000" channel="942280082834594515">
     <title>Life in Outer Space</title>
     <desc>A mini-series exploring future Mars missions and the search for life beyond Earth’s greatest mystery.</desc>
@@ -20062,7 +20048,7 @@ MotoRRacing covers a plethora of past and current events and championships highl
   </programme>
   <programme start="20261226194500 +0000" stop="20261226203000 +0000" channel="942280082834594515">
     <title>Grow a Better Dallas</title>
-    <desc>Afroland Docus brings in-depth African documentaries covering history, social issues, the environment, and inspiring personal journeys.</desc>
+    <desc>After being wrongfully incarcerated for 26 years, Tyrone Day returns to Dallas to tackle social injustice through urban agriculture.</desc>
     <icon src="https://d3b6luslimvglo.cloudfront.net/images/79/rlaxximages/channels-rescaled/promographic/afrolanddocus_promographic.jpg"/>
   </programme>
   <programme start="20261226203000 +0000" stop="20261226214500 +0000" channel="942280082834594515">
