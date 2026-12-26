@@ -25,7 +25,7 @@ jobs:
           npm install --no-save playwright-core
           npx playwright-core install chromium
 
-      - name: Generar whaletv.xml y capturar descripciones reales
+      - name: Generar whaletv.xml e inspeccionar firma de detalle
         run: |
           node --input-type=module <<'EOF'
           import fs from "node:fs";
@@ -46,9 +46,8 @@ jobs:
           const browser = await chromium.launch({ headless: true });
           const channelsMap = new Map();
           const epgRows = [];
-          const seenDetailUrls = [];
 
-          async function collectPass({ label, forceCountry, forceLang, clickPrograms }) {
+          async function collectPass({ label, forceCountry, forceLang, inspectBundle }) {
             const context = await browser.newContext({
               viewport: { width: 1920, height: 1080 },
               locale: forceLang === "es" ? "es-ES" : "en-US",
@@ -87,13 +86,6 @@ jobs:
                   const items = Array.isArray(j?.data) ? j.data : [];
                   for (const row of items) epgRows.push(row);
                 }
-                if (url.includes("detail") && j?.data) {
-                  if (seenDetailUrls.length < 3) seenDetailUrls.push(url.split("?")[0]);
-                  const d = Array.isArray(j.data) ? j.data[0] : j.data;
-                  const id = String(d?.prgchId ?? d?.id ?? url.split("/").pop().split("?")[0]);
-                  const text = d?.prgDesc || d?.desc || d?.description || d?.synopsis || "";
-                  if (id && text) descCache[id] = text;
-                }
               } catch {}
             });
 
@@ -108,36 +100,40 @@ jobs:
               await page.waitForTimeout(800);
             }
 
-            if (clickPrograms) {
-              const firstTitles = [];
-              for (const row of epgRows) {
-                for (const p of row.ptList || row.programs || row.epgList || []) {
-                  if (p.prgTitle && firstTitles.length < 15 && !firstTitles.includes(p.prgTitle)) {
-                    firstTitles.push(p.prgTitle);
-                  }
+            if (inspectBundle) {
+              const hits = await page.evaluate(async () => {
+                const out = [];
+                const urls = [...document.querySelectorAll("script[src]")].map((s) => s.src);
+                for (const u of urls) {
+                  try {
+                    const code = await fetch(u).then((r) => r.text());
+                    for (const needle of ["epg/detail", "AUTHORIZATION", "prgDesc"]) {
+                      const idx = code.indexOf(needle);
+                      if (idx !== -1) {
+                        out.push({
+                          needle,
+                          snippet: code.slice(Math.max(0, idx - 220), idx + 220)
+                        });
+                      }
+                    }
+                  } catch {}
                 }
-              }
-              for (const title of firstTitles) {
-                const loc = page.getByText(title, { exact: true }).first();
-                if (await loc.isVisible({ timeout: 400 }).catch(() => false)) {
-                  await loc.click({ timeout: 1200 }).catch(() => {});
-                  await page.waitForTimeout(700);
-                  await page.keyboard.press("Escape").catch(() => {});
-                }
+                return out;
+              }).catch(() => []);
+              for (const h of hits) {
+                console.log(`JS [${h.needle}]:`, h.snippet);
               }
             }
 
             await context.close();
-            console.log(`Pasada ${label} -> canales:`, channelsMap.size, "| filas EPG:", epgRows.length, "| caché desc:", Object.keys(descCache).length);
+            console.log(`Pasada ${label} -> canales:`, channelsMap.size, "| filas EPG:", epgRows.length);
           }
 
-          await collectPass({ label: "ES (es)", forceCountry: "ES", forceLang: "es", clickPrograms: true });
-          await collectPass({ label: "ES (en)", forceCountry: "ES", forceLang: "en", clickPrograms: false });
-          await collectPass({ label: "por defecto", forceCountry: "", forceLang: "", clickPrograms: false });
+          await collectPass({ label: "ES (es)", forceCountry: "ES", forceLang: "es", inspectBundle: true });
+          await collectPass({ label: "ES (en)", forceCountry: "ES", forceLang: "en", inspectBundle: false });
+          await collectPass({ label: "por defecto", forceCountry: "", forceLang: "", inspectBundle: false });
 
           await browser.close();
-
-          console.log("URLs de detalle vistas:", seenDetailUrls);
 
           const channels = [...channelsMap.values()];
           const esc = (s = "") =>
