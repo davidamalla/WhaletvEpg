@@ -238,6 +238,9 @@
   <programme start="20261226184608 +0000" stop="20261226203902 +0000" channel="968808735454013032">
     <title>Mondo Duplantis: de prodigio a leyenda del atletismo</title>
   </programme>
+  <programme start="20261226203902 +0000" stop="20261226223826 +0000" channel="968808735454013032">
+    <title>And Two If By Sea - rivalidad de gemelos en el surf</title>
+  </programme>
   <programme start="20261226030847 +0000" stop="20261226054309 +0000" channel="999420644834214633">
     <title>Marruecos Vs Colombia | Grupo H | Copa Mundial Femenina De La Fifa Australia &amp; Nueva Zelanda 2023™ | Partido Completo</title>
   </programme>
@@ -307,8 +310,8 @@
   <programme start="20261226195400 +0000" stop="20261226204800 +0000" channel="999420644834214636">
     <title>Crimen en Cámara</title>
   </programme>
-  <programme start="20261226074258 +0000" stop="20261226081007 +0000" channel="1088385876566278493">
-    <title>Supercars</title>
+  <programme start="20261226204800 +0000" stop="20261226214200 +0000" channel="999420644834214636">
+    <title>Crimen en Cámara</title>
   </programme>
   <programme start="20261226081007 +0000" stop="20261226083853 +0000" channel="1088385876566278493">
     <title>Car History</title>
@@ -387,9 +390,6 @@
   </programme>
   <programme start="20261226202157 +0000" stop="20261226205129 +0000" channel="1088385876566278493">
     <title>Supercars</title>
-  </programme>
-  <programme start="20261226080612 +0000" stop="20261226082252 +0000" channel="1088385876566278481">
-    <title>NASCAR Truck Series Extended Highlights</title>
   </programme>
   <programme start="20261226082252 +0000" stop="20261226084313 +0000" channel="1088385876566278481">
     <title>NASCAR Truck Series Extended Highlights</title>
@@ -649,9 +649,6 @@
   <programme start="20261226200900 +0000" stop="20261226211300 +0000" channel="999420644834214652">
     <title>Aragoneses por el Mundo</title>
   </programme>
-  <programme start="20261226065902 +0000" stop="20261226075340 +0000" channel="956148002287389586">
-    <title>Corazón Apasionado</title>
-  </programme>
   <programme start="20261226075340 +0000" stop="20261226084706 +0000" channel="956148002287389586">
     <title>Corazón Apasionado</title>
   </programme>
@@ -695,6 +692,9 @@
     <title>Las hermanitas Calle</title>
   </programme>
   <programme start="20261226195126 +0000" stop="20261226204437 +0000" channel="956148002287389586">
+    <title>Las hermanitas Calle</title>
+  </programme>
+  <programme start="20261226204437 +0000" stop="20261226213518 +0000" channel="956148002287389586">
     <title>Las hermanitas Calle</title>
   </programme>
   <programme start="20261226070800 +0000" stop="20261226080100 +0000" channel="999420644834214643">
@@ -850,9 +850,6 @@
   <programme start="20261226202000 +0000" stop="20261226205100 +0000" channel="999420644834214637">
     <title>Close Up</title>
   </programme>
-  <programme start="20261226064500 +0000" stop="20261226074500 +0000" channel="999420644834214649">
-    <title>Defensas Salvajes</title>
-  </programme>
   <programme start="20261226074500 +0000" stop="20261226084600 +0000" channel="999420644834214649">
     <title>Defensas Salvajes</title>
   </programme>
@@ -891,6 +888,9 @@
   </programme>
   <programme start="20261226195000 +0000" stop="20261226205000 +0000" channel="999420644834214649">
     <title>Iconos de la Vida Salvaje</title>
+  </programme>
+  <programme start="20261226205000 +0000" stop="20261226214200 +0000" channel="999420644834214649">
+    <title>Dentro del Bosque</title>
   </programme>
   <programme start="20261226075919 +0000" stop="20261226082637 +0000" channel="1088385876566278491">
     <title>Academia de baile, temporada 1</title>
@@ -1002,9 +1002,6 @@
   </programme>
   <programme start="20261226195223 +0000" stop="20261226213719 +0000" channel="931186243466302955">
     <title>Elf-Man</title>
-  </programme>
-  <programme start="20261226082105 +0000" stop="20261226083000 +0000" channel="999420644834214624">
-    <title>Francis Mercier Visits Inter Hq | Interview</title>
   </programme>
   <programme start="20261226083000 +0000" stop="20261226083852 +0000" channel="999420644834214624">
     <title>Welcome Kit | Djed Spence</title>
@@ -1158,9 +1155,6 @@
   </programme>
   <programme start="20261226203000 +0000" stop="20261226210000 +0000" channel="1065522377628650140">
     <title>Afrimaxx</title>
-  </programme>
-  <programme start="20261226063300 +0000" stop="20261226073900 +0000" channel="1088385876566278479">
-    <title>MTRSPT1 - Red Bull Romaniacs</title>
   </programme>
   <programme start="20261226073900 +0000" stop="20261226084300 +0000" channel="1088385876566278479">
     <title>MTRSPT1 - Jet Ski World Series</title>
@@ -1344,6 +1338,9 @@
   </programme>
   <programme start="20261226203000 +0000" stop="20261226204500 +0000" channel="925715003465143077">
     <title>News</title>
+  </programme>
+  <programme start="20261226204500 +0000" stop="20261226205200 +0000" channel="925715003465143077">
+    <title>Entre Nous</title>
   </programme>
   <programme start="20261226080000 +0000" stop="20261226083000 +0000" channel="931186243466302958">
     <title>My Classic Car</title>
@@ -1579,9 +1576,6 @@
   <programme start="20261226170000 +0000" stop="20261227031500 +0000" channel="1057801252425569155">
     <title>Hawaiian Pro</title>
   </programme>
-  <programme start="20261226012131 +0000" stop="20261226060000 +0000" channel="1047691487359932797">
-    <title>Tsonga v Anderson Shanghai 2015 QF</title>
-  </programme>
   <programme start="20261226060000 +0000" stop="20261226084432 +0000" channel="1047691487359932797">
     <title>Nadal v Wawrinka Shanghai 2013 QF</title>
   </programme>
@@ -1639,8 +1633,8 @@
   <programme start="20261226193854 +0000" stop="20261226204051 +0000" channel="1124170646201895270">
     <title>Strongman Champions League</title>
   </programme>
-  <programme start="20261226045100 +0000" stop="20261226060000 +0000" channel="404672260155644405">
-    <title>Late Night Sounds by Qwest TV</title>
+  <programme start="20261226204051 +0000" stop="20261226214224 +0000" channel="1124170646201895270">
+    <title>Strongman Champions League</title>
   </programme>
   <programme start="20261226060000 +0000" stop="20261226084000 +0000" channel="404672260155644405">
     <title>Chillin' with Qwest TV</title>
@@ -1708,8 +1702,8 @@
   <programme start="20261226195346 +0000" stop="20261226204518 +0000" channel="1047721653058412082">
     <title>Legacy - S01:E06 - Episode 06</title>
   </programme>
-  <programme start="20261226043000 +0000" stop="20261226050000 +0000" channel="1088385876566278489">
-    <title>The Crew League: 3-Point Contest</title>
+  <programme start="20261226204518 +0000" stop="20261226213356 +0000" channel="1047721653058412082">
+    <title>Legacy - S01:E07 - Episode 07</title>
   </programme>
   <programme start="20261226050000 +0000" stop="20261226084500 +0000" channel="1088385876566278489">
     <title>Drink Champs</title>
@@ -1942,9 +1936,6 @@
   <programme start="20261226200000 +0000" stop="20261226210000 +0000" channel="1022680398146637012">
     <title>CNA Originals</title>
   </programme>
-  <programme start="20261226063016 +0000" stop="20261226064531 +0000" channel="1124170646201895272">
-    <title>The Real Margaret Sanger: Planned Parenthood's Eugenicist Founder</title>
-  </programme>
   <programme start="20261226064531 +0000" stop="20261226085020 +0000" channel="1124170646201895272">
     <title>Forgotten History: The Complex Legacy of Woodrow Wilson</title>
   </programme>
@@ -2037,9 +2028,6 @@
   </programme>
   <programme start="20261226200000 +0000" stop="20261226211500 +0000" channel="956148002287389583">
     <title>Lost In Translation: Recipe Challenge</title>
-  </programme>
-  <programme start="20261226075142 +0000" stop="20261226082202 +0000" channel="1124170646201895271">
-    <title>Armenia's Ancient Landmarks and Mountain Landscapes</title>
   </programme>
   <programme start="20261226082202 +0000" stop="20261226084921 +0000" channel="1124170646201895271">
     <title>Petra: Carved Wonders of the Red Sandstone</title>
@@ -2136,6 +2124,9 @@
   </programme>
   <programme start="20261226202623 +0000" stop="20261226204637 +0000" channel="1124170646201895271">
     <title>Coastal Rock Formations and Blooming Shoreline</title>
+  </programme>
+  <programme start="20261226204637 +0000" stop="20261226210115 +0000" channel="1124170646201895271">
+    <title>Inside a Medieval Castle and Cathedral</title>
   </programme>
   <programme start="20261226064500 +0000" stop="20261226070000 +0000" channel="931186243466302961">
     <title>The Midnight Quilt Show</title>
@@ -2266,12 +2257,6 @@
   <programme start="20261226203016 +0000" stop="20261226210656 +0000" channel="968813239419275714">
     <title>Crown Lake</title>
   </programme>
-  <programme start="20261226065800 +0000" stop="20261226075000 +0000" channel="1022033001796209271">
-    <title>La Casa de mis Sueños: Derek y Jennifer</title>
-  </programme>
-  <programme start="20261226075000 +0000" stop="20261226084300 +0000" channel="1022033001796209271">
-    <title>La Casa de mis Sueños: Aven y Phillip</title>
-  </programme>
   <programme start="20261226084300 +0000" stop="20261226084700 +0000" channel="1022033001796209271">
     <title>La Casa de Navidad 2026: Cuatro Árboles</title>
   </programme>
@@ -2325,9 +2310,6 @@
   </programme>
   <programme start="20261226201700 +0000" stop="20261226211000 +0000" channel="1022033001796209271">
     <title>Nuestro Propio Castillo - DIY Ep.7</title>
-  </programme>
-  <programme start="20261226073013 +0000" stop="20261226081306 +0000" channel="1057801252425569156">
-    <title>Todos los goles</title>
   </programme>
   <programme start="20261226081306 +0000" stop="20261226084621 +0000" channel="1057801252425569156">
     <title>LaLiga</title>
@@ -2394,9 +2376,6 @@
   </programme>
   <programme start="20261226200210 +0000" stop="20261226210125 +0000" channel="879285553634743452">
     <title>World Poker Tour</title>
-  </programme>
-  <programme start="20261226081215 +0000" stop="20261226083821 +0000" channel="1065522377628650139">
-    <title>El asado</title>
   </programme>
   <programme start="20261226083821 +0000" stop="20261226084622 +0000" channel="1065522377628650139">
     <title>Los Protagonistas Zague</title>
@@ -2866,8 +2845,8 @@
   <programme start="20261226201930 +0000" stop="20261226205016 +0000" channel="1022125030546936762">
     <title>Homegrown Hunter TV</title>
   </programme>
-  <programme start="20261226075107 +0000" stop="20261226082039 +0000" channel="1022125030546936776">
-    <title>Chief Off Shore</title>
+  <programme start="20261226205016 +0000" stop="20261226212102 +0000" channel="1022125030546936762">
+    <title>Homegrown Hunter TV</title>
   </programme>
   <programme start="20261226082039 +0000" stop="20261226085011 +0000" channel="1022125030546936776">
     <title>Chief Marines</title>
@@ -2943,6 +2922,9 @@
   </programme>
   <programme start="20261226201722 +0000" stop="20261226204654 +0000" channel="1022125030546936776">
     <title>Ensenada</title>
+  </programme>
+  <programme start="20261226204654 +0000" stop="20261226211627 +0000" channel="1022125030546936776">
+    <title>Mirage</title>
   </programme>
   <programme start="20261226080000 +0000" stop="20261226083000 +0000" channel="1022125030546936763">
     <title>Hoop Insider</title>
@@ -3066,9 +3048,6 @@
   </programme>
   <programme start="20261226193527 +0000" stop="20261226211456 +0000" channel="903572804887713458">
     <title>37Th World Championship Nat. Teams 3-Cushion</title>
-  </programme>
-  <programme start="20261226075346 +0000" stop="20261226081847 +0000" channel="756082902361969311">
-    <title>Yu-Gi-Oh!</title>
   </programme>
   <programme start="20261226081847 +0000" stop="20261226084244 +0000" channel="756082902361969311">
     <title>Yu-Gi-Oh!</title>
@@ -3267,9 +3246,6 @@ Música</title>
   <programme start="20261226200523 +0000" stop="20261226212523 +0000" channel="595045511150051647">
     <title>Bittersweet Days </title>
   </programme>
-  <programme start="20261226065109 +0000" stop="20261226074543 +0000" channel="878875545159867257">
-    <title>Corazon Traicionado</title>
-  </programme>
   <programme start="20261226074543 +0000" stop="20261226083846 +0000" channel="878875545159867257">
     <title>Piel Salvaje</title>
   </programme>
@@ -3313,6 +3289,9 @@ Música</title>
     <title>La Trepadora</title>
   </programme>
   <programme start="20261226195507 +0000" stop="20261226204649 +0000" channel="878875545159867257">
+    <title>Te Tengo en Salsa</title>
+  </programme>
+  <programme start="20261226204649 +0000" stop="20261226213843 +0000" channel="878875545159867257">
     <title>Te Tengo en Salsa</title>
   </programme>
   <programme start="20261226065518 +0000" stop="20261226083347 +0000" channel="584532704499467702">
@@ -3482,9 +3461,6 @@ Música</title>
   </programme>
   <programme start="20261226195823 +0000" stop="20261226214412 +0000" channel="894098919100252397">
     <title>La calle de los conflictos</title>
-  </programme>
-  <programme start="20261226044815 +0000" stop="20261226063712 +0000" channel="894094224533233593">
-    <title>Ultimate Justice</title>
   </programme>
   <programme start="20261226063712 +0000" stop="20261226083918 +0000" channel="894094224533233593">
     <title>El asesino de al lado</title>
@@ -3813,9 +3789,6 @@ Música</title>
   <programme start="20261226134811 +0000" stop="20261226155733 +0000" channel="1022125030546936778">
     <title>The Great Fear </title>
   </programme>
-  <programme start="20261226044433 +0000" stop="20261226065107 +0000" channel="1022125030546936760">
-    <title>Anorah's Novella</title>
-  </programme>
   <programme start="20261226065107 +0000" stop="20261226084134 +0000" channel="1022125030546936760">
     <title>I Pray For Love</title>
   </programme>
@@ -3957,9 +3930,6 @@ Música</title>
   <programme start="20261226201500 +0000" stop="20261226221500 +0000" channel="942280082834594509">
     <title>Theft of The Black Gods: The Superheroes</title>
   </programme>
-  <programme start="20261226040000 +0000" stop="20261226063000 +0000" channel="942280082834594512">
-    <title>Sword of God: The Origin</title>
-  </programme>
   <programme start="20261226063000 +0000" stop="20261226084500 +0000" channel="942280082834594512">
     <title>Once Upon A Honeymoon</title>
   </programme>
@@ -4025,9 +3995,6 @@ Música</title>
   </programme>
   <programme start="20261226200000 +0000" stop="20261226210000 +0000" channel="942280082834594517">
     <title>Afroland Crime</title>
-  </programme>
-  <programme start="20261226065857 +0000" stop="20261226051500 +0000" channel="942280082834594513">
-    <title>Teen Africa</title>
   </programme>
   <programme start="20261226070000 +0000" stop="20261226084500 +0000" channel="942280082834594513">
     <title>Forty Winks</title>
@@ -4257,6 +4224,9 @@ Música</title>
   <programme start="20261226202245 +0000" stop="20261226204831 +0000" channel="1034986045911343825">
     <title>Sultanat</title>
   </programme>
+  <programme start="20261226204831 +0000" stop="20261226212740 +0000" channel="1034986045911343825">
+    <title>Murders By Masses</title>
+  </programme>
   <programme start="20261226081200 +0000" stop="20261226083515 +0000" channel="756063841859148746">
     <title>The Ring</title>
   </programme>
@@ -4330,6 +4300,9 @@ Música</title>
     <title>The Ring</title>
   </programme>
   <programme start="20261226201200 +0000" stop="20261226203942 +0000" channel="756063841859148746">
+    <title>News</title>
+  </programme>
+  <programme start="20261226203942 +0000" stop="20261226211200 +0000" channel="756063841859148746">
     <title>News</title>
   </programme>
   <programme start="20261226070000 +0000" stop="20261226080000 +0000" channel="879542015640474462">
@@ -4503,9 +4476,6 @@ Música</title>
   <programme start="20261226200000 +0000" stop="20261226210000 +0000" channel="989293714931712089">
     <title>America Television</title>
   </programme>
-  <programme start="20261226081500 +0000" stop="20261226083000 +0000" channel="999420644834214642">
-    <title>Noticias en 30 minutos</title>
-  </programme>
   <programme start="20261226083000 +0000" stop="20261226084500 +0000" channel="999420644834214642">
     <title>Noticias en 30 minutos</title>
   </programme>
@@ -4653,6 +4623,9 @@ Música</title>
   <programme start="20261226203000 +0000" stop="20261226204500 +0000" channel="999420644834214642">
     <title>Noticias en 30 minutos</title>
   </programme>
+  <programme start="20261226204500 +0000" stop="20261226210000 +0000" channel="999420644834214642">
+    <title>Noticias en 30 minutos</title>
+  </programme>
   <programme start="20261226073000 +0000" stop="20261226080000 +0000" channel="530039548714487333">
     <title>Paid Programming</title>
   </programme>
@@ -4779,6 +4752,9 @@ Música</title>
   <programme start="20261226201000 +0000" stop="20261226204000 +0000" channel="1065522377628650142">
     <title>TV5MONDE, Le Journal Afrique</title>
   </programme>
+  <programme start="20261226204000 +0000" stop="20261226211000 +0000" channel="1065522377628650142">
+    <title>64' Le Monde En Français - 1re Partie</title>
+  </programme>
   <programme start="20261226072258 +0000" stop="20261226082815 +0000" channel="989293714931712086">
     <title>Global Business-African Edition</title>
   </programme>
@@ -4865,6 +4841,9 @@ Música</title>
   </programme>
   <programme start="20261226200000 +0000" stop="20261226204830 +0000" channel="989293714931712086">
     <title>Global Business-Asian Edition Ep.1</title>
+  </programme>
+  <programme start="20261226204830 +0000" stop="20261226215540 +0000" channel="989293714931712086">
+    <title>Global Business-American Edition Ep.1</title>
   </programme>
   <programme start="20261226070000 +0000" stop="20261226080000 +0000" channel="945087649944309085">
     <title>TRT World</title>
@@ -5994,9 +5973,6 @@ Música</title>
   <programme start="20261226202926 +0000" stop="20261226210103 +0000" channel="989293714931712085">
     <title>The Adoption Show</title>
   </programme>
-  <programme start="20261226074317 +0000" stop="20261226081517 +0000" channel="411588003363298938">
-    <title>Puppy Love</title>
-  </programme>
   <programme start="20261226081517 +0000" stop="20261226084717 +0000" channel="411588003363298938">
     <title>Puppy Love</title>
   </programme>
@@ -6067,6 +6043,9 @@ Música</title>
     <title>Countdown: The Funniest Pets</title>
   </programme>
   <programme start="20261226201317 +0000" stop="20261226204417 +0000" channel="411588003363298938">
+    <title>Countdown: The Funniest Pets</title>
+  </programme>
+  <programme start="20261226204417 +0000" stop="20261226211517 +0000" channel="411588003363298938">
     <title>Countdown: The Funniest Pets</title>
   </programme>
   <programme start="20261226074728 +0000" stop="20261226081858 +0000" channel="411588625798144805">
@@ -6143,9 +6122,6 @@ Música</title>
   </programme>
   <programme start="20261226203642 +0000" stop="20261226210842 +0000" channel="411588625798144805">
     <title>People are Awesome: Spotlight</title>
-  </programme>
-  <programme start="20261226074358 +0000" stop="20261226081458 +0000" channel="411588392116624389">
-    <title>FailArmy Top 100 of 2024</title>
   </programme>
   <programme start="20261226081458 +0000" stop="20261226084558 +0000" channel="411588392116624389">
     <title>FailArmy Best of the Year 2024</title>
@@ -6290,9 +6266,6 @@ Música</title>
   </programme>
   <programme start="20261226203000 +0000" stop="20261226210000 +0000" channel="1022125030546936772">
     <title>Privada Cigar Club</title>
-  </programme>
-  <programme start="20261226050138 +0000" stop="20261226064050 +0000" channel="1022125030546936779">
-    <title>How Not to Die</title>
   </programme>
   <programme start="20261226064050 +0000" stop="20261226084207 +0000" channel="1022125030546936779">
     <title>Forks Over Knives</title>
@@ -6597,6 +6570,9 @@ Música</title>
   <programme start="20261226201005 +0000" stop="20261226205023 +0000" channel="672540845069111078">
     <title>Live At Just For Laughs</title>
   </programme>
+  <programme start="20261226205023 +0000" stop="20261226212022 +0000" channel="672540845069111078">
+    <title>Just For Laughs: All Access</title>
+  </programme>
   <programme start="20261226080330 +0000" stop="20261226083330 +0000" channel="911148153934782542">
     <title>Just For Laughs Gags</title>
   </programme>
@@ -6669,8 +6645,8 @@ Música</title>
   <programme start="20261226201023 +0000" stop="20261226204023 +0000" channel="911148153934782542">
     <title>Just Kidding</title>
   </programme>
-  <programme start="20261226053000 +0000" stop="20261226070000 +0000" channel="942280082834594520">
-    <title>Hope</title>
+  <programme start="20261226204023 +0000" stop="20261226211023 +0000" channel="911148153934782542">
+    <title>Just For Laughs Gags</title>
   </programme>
   <programme start="20261226070000 +0000" stop="20261226084500 +0000" channel="942280082834594520">
     <title>Never Quit</title>
@@ -6695,6 +6671,9 @@ Música</title>
   </programme>
   <programme start="20261226190000 +0000" stop="20261226204500 +0000" channel="942280082834594520">
     <title>He Watches Over Me</title>
+  </programme>
+  <programme start="20261226204500 +0000" stop="20261226223000 +0000" channel="942280082834594520">
+    <title>Bad Girl</title>
   </programme>
   <programme start="20261226063000 +0000" stop="20261226081500 +0000" channel="942280082834594514">
     <title>Til Death Do Us Part: Journey To The Cross</title>
@@ -6722,9 +6701,6 @@ Música</title>
   </programme>
   <programme start="20261226200000 +0000" stop="20261226213000 +0000" channel="942280082834594514">
     <title>Hope</title>
-  </programme>
-  <programme start="20261226081450 +0000" stop="20261226082726 +0000" channel="1034986045911343821">
-    <title>Julian Kartun es Lauri Mami</title>
   </programme>
   <programme start="20261226082726 +0000" stop="20261226084002 +0000" channel="1034986045911343821">
     <title>Julian Kartun es Lauri Mami</title>
@@ -6996,11 +6972,8 @@ Música</title>
   <programme start="20261226200000 +0000" stop="20261226204244 +0000" channel="1065522377628650141">
     <title>SAVOURER S03 / SRC</title>
   </programme>
-  <programme start="20261226083000 +0000" stop="20261226083441 +0000" channel="956148002287389585">
-    <title>The Genuine Origin Coffee Project: Guatemala</title>
-  </programme>
-  <programme start="20261226083441 +0000" stop="20261226084048 +0000" channel="956148002287389585">
-    <title>The Genuine Origin Coffee Project: Kenya</title>
+  <programme start="20261226204244 +0000" stop="20261226210819 +0000" channel="1065522377628650141">
+    <title>CHEF EN TERRE INCONNUE (UN) / AUTRES DISTRIBUTEURS CANADIENS</title>
   </programme>
   <programme start="20261226084048 +0000" stop="20261226084639 +0000" channel="956148002287389585">
     <title>The Genuine Origin Coffee Project: Peru</title>
@@ -7470,6 +7443,9 @@ Música</title>
   <programme start="20261226203000 +0000" stop="20261226204310 +0000" channel="956148002287389585">
     <title>The Best Coffee Grinder for You</title>
   </programme>
+  <programme start="20261226204310 +0000" stop="20261226205513 +0000" channel="956148002287389585">
+    <title>Peak Water Filter or Brita Filter?</title>
+  </programme>
   <programme start="20261226070000 +0000" stop="20261226080000 +0000" channel="522806775813578244">
     <title>Cook the Books</title>
   </programme>
@@ -7583,6 +7559,9 @@ Música</title>
   </programme>
   <programme start="20261226193619 +0000" stop="20261226204529 +0000" channel="903570737758545093">
     <title>Foodieboy</title>
+  </programme>
+  <programme start="20261226204529 +0000" stop="20261226213701 +0000" channel="903570737758545093">
+    <title>Food Kingdom</title>
   </programme>
   <programme start="20261226071545 +0000" stop="20261226075036 +0000" channel="1034986045911343820">
     <title>El Gran Vuelo de Nueva Caledonia </title>
@@ -7821,6 +7800,9 @@ Música</title>
   <programme start="20261226201426 +0000" stop="20261226205026 +0000" channel="989293714931712087">
     <title>Classics of Chinese Thought II</title>
   </programme>
+  <programme start="20261226205026 +0000" stop="20261226205929 +0000" channel="989293714931712087">
+    <title>Dispatches From the East Ep.1</title>
+  </programme>
   <programme start="20261226060524 +0000" stop="20261226081715 +0000" channel="1022125030546936767">
     <title>I'm Ringo</title>
   </programme>
@@ -7901,6 +7883,9 @@ Música</title>
   </programme>
   <programme start="20261226201859 +0000" stop="20261226204938 +0000" channel="1022125030546936777">
     <title>Trajectory</title>
+  </programme>
+  <programme start="20261226204938 +0000" stop="20261226215459 +0000" channel="1022125030546936777">
+    <title>Aurora</title>
   </programme>
   <programme start="20261226074707 +0000" stop="20261226075913 +0000" channel="879572040829901641">
     <title>Tide to Nature</title>
@@ -8067,9 +8052,6 @@ Música</title>
   <programme start="20261226190322 +0000" stop="20261226210039 +0000" channel="281495509876154458">
     <title>Japan Cup 2026 - Rd 8 : Suzuka</title>
   </programme>
-  <programme start="20261226081544 +0000" stop="20261226083207 +0000" channel="1022125030546936770">
-    <title>Michelle MOUTON 1</title>
-  </programme>
   <programme start="20261226083207 +0000" stop="20261226084801 +0000" channel="1022125030546936770">
     <title>European Le Mans Series – Rain Lap 10</title>
   </programme>
@@ -8120,9 +8102,6 @@ Música</title>
   </programme>
   <programme start="20261226200100 +0000" stop="20261226205713 +0000" channel="1022125030546936770">
     <title>Formula 1 Renault Eurocup Round 2</title>
-  </programme>
-  <programme start="20261226074310 +0000" stop="20261226081735 +0000" channel="1022125030546936769">
-    <title>Australian Outback 4x4 Extreme</title>
   </programme>
   <programme start="20261226081735 +0000" stop="20261226084839 +0000" channel="1022125030546936769">
     <title>Garage Dreams</title>
@@ -8823,9 +8802,6 @@ Música</title>
   <programme start="20261226203809 +0000" stop="20261226210143 +0000" channel="942280082834594500">
     <title>Ritmos Americanos</title>
   </programme>
-  <programme start="20261226075839 +0000" stop="20261226081324 +0000" channel="1065522377628650143">
-    <title>L'ART ET LA MATIERE-S09</title>
-  </programme>
   <programme start="20261226081324 +0000" stop="20261226084218 +0000" channel="1065522377628650143">
     <title>DESTINATION FRANCOPHONIE 2025-2026</title>
   </programme>
@@ -8936,6 +8912,9 @@ Música</title>
   </programme>
   <programme start="20261226202513 +0000" stop="20261226203930 +0000" channel="1065522377628650143">
     <title>L'ART ET LA MATIERE-S09</title>
+  </programme>
+  <programme start="20261226203930 +0000" stop="20261226210645 +0000" channel="1065522377628650143">
+    <title>DESTINATION FRANCOPHONIE 2025-2026</title>
   </programme>
   <programme start="20261226081820 +0000" stop="20261226083524 +0000" channel="968837716807123414">
     <title>Pisa - Italy</title>
@@ -9063,6 +9042,9 @@ Música</title>
   <programme start="20261226202509 +0000" stop="20261226204125 +0000" channel="968837716807123414">
     <title>Vila - Town Of Stones And Saints - Spain</title>
   </programme>
+  <programme start="20261226204125 +0000" stop="20261226205656 +0000" channel="968837716807123414">
+    <title>Loire Valley - France</title>
+  </programme>
   <programme start="20261226065908 +0000" stop="20261226075816 +0000" channel="910027172377794537">
     <title>Beyond The Beaten Path S1 - &quot;Kushtia, Bangladesh&quot;</title>
   </programme>
@@ -9185,6 +9167,9 @@ Música</title>
   </programme>
   <programme start="20261226201457 +0000" stop="20261226204237 +0000" channel="989293714931712088">
     <title>Fearless Journey Ep.7</title>
+  </programme>
+  <programme start="20261226204237 +0000" stop="20261226212749 +0000" channel="989293714931712088">
+    <title>Aerial China IV: Qinghai</title>
   </programme>
   <programme start="20261226080000 +0000" stop="20261226083000 +0000" channel="925710235225102102">
     <title>Travel By Fpv Drone, Episode 3</title>
@@ -9311,9 +9296,6 @@ Música</title>
   </programme>
   <programme start="20261226203055 +0000" stop="20261226210326 +0000" channel="1022125030546936765">
     <title>Escape to Lisbon, Portugal Part 2</title>
-  </programme>
-  <programme start="20261226075517 +0000" stop="20261226081859 +0000" channel="886575206863735142">
-    <title>Ideas En 5 minutos</title>
   </programme>
   <programme start="20261226081859 +0000" stop="20261226083849 +0000" channel="886575206863735142">
     <title>Ideas En 5 minutos</title>
@@ -9501,12 +9483,6 @@ Música</title>
   <programme start="20261226202121 +0000" stop="20261226205305 +0000" channel="886573793437944348">
     <title>123GO! Spanish</title>
   </programme>
-  <programme start="20261226080851 +0000" stop="20261226082224 +0000" channel="1022125030546936774">
-    <title>Janmashtami Rangoli</title>
-  </programme>
-  <programme start="20261226082224 +0000" stop="20261226084038 +0000" channel="1022125030546936774">
-    <title>Origami Rose</title>
-  </programme>
   <programme start="20261226084038 +0000" stop="20261226084845 +0000" channel="1022125030546936774">
     <title>Nag Panchami Rangoli</title>
   </programme>
@@ -9660,8 +9636,8 @@ Música</title>
   <programme start="20261226200454 +0000" stop="20261226203908 +0000" channel="1022125030546936774">
     <title>How To Make A Snake</title>
   </programme>
-  <programme start="20261226203902 +0000" stop="20261226223826 +0000" channel="968808735454013032">
-    <title>And Two If By Sea - rivalidad de gemelos en el surf</title>
+  <programme start="20261226203908 +0000" stop="20261226205554 +0000" channel="1022125030546936774">
+    <title>Origami Fun Swing Bird</title>
   </programme>
   <programme start="20261226070000 +0000" stop="20261226080000 +0000" channel="956148002287389578">
     <title>LatiNation</title>
@@ -9999,12 +9975,6 @@ Música</title>
   <programme start="20261226200000 +0000" stop="20261226210000 +0000" channel="877405963136014963">
     <title>Nesting TV</title>
   </programme>
-  <programme start="20261226203908 +0000" stop="20261226205554 +0000" channel="1022125030546936774">
-    <title>Origami Fun Swing Bird</title>
-  </programme>
-  <programme start="20261226075855 +0000" stop="20261226082326 +0000" channel="905558162617737047">
-    <title>Epic Trails</title>
-  </programme>
   <programme start="20261226082326 +0000" stop="20261226084801 +0000" channel="905558162617737047">
     <title>Epic Trails</title>
   </programme>
@@ -10187,9 +10157,6 @@ Música</title>
   </programme>
   <programme start="20261226202900 +0000" stop="20261226212000 +0000" channel="999420644834214638">
     <title>V Is for Vino</title>
-  </programme>
-  <programme start="20261226043809 +0000" stop="20261226060318 +0000" channel="942280082834594503">
-    <title>time2Rlx - Night Sky</title>
   </programme>
   <programme start="20261226060318 +0000" stop="20261226084555 +0000" channel="942280082834594503">
     <title>time2Rlx - Wildlife</title>
@@ -10509,9 +10476,6 @@ Música</title>
   <programme start="20261226195959 +0000" stop="20261226205954 +0000" channel="942280082834594524">
     <title>Time of Celebration Ministries</title>
   </programme>
-  <programme start="20261226081527 +0000" stop="20261226083156 +0000" channel="956148002287389580">
-    <title>Woodworking For Beginners</title>
-  </programme>
   <programme start="20261226083156 +0000" stop="20261226084540 +0000" channel="956148002287389580">
     <title>Bold Backyards</title>
   </programme>
@@ -10689,6 +10653,9 @@ Música</title>
   <programme start="20261226203927 +0000" stop="20261226204627 +0000" channel="956148002287389580">
     <title>Ideas For Your Home</title>
   </programme>
+  <programme start="20261226204627 +0000" stop="20261226205737 +0000" channel="956148002287389580">
+    <title>Desert Architecture</title>
+  </programme>
   <programme start="20261226070000 +0000" stop="20261226080000 +0000" channel="956148002287389578">
     <title>LatiNation</title>
   </programme>
@@ -10827,6 +10794,9 @@ Música</title>
   <programme start="20261226201656 +0000" stop="20261226204610 +0000" channel="1057801252425569157">
     <title>Spanish Cup</title>
   </programme>
+  <programme start="20261226204610 +0000" stop="20261226213727 +0000" channel="1057801252425569157">
+    <title>All the goals</title>
+  </programme>
   <programme start="20261226070000 +0000" stop="20261226080000 +0000" channel="1022125030546936780">
     <title>Xtrem Sports</title>
   </programme>
@@ -10947,9 +10917,6 @@ Música</title>
   <programme start="20261226200000 +0000" stop="20261226210000 +0000" channel="643123720684571896">
     <title>Movie Mania</title>
   </programme>
-  <programme start="20261226071610 +0000" stop="20261226080245 +0000" channel="894118415936589488">
-    <title>Jerry Springer</title>
-  </programme>
   <programme start="20261226080245 +0000" stop="20261226084642 +0000" channel="894118415936589488">
     <title>Jerry Springer</title>
   </programme>
@@ -11001,8 +10968,8 @@ Música</title>
   <programme start="20261226200638 +0000" stop="20261226205051 +0000" channel="894118415936589488">
     <title>Jerry Springer</title>
   </programme>
-  <programme start="20261226075134 +0000" stop="20261226081950 +0000" channel="925725895506330246">
-    <title>The Red Green Show</title>
+  <programme start="20261226205051 +0000" stop="20261226213743 +0000" channel="894118415936589488">
+    <title>Jerry Springer</title>
   </programme>
   <programme start="20261226081950 +0000" stop="20261226085115 +0000" channel="925725895506330246">
     <title>The Red Green Show Compilations</title>
@@ -11085,6 +11052,9 @@ Música</title>
   <programme start="20261226202112 +0000" stop="20261226205004 +0000" channel="925725895506330246">
     <title>The Red Green Show</title>
   </programme>
+  <programme start="20261226205004 +0000" stop="20261226211710 +0000" channel="925725895506330246">
+    <title>The Red Green Show</title>
+  </programme>
   <programme start="20261226044438 +0000" stop="20261226065232 +0000" channel="1022125030546936766">
     <title>Mad Dog morgan</title>
   </programme>
@@ -11109,6 +11079,9 @@ Música</title>
   <programme start="20261226185442 +0000" stop="20261226205040 +0000" channel="1022125030546936766">
     <title>The Deadly Companions</title>
   </programme>
+  <programme start="20261226205040 +0000" stop="20261226224623 +0000" channel="1022125030546936766">
+    <title>The Jackals</title>
+  </programme>
   <programme start="20261226061704 +0000" stop="20261226081932 +0000" channel="1022125030546936761">
     <title>Johnny Yuma</title>
   </programme>
@@ -11132,9 +11105,6 @@ Música</title>
   </programme>
   <programme start="20261226201229 +0000" stop="20261226220644 +0000" channel="1022125030546936761">
     <title>Little Kickboxer</title>
-  </programme>
-  <programme start="20261226071815 +0000" stop="20261226080331 +0000" channel="894117456778889583">
-    <title>Maury</title>
   </programme>
   <programme start="20261226080331 +0000" stop="20261226084943 +0000" channel="894117456778889583">
     <title>Maury</title>
@@ -11805,9 +11775,6 @@ Música</title>
   <programme start="20261226203000 +0000" stop="20261226220500 +0000" channel="411586786151105512">
     <title>The Cosmos Sisters</title>
   </programme>
-  <programme start="20261226043000 +0000" stop="20261226063000 +0000" channel="942280082834594518">
-    <title>Hey Mr. Postman</title>
-  </programme>
   <programme start="20261226063000 +0000" stop="20261226084500 +0000" channel="942280082834594518">
     <title>The Itch</title>
   </programme>
@@ -11981,9 +11948,6 @@ Música</title>
   </programme>
   <programme start="20261226201348 +0000" stop="20261226210323 +0000" channel="931186243466302969">
     <title>Hot Roads - The Worlds Most Dangerous Roads</title>
-  </programme>
-  <programme start="20261226064800 +0000" stop="20261226074900 +0000" channel="999420644834214639">
-    <title>My Wild Cats</title>
   </programme>
   <programme start="20261226074900 +0000" stop="20261226085000 +0000" channel="999420644834214639">
     <title>My Wild Cats</title>
@@ -12225,12 +12189,6 @@ Música</title>
   <programme start="20261226201756 +0000" stop="20261226211400 +0000" channel="931186243466302957">
     <title>Australianos Letales</title>
   </programme>
-  <programme start="20261226074512 +0000" stop="20261226075210 +0000" channel="979187723418476864">
-    <title>tomifobia river + canusa | kevin macleod - bicycle reunited</title>
-  </programme>
-  <programme start="20261226075210 +0000" stop="20261226084254 +0000" channel="979187723418476864">
-    <title>Parc de la Mauricie</title>
-  </programme>
   <programme start="20261226084254 +0000" stop="20261226085109 +0000" channel="979187723418476864">
     <title>tomifobia river - it doesnt need to be more than that - patches</title>
   </programme>
@@ -12275,6 +12233,9 @@ Música</title>
   </programme>
   <programme start="20261226203656 +0000" stop="20261226204855 +0000" channel="979187723418476864">
     <title>Les Chutes Monmorency - music by ANTENNAE</title>
+  </programme>
+  <programme start="20261226204855 +0000" stop="20261226205335 +0000" channel="979187723418476864">
+    <title>b&amp;w field - bicycle - reunited - kevin macleod</title>
   </programme>
   <programme start="20261226080055 +0000" stop="20261226083352 +0000" channel="1022125030546936775">
     <title>Dzhumaya Mosque &amp; Plovdiv</title>
@@ -12396,9 +12357,6 @@ Música</title>
   <programme start="20261226200927 +0000" stop="20261226211018 +0000" channel="931186243466302967">
     <title>Last Treasures Of The Earth</title>
   </programme>
-  <programme start="20261226203930 +0000" stop="20261226210645 +0000" channel="1065522377628650143">
-    <title>DESTINATION FRANCOPHONIE 2025-2026</title>
-  </programme>
   <programme start="20261226080739 +0000" stop="20261226083343 +0000" channel="886574565227497107">
     <title>5-Minute Crafts</title>
   </programme>
@@ -12452,9 +12410,6 @@ Música</title>
   </programme>
   <programme start="20261226203325 +0000" stop="20261226210206 +0000" channel="886574565227497107">
     <title>5-Minute Crafts</title>
-  </programme>
-  <programme start="20261226074855 +0000" stop="20261226082212 +0000" channel="972712064533996134">
-    <title>123GO!</title>
   </programme>
   <programme start="20261226082212 +0000" stop="20261226084537 +0000" channel="972712064533996134">
     <title>123GO!</title>
@@ -12544,6 +12499,9 @@ Música</title>
     <title>123GO!</title>
   </programme>
   <programme start="20261226202514 +0000" stop="20261226204948 +0000" channel="972712064533996134">
+    <title>123GO!</title>
+  </programme>
+  <programme start="20261226204948 +0000" stop="20261226212012 +0000" channel="972712064533996134">
     <title>123GO!</title>
   </programme>
 </tv>
