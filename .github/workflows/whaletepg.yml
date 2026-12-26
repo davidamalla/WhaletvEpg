@@ -25,7 +25,7 @@ jobs:
           npm install --no-save playwright-core
           npx playwright-core install chromium
 
-      - name: Generar whaletv.xml firmado por el propio navegador
+      - name: Generar whaletv.xml solo de Whale TV+ (incluyendo ES)
         run: |
           node --input-type=module <<'EOF'
           import fs from "node:fs";
@@ -36,60 +36,74 @@ jobs:
           const web = "https://" + ["watch", "whaletvplus", "com"].join(".");
 
           const browser = await chromium.launch({ headless: true });
-          const context = await browser.newContext({
-            viewport: { width: 1920, height: 1080 },
-            locale: "es-ES",
-            timezoneId: "Europe/Madrid"
-          });
-          const page = await context.newPage();
-
           const channelsMap = new Map();
           const epgRows = [];
-          const detailsMap = new Map();
 
-          page.on("response", async (res) => {
-            const url = res.url();
-            if (!url.includes(base) || res.status() !== 200) return;
-            try {
-              const j = await res.json();
-              if (url.includes("channels") && !url.includes("/epg")) {
-                for (const g of j?.data || []) {
-                  const list = Array.isArray(g?.channels) ? g.channels : (g?.chlId ? [g] : []);
-                  for (const c of list) {
-                    if (c?.chlId) channelsMap.set(String(c.chlId), c);
+          async function collectPass({ label, forceCountry, forceLang }) {
+            const context = await browser.newContext({
+              viewport: { width: 1920, height: 1080 },
+              locale: forceLang === "es" ? "es-ES" : "en-US",
+              timezoneId: forceLang === "es" ? "Europe/Madrid" : "America/New_York"
+            });
+            const page = await context.newPage();
+
+            if (forceCountry) {
+              await page.route(`**/${["rlaxx", "zeasn", "tv"].join(".")}/**`, async (route) => {
+                const req = route.request();
+                const url = req.url();
+                if (url.includes("countryCode=") || url.includes("langCode=")) {
+                  const u = new URL(url);
+                  if (u.searchParams.has("countryCode")) u.searchParams.set("countryCode", forceCountry);
+                  if (u.searchParams.has("langCode") && forceLang) u.searchParams.set("langCode", forceLang);
+                  await route.continue({ url: u.toString() });
+                  return;
+                }
+                await route.continue();
+              });
+            }
+
+            page.on("response", async (res) => {
+              const url = res.url();
+              if (!url.includes(base) || res.status() !== 200) return;
+              try {
+                const j = await res.json();
+                if (url.includes("channels") && !url.includes("/epg")) {
+                  for (const g of j?.data || []) {
+                    const list = Array.isArray(g?.channels) ? g.channels : (g?.chlId ? [g] : []);
+                    for (const c of list) {
+                      if (c?.chlId) channelsMap.set(String(c.chlId), c);
+                    }
                   }
                 }
-              }
-              if (url.includes("/epg") && !url.includes("/detail")) {
-                const items = Array.isArray(j?.data) ? j.data : [];
-                for (const row of items) epgRows.push(row);
-              }
-              if (url.includes("/detail") && j?.data) {
-                const d = j.data;
-                const id = String(d.prgchId ?? d.id ?? url.split("/").pop().split("?")[0]);
-                if (id) detailsMap.set(id, d);
-              }
-            } catch {}
-          });
+                if (url.includes("/epg") && !url.includes("/detail")) {
+                  const items = Array.isArray(j?.data) ? j.data : [];
+                  for (const row of items) epgRows.push(row);
+                }
+              } catch {}
+            });
 
-          await page.goto(web, { waitUntil: "networkidle", timeout: 45000 }).catch(() => {});
-          await page.waitForTimeout(4000);
+            await page.goto(web, { waitUntil: "networkidle", timeout: 45000 }).catch(() => {});
+            await page.waitForTimeout(4500);
 
-          const categories = await page.locator("button, [role='tab']").all();
-          for (const el of categories.slice(0, 12)) {
-            const txt = (await el.innerText().catch(() => "")).trim();
-            if (!txt || txt.length > 28) continue;
-            await el.click({ timeout: 1500 }).catch(() => {});
-            await page.waitForTimeout(900);
+            const tabs = await page.locator("button, [role='tab']").all();
+            for (const el of tabs.slice(0, 10)) {
+              const txt = (await el.innerText().catch(() => "")).trim();
+              if (!txt || txt.length > 28) continue;
+              await el.click({ timeout: 1200 }).catch(() => {});
+              await page.waitForTimeout(800);
+            }
+
+            await context.close();
+            console.log(`Pasada ${label} -> canales acumulados:`, channelsMap.size, "| filas EPG:", epgRows.length);
           }
+
+          await collectPass({ label: "ES (es)", forceCountry: "ES", forceLang: "es" });
+          await collectPass({ label: "ES (en)", forceCountry: "ES", forceLang: "en" });
+          await collectPass({ label: "por defecto", forceCountry: "", forceLang: "" });
 
           await browser.close();
 
           const channels = [...channelsMap.values()];
-          console.log("Canales capturados:", channels.length);
-          console.log("Filas EPG capturadas:", epgRows.length);
-          console.log("Detalles capturados:", detailsMap.size);
-
           const esc = (s = "") =>
             String(s)
               .replace(/&/g, "&amp;")
@@ -103,11 +117,7 @@ jobs:
             return n < 1e12 ? n * 1000 : n;
           };
 
-          const fmt = (v) => {
-            const ms = toEpochMs(v);
-            if (!Number.isFinite(ms)) return "";
-            return new Date(ms).toISOString().replace(/[-:T]/g, "").slice(0, 14) + " +0000";
-          };
+          const fmt = (ms) => new Date(ms).toISOString().replace(/[-:T]/g, "").slice(0, 14) + " +0000";
 
           const seen = new Set();
           const programs = [];
@@ -116,40 +126,33 @@ jobs:
             const list = row.ptList || row.programs || row.epgList || row.programList || [];
             for (const p of list) {
               const targetCh = String(p.chlId ?? p.channelId ?? chId);
-              const start = fmt(p.prgStm ?? p.startTime ?? p.start);
-              const stop = fmt(p.prgEtm ?? p.endTime ?? p.stop ?? p.end);
+              const startMs = toEpochMs(p.prgStm ?? p.startTime ?? p.start);
+              const stopMs = toEpochMs(p.prgEtm ?? p.endTime ?? p.stop ?? p.end);
               const title = p.prgTitle ?? p.title ?? p.name ?? "";
-              if (!targetCh || !start || !stop || !title) continue;
-              const key = `${targetCh}|${start}|${stop}`;
+              if (!targetCh || !Number.isFinite(startMs) || !Number.isFinite(stopMs) || !title) continue;
+              const key = `${targetCh}|${startMs}|${stopMs}`;
               if (seen.has(key)) continue;
               seen.add(key);
-              const detailId = p.prgchId ? String(p.prgchId) : "";
-              const inlineDesc = p.prgDesc || p.desc || p.description || "";
-              programs.push({ targetCh, start, stop, title, detailId, inlineDesc });
+              const desc = p.prgDesc || p.desc || p.description || "";
+              programs.push({ targetCh, start: fmt(startMs), stop: fmt(stopMs), title, desc });
             }
           }
 
-          let withDesc = 0;
           const xml = [`<?xml version="1.0" encoding="UTF-8"?>`, `<tv>`];
           for (const c of channels) {
             const id = String(c.chlId);
             const name = (c.chlName || c.name || "").trim();
             xml.push(`  <channel id="${esc(id)}"><display-name>${esc(name)}</display-name></channel>`);
           }
-
           for (const p of programs) {
-            const d = p.detailId ? detailsMap.get(p.detailId) : null;
-            const desc = d?.prgDesc || d?.desc || d?.description || p.inlineDesc || "";
-            if (desc) withDesc++;
             xml.push(`  <programme start="${p.start}" stop="${p.stop}" channel="${esc(p.targetCh)}">`);
             xml.push(`    <title>${esc(p.title)}</title>`);
-            if (desc) xml.push(`    <desc>${esc(desc)}</desc>`);
+            if (p.desc) xml.push(`    <desc>${esc(p.desc)}</desc>`);
             xml.push(`  </programme>`);
           }
-
           xml.push(`</tv>`);
-          console.log("Programas guardados:", programs.length, "| Con descripción:", withDesc);
 
+          console.log("TOTAL -> Canales:", channels.length, "| Programas:", programs.length);
           const out = xml.join("\n");
           fs.writeFileSync("whaletv.xml", out);
           fs.writeFileSync("whaletv.xml.gz", zlib.gzipSync(out));
