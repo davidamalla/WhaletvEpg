@@ -199,3 +199,19 @@ jobs:
             xml.push("  </programme>");
           }
           xml.push("</tv>");
+          const withDesc = fromProgram + fromCurrent + fromCache + fromChannel;
+console.log("TOTAL -> Canales:", channels.length, "(logo:", withLogo + ") | Programas:", programs.length, "(img:", withImg + ") | Con descripción:", withDesc, "(evento:", fromProgram + ", actual:", fromCurrent + ", cache:", fromCache + ", canal:", fromChannel + ")");
+fs.writeFileSync(cacheFile, JSON.stringify(cache));
+const out = xml.join("\n");
+fs.writeFileSync("whaletv.xml", out);
+fs.writeFileSync("whaletv.xml.gz", zlib.gzipSync(out));
+EOF
+- name: Limpiar paquetes temporales
+if: always()
+run: rm -rf node_modules package.json package-lock.json
+- name: Subir whaletv.xml
+run: |
+git config user.name "github-actions[bot]"
+git config user.email "41898282+github-actions[bot]@github.com"
+git add whaletv.xml whaletv.xml.gz desc-cache.json
+git diff --cached --quiet || (git commit -m "Actualizar EPG Whale TV+" && git push)
