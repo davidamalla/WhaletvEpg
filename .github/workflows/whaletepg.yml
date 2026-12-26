@@ -25,7 +25,7 @@ jobs:
           npm install --no-save playwright-core
           npx playwright-core install chromium
 
-      - name: Generar whaletv.xml solo de Whale TV+ (incluyendo ES)
+      - name: Generar whaletv.xml con caché de descripciones
         run: |
           node --input-type=module <<'EOF'
           import fs from "node:fs";
@@ -34,12 +34,20 @@ jobs:
 
           const base = "https://" + ["rlaxx", "zeasn", "tv"].join(".");
           const web = "https://" + ["watch", "whaletvplus", "com"].join(".");
+          const cacheFile = "desc-cache.json";
+
+          let descCache = {};
+          if (fs.existsSync(cacheFile)) {
+            try {
+              descCache = JSON.parse(fs.readFileSync(cacheFile, "utf8"));
+            } catch {}
+          }
 
           const browser = await chromium.launch({ headless: true });
           const channelsMap = new Map();
           const epgRows = [];
 
-          async function collectPass({ label, forceCountry, forceLang }) {
+          async function collectPass({ label, forceCountry, forceLang, captureDetails }) {
             const context = await browser.newContext({
               viewport: { width: 1920, height: 1080 },
               locale: forceLang === "es" ? "es-ES" : "en-US",
@@ -49,8 +57,7 @@ jobs:
 
             if (forceCountry) {
               await page.route(`**/${["rlaxx", "zeasn", "tv"].join(".")}/**`, async (route) => {
-                const req = route.request();
-                const url = req.url();
+                const url = route.request().url();
                 if (url.includes("countryCode=") || url.includes("langCode=")) {
                   const u = new URL(url);
                   if (u.searchParams.has("countryCode")) u.searchParams.set("countryCode", forceCountry);
@@ -79,6 +86,12 @@ jobs:
                   const items = Array.isArray(j?.data) ? j.data : [];
                   for (const row of items) epgRows.push(row);
                 }
+                if (url.includes("/detail") && j?.data) {
+                  const d = j.data;
+                  const id = String(d.prgchId ?? d.id ?? url.split("/").pop().split("?")[0]);
+                  const text = d.prgDesc || d.desc || d.description || d.synopsis || "";
+                  if (id && text) descCache[id] = text;
+                }
               } catch {}
             });
 
@@ -93,13 +106,40 @@ jobs:
               await page.waitForTimeout(800);
             }
 
+            if (captureDetails) {
+              const missingIds = [];
+              for (const row of epgRows) {
+                for (const p of row.ptList || row.programs || row.epgList || []) {
+                  const id = p.prgchId ? String(p.prgchId) : "";
+                  if (id && !descCache[id] && !missingIds.includes(id)) {
+                    missingIds.push(id);
+                  }
+                }
+              }
+              const toFetch = missingIds.slice(0, 250);
+              if (toFetch.length > 0) {
+                await page.evaluate(async ({ base, ids }) => {
+                  const batchSize = 8;
+                  for (let i = 0; i < ids.length; i += batchSize) {
+                    const batch = ids.slice(i, i + batchSize);
+                    await Promise.all(
+                      batch.map((id) =>
+                        fetch(`${base}/livetv/api/device/v2/browser/epg/detail/${id}`).catch(() => {})
+                      )
+                    );
+                  }
+                }, { base, ids: toFetch }).catch(() => {});
+                await page.waitForTimeout(1000);
+              }
+            }
+
             await context.close();
-            console.log(`Pasada ${label} -> canales acumulados:`, channelsMap.size, "| filas EPG:", epgRows.length);
+            console.log(`Pasada ${label} -> canales:`, channelsMap.size, "| filas EPG:", epgRows.length, "| caché desc:", Object.keys(descCache).length);
           }
 
-          await collectPass({ label: "ES (es)", forceCountry: "ES", forceLang: "es" });
-          await collectPass({ label: "ES (en)", forceCountry: "ES", forceLang: "en" });
-          await collectPass({ label: "por defecto", forceCountry: "", forceLang: "" });
+          await collectPass({ label: "ES (es)", forceCountry: "ES", forceLang: "es", captureDetails: true });
+          await collectPass({ label: "ES (en)", forceCountry: "ES", forceLang: "en", captureDetails: false });
+          await collectPass({ label: "por defecto", forceCountry: "", forceLang: "", captureDetails: false });
 
           await browser.close();
 
@@ -121,6 +161,7 @@ jobs:
 
           const seen = new Set();
           const programs = [];
+          let withDesc = 0;
           for (const row of epgRows) {
             const chId = String(row.chlId ?? row.channelId ?? row.id ?? "");
             const list = row.ptList || row.programs || row.epgList || row.programList || [];
@@ -133,7 +174,9 @@ jobs:
               const key = `${targetCh}|${startMs}|${stopMs}`;
               if (seen.has(key)) continue;
               seen.add(key);
-              const desc = p.prgDesc || p.desc || p.description || "";
+              const detailId = p.prgchId ? String(p.prgchId) : "";
+              const desc = p.prgDesc || p.desc || p.description || (detailId ? descCache[detailId] || "" : "");
+              if (desc) withDesc++;
               programs.push({ targetCh, start: fmt(startMs), stop: fmt(stopMs), title, desc });
             }
           }
@@ -152,19 +195,20 @@ jobs:
           }
           xml.push(`</tv>`);
 
-          console.log("TOTAL -> Canales:", channels.length, "| Programas:", programs.length);
+          console.log("TOTAL -> Canales:", channels.length, "| Programas:", programs.length, "| Con descripción:", withDesc);
           const out = xml.join("\n");
           fs.writeFileSync("whaletv.xml", out);
           fs.writeFileSync("whaletv.xml.gz", zlib.gzipSync(out));
+          fs.writeFileSync(cacheFile, JSON.stringify(descCache));
           EOF
 
       - name: Limpiar paquetes temporales
         if: always()
         run: rm -rf node_modules package.json package-lock.json
 
-      - name: Subir whaletv.xml
+      - name: Subir whaletv.xml y caché
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@localhost"
-          git add whaletv.xml whaletv.xml.gz
+          git add whaletv.xml whaletv.xml.gz desc-cache.json
           git diff --cached --quiet || (git commit -m "Actualizar EPG Whale TV+" && git push)
