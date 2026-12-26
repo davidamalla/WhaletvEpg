@@ -49,7 +49,7 @@ jobs:
           const curById = new Map();
           const curByTitle = new Map();
           const epgRows = [];
-          const seenImgUrls = new Set();
+          const seenMediaImgs = new Set();
 
           async function collectPass({ label, forceCountry, forceLang }) {
             const context = await browser.newContext({
@@ -75,10 +75,17 @@ jobs:
 
             page.on("response", async (res) => {
               const url = res.url();
-              if (res.request().resourceType() === "image" && res.status() === 200 && seenImgUrls.size < 8) {
-                if (!seenImgUrls.has(url)) {
-                  seenImgUrls.add(url);
-                  console.log("PROG IMG REQ:", url);
+              if (
+                res.request().resourceType() === "image" &&
+                res.status() === 200 &&
+                !url.includes("/ui-icons/") &&
+                !url.includes("cookielaw.org") &&
+                !url.includes("watch.whaletvplus.com/icons/") &&
+                seenMediaImgs.size < 12
+              ) {
+                if (!seenMediaImgs.has(url)) {
+                  seenMediaImgs.add(url);
+                  console.log("MEDIA IMG:", url);
                 }
               }
               if (!url.includes(base) || res.status() !== 200) return;
@@ -142,12 +149,6 @@ jobs:
           await browser.close();
 
           const channels = [...channelsMap.values()];
-          const sampleCh = channels.find((c) => c?.imageIdentifier || c?.currentProgram?.prgOriginalId);
-          if (sampleCh) {
-            console.log("SAMPLE imageIdentifier:", JSON.stringify(sampleCh.imageIdentifier));
-            console.log("SAMPLE prgOriginalId:", JSON.stringify(sampleCh.currentProgram?.prgOriginalId));
-          }
-
           const esc = (s = "") =>
             String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
           const toMs = (v) => {
@@ -214,3 +215,7 @@ jobs:
           fs.writeFileSync(cacheFile, JSON.stringify(cache));
           const out = xml.join("\n");
           fs.writeFileSync("whaletv.xml", out);
+          fs.writeFileSync("whaletv.xml.gz", zlib.gzipSync(out));
+          EOF
+
+      - name: Limpiar paquetes temporales
