@@ -1448,6 +1448,11 @@
     <desc>El canal que te invita a descubrir todo sobre el vino. Recorridos por viñedos, visitas a bodegas, catas y las historias detrás de cada botella muestran el fascinante viaje de la uva a la copa, siempre con elegancia y buen gusto.</desc>
     <icon src="https://d3b6luslimvglo.cloudfront.net/images/79/rlaxximages/channels-rescaled/promographic/lovewine_promographic.jpg"/>
   </programme>
+  <programme start="20270102230400 +0000" stop="20270103001400 +0000" channel="999420644834214652">
+    <title>Campechanos</title>
+    <desc>&quot;Campechanos&quot; retrata las vidas ligadas al campo andaluz, sus emociones y sentimientos.</desc>
+    <icon src="https://d3b6luslimvglo.cloudfront.net/images/79/rlaxximages/channels-rescaled/promographic/lovewine_promographic.jpg"/>
+  </programme>
   <programme start="20270102094128 +0000" stop="20270102103509 +0000" channel="956148002287389586">
     <title>Corazón Apasionado</title>
     <desc>La saga de amor entre Patricia Campos Miranda, nieta de un rico granjero intransigente, y Armando Marcano, el pobre capataz de la granja de la abuela de Patricia.</desc>
@@ -2032,11 +2037,6 @@
     <title>Her Son's Secret</title>
     <desc>Todo Pasión combina drama, thriller y suspense con un toque de comedia romántica, llevando a la pantalla historias cautivadoras, emociones profundas y personajes inolvidables.</desc>
     <icon src="https://d3b6luslimvglo.cloudfront.net/images/79/rlaxximages/channels-rescaled/promographic/todopasion_promographic.jpg"/>
-  </programme>
-  <programme start="20270102090040 +0000" stop="20270102100319 +0000" channel="999420644834214624">
-    <title>Inter Weekly - All The Insights Ahead Of Lecce - Inter | 2026/27</title>
-    <desc>Inside the black and blue week: the weekend matchday of the first team, the UCL midweek encounter, the Inter Women fixture as well as the Under 23 and the Youth League, plus exclusive interviews.</desc>
-    <icon src="https://d3b6luslimvglo.cloudfront.net/images/79/rlaxximages/channels-rescaled/promographic/inter247_promographic.jpg"/>
   </programme>
   <programme start="20270102100319 +0000" stop="20270102110152 +0000" channel="999420644834214624">
     <title>Serie A | 2026/2027 | Inter - Torino | 45-Minute Extended Highlights</title>
@@ -5841,10 +5841,10 @@ personajes, en grandes aventuras en un gran planeta, buscando grandes respuestas
     <desc>Clasicos con Superman y Betty</desc>
     <icon src="https://d3b6luslimvglo.cloudfront.net/images/79/rlaxximages/channels-rescaled/promographic/latinoclassictv_promographic.jpg"/>
   </programme>
-  <programme start="20270102080156 +0000" stop="20270102095831 +0000" channel="894098919100252397">
-    <title>Union Bound</title>
-    <desc>Le sergent Hoover est parti à la guerre pour préserver l'Union. Après avoir été capturé et envoyé dans un camp de prisonniers de guerre, il a compris ce que c'était que d'être retenu contre son gré. Avec un ami, il s'est évadé et, aidé par des esclaves, a retrouvé la liberté.</desc>
-    <icon src="https://d3b6luslimvglo.cloudfront.net/images/79/rlaxximages/channels-rescaled/promographic/cinewesternes_promographic.jpg"/>
+  <programme start="20270102230130 +0000" stop="20270102233519 +0000" channel="1047691487359932795">
+    <title>Carnaval de Animacion</title>
+    <desc>Cargo y Bugs en accion</desc>
+    <icon src="https://d3b6luslimvglo.cloudfront.net/images/79/rlaxximages/channels-rescaled/promographic/latinoclassictv_promographic.jpg"/>
   </programme>
   <programme start="20270102095831 +0000" stop="20270102110234 +0000" channel="894098919100252397">
     <title>Al oeste del limite</title>
@@ -6033,7 +6033,7 @@ personajes, en grandes aventuras en un gran planeta, buscando grandes respuestas
   </programme>
   <programme start="20270102120413 +0000" stop="20270102135934 +0000" channel="609411515976060398">
     <title>Fat Fiction</title>
-    <desc>Filmzie ofrece una amplia selección de películas independientes, documentales y programas de televisión, así como algunos éxitos conocidos de cineastas independientes y pequeños estudios. El catálogo de contenido presenta varios géneros, desde drama y acción hasta comedia y romance.</desc>
+    <desc>Leading health experts examine the history of the U.S. Dietary Guidelines and question decades of dietary advice insisting that saturated fats are bad for us.</desc>
     <icon src="https://d3b6luslimvglo.cloudfront.net/images/79/rlaxximages/channels-rescaled/promographic/filmzie_promographic.jpg"/>
   </programme>
   <programme start="20270102135934 +0000" stop="20270102155127 +0000" channel="609411515976060398">
@@ -6513,7 +6513,7 @@ personajes, en grandes aventuras en un gran planeta, buscando grandes respuestas
   </programme>
   <programme start="20270102110508 +0000" stop="20270102115443 +0000" channel="894117919729520248">
     <title>Judge Mathis</title>
-    <desc>Judge Nosey ofrece intensos dramas de sala de tribunal con programas como Judge Mathis, Divorce Court, Judge Karen y Judge Dad. Desde divorcios hasta disputas financieras y traiciones, captura los momentos en que se imparte justicia y se resuelven los conflictos.</desc>
+    <desc>Former ward of the state sues cheating, cocaine-abusing ex for vandalizing car.</desc>
     <icon src="https://d3b6luslimvglo.cloudfront.net/images/79/rlaxximages/channels-rescaled/promographic/judgenosey_promographic.jpg"/>
   </programme>
   <programme start="20270102115443 +0000" stop="20270102124339 +0000" channel="894117919729520248">
@@ -7006,14 +7006,6 @@ personajes, en grandes aventuras en un gran planeta, buscando grandes respuestas
     <desc>Emocionantes thrillers ambientados en África, con tramas intensas, giros psicológicos y narrativas que te mantendrán pegado a la pantalla, creados por talentos africanos.</desc>
     <icon src="https://d3b6luslimvglo.cloudfront.net/images/79/rlaxximages/channels-rescaled/promographic/afrolandthriller_promographic.jpg"/>
   </programme>
-  <programme start="20270102090031 +0000" stop="20270102102623 +0000" channel="1034986045911343818">
-    <title>Le Ciel, la Terre et L'Homme</title>
-    <desc>Ahmed, Yussef, Lahcen and Idir live in the tension between a traditional, nomadic way of life and modern conveniences and problems. 
- 
-
- Caroline Reucker's film approaches these people, their stories of city and country, their everyday life, their longings and their sense of home and belonging.</desc>
-    <icon src="https://d3b6luslimvglo.cloudfront.net/images/79/rlaxximages/channels-rescaled/promographic/soonernextgen_promographic.jpg"/>
-  </programme>
   <programme start="20270102102623 +0000" stop="20270102110215 +0000" channel="1034986045911343818">
     <title>Blue Summer Symphony</title>
     <desc>The open-air swimming pool, a sociotope and microcosm of society: different people, half naked in a confined space, share an afternoon, a moment with each other and as quickly as it has come, so quickly it has gone again. That's the poetry inherent in the banality of everyday life.</desc>
@@ -7021,7 +7013,10 @@ personajes, en grandes aventuras en un gran planeta, buscando grandes respuestas
   </programme>
   <programme start="20270102110215 +0000" stop="20270102121441 +0000" channel="1034986045911343818">
     <title>Fall Pinguin</title>
-    <desc>Sooner: Next Gen explora películas de nuevos talentos con visiones innovadoras que están dando forma al futuro del cine.</desc>
+    <desc>Spurred by climate change, a special group of penguins migrates to Switzerland and heads to the last great glaciers of the mountain country to find their new home.
+ 
+
+ King penguins represent incredible adaptability, familial loyalty, social community and unconventionality. The same is true of the group formed around Swiss artist Ralf Assmann.</desc>
     <icon src="https://d3b6luslimvglo.cloudfront.net/images/79/rlaxximages/channels-rescaled/promographic/soonernextgen_promographic.jpg"/>
   </programme>
   <programme start="20270102121441 +0000" stop="20270102131225 +0000" channel="1034986045911343818">
@@ -8259,6 +8254,11 @@ CGTN’s BizTalk invites four guests to join our special TV panel to take a clos
 (Disclaimer: The views expressed are those of the guests and do not necessarily represent the position of CGTN.)</desc>
     <icon src="https://d3b6luslimvglo.cloudfront.net/images/79/rlaxximages/channels-rescaled/promographic/globalbiz_promographic.jpg"/>
   </programme>
+  <programme start="20270102230224 +0000" stop="20270102230511 +0000" channel="989293714931712086">
+    <title>IN FOCUS EP4: CHINA'S ECONOMY AHEAD: What's driving China's economy?</title>
+    <desc>Un canal empresarial global que ofrece una visión profunda de la tecnología, la innovación y las tendencias económicas, conectando el desarrollo de China con los cambios del mercado y los avances empresariales a nivel mundial.</desc>
+    <icon src="https://d3b6luslimvglo.cloudfront.net/images/79/rlaxximages/channels-rescaled/promographic/globalbiz_promographic.jpg"/>
+  </programme>
   <programme start="20270102100000 +0000" stop="20270102110000 +0000" channel="945087649944309085">
     <title>TRT World</title>
     <desc>TRT World es un canal de noticias estatal turco que emite 24 horas al día en inglés.</desc>
@@ -8552,6 +8552,11 @@ CGTN’s BizTalk invites four guests to join our special TV panel to take a clos
   <programme start="20270102220949 +0000" stop="20270102230353 +0000" channel="886577503421407836">
     <title>La Agencia: Batalla de Modelos</title>
     <desc>The ultimate music authority curates the biggest stars on a global stage. This go-to source for Spanish-speaking pop culture fans worldwide spotlights the hottest emerging LATAM talent alongside globally recognized superstars, all in one place.</desc>
+    <icon src="https://d3b6luslimvglo.cloudfront.net/images/79/rlaxximages/channels-rescaled/promographic/billboardespanoltv_promographic.jpg"/>
+  </programme>
+  <programme start="20270102230353 +0000" stop="20270103000158 +0000" channel="886577503421407836">
+    <title>La Fama Mata: Whitney Houston</title>
+    <desc>El relato de una serie de sucesos horrendos que llevaron a Whitney Houston a la muerte.</desc>
     <icon src="https://d3b6luslimvglo.cloudfront.net/images/79/rlaxximages/channels-rescaled/promographic/billboardespanoltv_promographic.jpg"/>
   </programme>
   <programme start="20270102100000 +0000" stop="20270102110000 +0000" channel="626514247492833595">
@@ -9869,6 +9874,11 @@ CGTN’s BizTalk invites four guests to join our special TV panel to take a clos
     <desc>Viajes por Latinoamérica que exploran destinos regionales, monumentos y experiencias culturales. Un recorrido visual por la diversidad del continente.</desc>
     <icon src="https://d3b6luslimvglo.cloudfront.net/images/79/rlaxximages/channels-rescaled/promographic/viajartv_promographic.jpg"/>
   </programme>
+  <programme start="20270102230222 +0000" stop="20270102233554 +0000" channel="979187723418476861">
+    <title>De Vinos y Fuegos - Médanos</title>
+    <desc>Cooking in the town of Médanos, in the province of Buenos Aires</desc>
+    <icon src="https://d3b6luslimvglo.cloudfront.net/images/79/rlaxximages/channels-rescaled/promographic/viajartv_promographic.jpg"/>
+  </programme>
   <programme start="20270102103000 +0000" stop="20270102110000 +0000" channel="999420644834214628">
     <title>En Familia con Luis y Kristen</title>
     <desc>La enseñanza dinámica de Luis y Kristen Román contesta las preguntas más relevantes sobre el matrimonio, hijos, finanzas en el hogar y salud familiar. ¡Prepárate para experimentar nueva esperanza y ánimo conforme Dios transforma tu familia!</desc>
@@ -10064,11 +10074,6 @@ CGTN’s BizTalk invites four guests to join our special TV panel to take a clos
     <desc>From the mean streets to the silver screen, these crime lords made their mark on history — and Hollywood</desc>
     <icon src="https://d3b6luslimvglo.cloudfront.net/images/79/rlaxximages/channels-rescaled/promographic/watchmojo_promographic.jpg"/>
   </programme>
-  <programme start="20270102093827 +0000" stop="20270102100211 +0000" channel="989293714931712085">
-    <title>The Dog Chef</title>
-    <desc>Un canal para amantes de los perros con consejos de expertos, historias conmovedoras, ideas para adiestramiento y cuidados para mascotas. Muestra la alegría, las peculiaridades y la compañía que los perros aportan a la vida diaria.</desc>
-    <icon src="https://d3b6luslimvglo.cloudfront.net/images/79/rlaxximages/channels-rescaled/promographic/unleashed_promographic.jpg"/>
-  </programme>
   <programme start="20270102100211 +0000" stop="20270102110420 +0000" channel="989293714931712085">
     <title>Pets Add Life Podcast</title>
     <desc>Explore 2027 pet industry trends, smarter pet care and expert advice for finding trusted pet sitters.</desc>
@@ -10076,7 +10081,7 @@ CGTN’s BizTalk invites four guests to join our special TV panel to take a clos
   </programme>
   <programme start="20270102110420 +0000" stop="20270102113032 +0000" channel="989293714931712085">
     <title>Be Active with Laura Nativo</title>
-    <desc>Un canal para amantes de los perros con consejos de expertos, historias conmovedoras, ideas para adiestramiento y cuidados para mascotas. Muestra la alegría, las peculiaridades y la compañía que los perros aportan a la vida diaria.</desc>
+    <desc>Explore fun ways to safely get out on the water with your dog.</desc>
     <icon src="https://d3b6luslimvglo.cloudfront.net/images/79/rlaxximages/channels-rescaled/promographic/unleashed_promographic.jpg"/>
   </programme>
   <programme start="20270102113032 +0000" stop="20270102113631 +0000" channel="989293714931712085">
@@ -11068,11 +11073,6 @@ CGTN’s BizTalk invites four guests to join our special TV panel to take a clos
     <title>AllHipHop</title>
     <desc>AllHipHop trae a la vida los ritmos, historias y leyendas de la cultura Hip-Hop. Con 25 años de raíces en la escena, el canal se sumerge profundamente en la música, el estilo y el espíritu que mantienen el Hip-Hop en movimiento.</desc>
     <icon src="https://d3b6luslimvglo.cloudfront.net/images/79/rlaxximages/channels-rescaled/promographic/allhiphop_promographic.jpg"/>
-  </programme>
-  <programme start="20270102100159 +0000" stop="20270102103207 +0000" channel="672540845069111078">
-    <title>Just For Laughs All Access</title>
-    <desc>Este canal de comedia dedicado a los mejores espectáculos de stand-up, con comediantes legendarios y nuevas voces llenas de talento. Desde el humor agudo de observación hasta actuaciones audaces y sin filtros, presenta los momentos más destacados de la comedia en vivo desde escenarios reconocidos de todo el mundo.</desc>
-    <icon src="https://d3b6luslimvglo.cloudfront.net/images/79/rlaxximages/channels-rescaled/promographic/justforlaughscomedy_promographic.jpg"/>
   </programme>
   <programme start="20270102103207 +0000" stop="20270102110203 +0000" channel="672540845069111078">
     <title>Just For Laughs All Access</title>
@@ -12564,6 +12564,11 @@ CGTN’s BizTalk invites four guests to join our special TV panel to take a clos
     <desc>Documentales y contenidos de alta calidad que presentan la diversidad cultural de China, sus raíces históricas y sus conexiones globales, ofreciendo una visión del relato en evolución de la nación.</desc>
     <icon src="https://d3b6luslimvglo.cloudfront.net/images/79/rlaxximages/channels-rescaled/promographic/discoveringchina_promographic.jpg"/>
   </programme>
+  <programme start="20270102230317 +0000" stop="20270102233245 +0000" channel="989293714931712087">
+    <title>A Reunion Across the Pacific: Tracing the Austronesian Origins Ep.1</title>
+    <desc>Documentales y contenidos de alta calidad que presentan la diversidad cultural de China, sus raíces históricas y sus conexiones globales, ofreciendo una visión del relato en evolución de la nación.</desc>
+    <icon src="https://d3b6luslimvglo.cloudfront.net/images/79/rlaxximages/channels-rescaled/promographic/discoveringchina_promographic.jpg"/>
+  </programme>
   <programme start="20270102090625 +0000" stop="20270102103223 +0000" channel="1022125030546936767">
     <title>Running Against Dick</title>
     <desc>Trials and tribulations of a third party candidate as he struggles to keep his mind and campaign straight running for congress against Dick Gephardt.</desc>
@@ -13101,11 +13106,6 @@ MotoRRacing covers a plethora of past and current events and championships highl
     <desc>Formula Renault Eurocup was a Formula Renault motor racing championship. Eurocup raced only on European circuits.</desc>
     <icon src="https://d3b6luslimvglo.cloudfront.net/images/79/rlaxximages/channels-rescaled/promographic/chronotv_promographic.jpg"/>
   </programme>
-  <programme start="20270102100109 +0000" stop="20270102103213 +0000" channel="1022125030546936769">
-    <title>Garage Dreams</title>
-    <desc>His car was DOA.  So he added some TLC and called it Zombie. The paint brush is still on had in Morris Moman's tool kit. Had one he loved. Now needs 30 more for spare parts. Simply stunning machine restored in all its glory. An annual event in Sin City.</desc>
-    <icon src="https://d3b6luslimvglo.cloudfront.net/images/79/rlaxximages/channels-rescaled/promographic/driveplusspeed_promographic.jpg"/>
-  </programme>
   <programme start="20270102103213 +0000" stop="20270102110242 +0000" channel="1022125030546936769">
     <title>AutoSpeed</title>
     <desc>A weekly international motoring and motorsports magazine show, AutoSpeed is all action, all style and all the news. From Formula 1, German DTM and French Le Mans, to American IndyCar, World Rally, Speedway and much more! It also offers regular reports from major international car shows as well as features on technology and new innovations.</desc>
@@ -13113,7 +13113,7 @@ MotoRRacing covers a plethora of past and current events and championships highl
   </programme>
   <programme start="20270102110242 +0000" stop="20270102113311 +0000" channel="1022125030546936769">
     <title>GP Racing</title>
-    <desc>Drive + Speed ofrece la experiencia más completa de la Fórmula 1, con circuitos legendarios, pilotos célebres y carreras inolvidables del emocionante mundo del automovilismo.</desc>
+    <desc>All the news, drama and glamour from the high-paced world of Formula 1, all in a dynamic 30 minute magazine format. The results, teams, intrigue and technology – GP Racing explores all of this and more from the world of F1. With innovative circuit animations, and one-on-one interviews with the drivers, Grand Prix Racing keeps you up to date with the latest news, views and results. The show delves into the world of F1 technology where teams try to gain split second advantages over their rivals with cutting-edge engineering. GP Racing covers the colorful global spectacle that is the F1 World Championship.</desc>
     <icon src="https://d3b6luslimvglo.cloudfront.net/images/79/rlaxximages/channels-rescaled/promographic/driveplusspeed_promographic.jpg"/>
   </programme>
   <programme start="20270102113311 +0000" stop="20270102120755 +0000" channel="1022125030546936769">
@@ -14221,6 +14221,11 @@ MotoRRacing covers a plethora of past and current events and championships highl
     <desc>Rubén invita a su novia McKenzie a Busch Gardens Tampa Bay para ganarse la aprobación de su abuela Joanne.</desc>
     <icon src="https://d3b6luslimvglo.cloudfront.net/images/79/rlaxximages/channels-rescaled/promographic/journytv_promographic.jpg"/>
   </programme>
+  <programme start="20270102230144 +0000" stop="20270102231258 +0000" channel="942280082834594500">
+    <title>Tesoros de America: Parques Nacionales</title>
+    <desc>From vibrant cities to remote landscapes, this channel showcases award-winning travel stories, documentaries, and series that celebrate exploration, culture, and unforgettable experiences around the globe.</desc>
+    <icon src="https://d3b6luslimvglo.cloudfront.net/images/79/rlaxximages/channels-rescaled/promographic/journytv_promographic.jpg"/>
+  </programme>
   <programme start="20270102100000 +0000" stop="20270102110000 +0000" channel="1065522377628650143">
     <title>TV5 Monde+ Voyage</title>
     <desc>A stylish journey through travel, design, fashion, and modern living, featuring inspiring destinations, creative minds, and cultural trends that are shaping the art of living around the world.</desc>
@@ -14583,7 +14588,7 @@ MotoRRacing covers a plethora of past and current events and championships highl
   </programme>
   <programme start="20270102110449 +0000" stop="20270102120549 +0000" channel="989293714931712088">
     <title>Crunch and Munch in Macao Ep.3</title>
-    <desc>Un canal visualmente cautivador que explora los paisajes, la historia, las ciudades cosmopolitas y las tradiciones culturales de China, donde el legado ancestral se encuentra con la energía moderna en cada rincón del país.</desc>
+    <desc>Feast on the stories behind Macao's iconic dishes and its people - One Country, Two Systems, endless flavors.</desc>
     <icon src="https://d3b6luslimvglo.cloudfront.net/images/79/rlaxximages/channels-rescaled/promographic/chinatravel_promographic.jpg"/>
   </programme>
   <programme start="20270102120549 +0000" stop="20270102123603 +0000" channel="989293714931712088">
@@ -16196,11 +16201,6 @@ MotoRRacing covers a plethora of past and current events and championships highl
     <desc>Ciencia ficción, comedia, terror e historias impactantes. Clic es el canal que te ofrece una variedad de entretenimiento diario, para todos los miembros de la familia.</desc>
     <icon src="https://d3b6luslimvglo.cloudfront.net/images/79/rlaxximages/channels-rescaled/promographic/clic_promographic.jpg"/>
   </programme>
-  <programme start="20270102230130 +0000" stop="20270102233519 +0000" channel="1047691487359932795">
-    <title>Carnaval de Animacion</title>
-    <desc>Cargo y Bugs en accion</desc>
-    <icon src="https://d3b6luslimvglo.cloudfront.net/images/79/rlaxximages/channels-rescaled/promographic/latinoclassictv_promographic.jpg"/>
-  </programme>
   <programme start="20270102100000 +0000" stop="20270102110000 +0000" channel="1088385876566278483">
     <title>AVAZ</title>
     <desc>Este canal ofrece durante todo el día la mejor programación de películas y series nigerianas, incluyendo producciones premium de Nollywood. Celebra la narrativa africana a través de relatos poderosos, personajes diversos y excelencia cinematográfica.</desc>
@@ -17881,6 +17881,11 @@ MotoRRacing covers a plethora of past and current events and championships highl
     <desc>crema.tv explora todo lo relacionado con el café: desde consejos de preparación y equipamiento hasta cultura y estilo de vida cafetero. Los espectadores acompañan a apasionados amantes del café que comparten historias sobre sus granos favoritos y el alma detrás de cada taza.</desc>
     <icon src="https://d3b6luslimvglo.cloudfront.net/images/79/rlaxximages/channels-rescaled/promographic/crematv_promographic.jpg"/>
   </programme>
+  <programme start="20270102230436 +0000" stop="20270102231729 +0000" channel="879572040829901641">
+    <title>Extract. Destroy. Repeat</title>
+    <desc>WaterBear selecciona cortometrajes, documentales y series galardonados sobre biodiversidad, acción climática, sostenibilidad y más. Con un enfoque en inspirar la acción y fomentar la comprensión, el canal tiene como objetivo despertar la pasión por un futuro más sostenible.</desc>
+    <icon src="https://d3b6luslimvglo.cloudfront.net/images/79/rlaxximages/channels-rescaled/promographic/waterbear_promographic.jpg"/>
+  </programme>
   <programme start="20270102100000 +0000" stop="20270102110000 +0000" channel="403930522944276154">
     <title>NHRA TV</title>
     <desc>NHRA TV es el canal para todos los amantes del automovilismo. Muchos contenidos de carreras, eventos en directo y una amplia biblioteca de archivos de la NHRA con programas que se emiten por primera vez.</desc>
@@ -18020,11 +18025,6 @@ MotoRRacing covers a plethora of past and current events and championships highl
     <title>PowerSports World</title>
     <desc>Desde motocicletas hasta quads, motos de nieve y motos acuáticas, el canal explora las máquinas, los terrenos y las personas detrás del estilo de vida de los deportes de motor. Un homenaje a la aventura en cualquier superficie.</desc>
     <icon src="https://d3b6luslimvglo.cloudfront.net/images/79/rlaxximages/channels-rescaled/promographic/powersportsworld_promographic.jpg"/>
-  </programme>
-  <programme start="20270102230144 +0000" stop="20270102231258 +0000" channel="942280082834594500">
-    <title>Tesoros de America: Parques Nacionales</title>
-    <desc>From vibrant cities to remote landscapes, this channel showcases award-winning travel stories, documentaries, and series that celebrate exploration, culture, and unforgettable experiences around the globe.</desc>
-    <icon src="https://d3b6luslimvglo.cloudfront.net/images/79/rlaxximages/channels-rescaled/promographic/journytv_promographic.jpg"/>
   </programme>
   <programme start="20270102100000 +0000" stop="20270102110000 +0000" channel="1065522377628650143">
     <title>TV5 Monde+ Voyage</title>
@@ -18514,6 +18514,11 @@ MotoRRacing covers a plethora of past and current events and championships highl
   <programme start="20270102223400 +0000" stop="20270102230500 +0000" channel="999420644834214638">
     <title>Euromaxx on Vacation</title>
     <desc>A tour of the most beautiful destinations, glamorous locations and tranquil regions Europe has to offer.</desc>
+    <icon src="https://d3b6luslimvglo.cloudfront.net/images/79/rlaxximages/channels-rescaled/promographic/lovewine_promographic.jpg"/>
+  </programme>
+  <programme start="20270102230500 +0000" stop="20270103000600 +0000" channel="999420644834214638">
+    <title>The Canary Islands</title>
+    <desc>La Palma is home to an overwhelming spectrum of species that can only be found there.</desc>
     <icon src="https://d3b6luslimvglo.cloudfront.net/images/79/rlaxximages/channels-rescaled/promographic/lovewine_promographic.jpg"/>
   </programme>
   <programme start="20270102083419 +0000" stop="20270102102438 +0000" channel="942280082834594503">
@@ -19041,11 +19046,6 @@ MotoRRacing covers a plethora of past and current events and championships highl
     <desc>Can a crushed soul heal?! // Facing the Canon with Rachel Bedford</desc>
     <icon src="https://d3b6luslimvglo.cloudfront.net/images/79/rlaxximages/channels-rescaled/promographic/intouchplus_promographic.jpg"/>
   </programme>
-  <programme start="20270102104757 +0000" stop="20270102105520 +0000" channel="956148002287389580">
-    <title>Going Green Architecture &amp; Design</title>
-    <desc>SHG Living offers curated content on smart, healthy, and sustainable living. From eco-friendly home improvements to smart innovations, expert-led shows cover architecture, design, gardening, and wellness for a greener lifestyle.</desc>
-    <icon src="https://d3b6luslimvglo.cloudfront.net/images/79/rlaxximages/channels-rescaled/promographic/smarthealthygreenliving_promographic.jpg"/>
-  </programme>
   <programme start="20270102105520 +0000" stop="20270102110215 +0000" channel="956148002287389580">
     <title>Ideas For Your Home</title>
     <desc>If you have pets or delicate plantings, it's essential to install deer fencing on your property to keep deer and other animals away. But most often, fence installers place these in unsightly locations. I wanted an alternative and devised a more robust post to allow for greater spans of netting, rendering the deer fencing on my property virtually invisible. Have a look to see how I did it.</desc>
@@ -19053,7 +19053,7 @@ MotoRRacing covers a plethora of past and current events and championships highl
   </programme>
   <programme start="20270102110215 +0000" stop="20270102113401 +0000" channel="956148002287389580">
     <title>America ByDesign Innovations</title>
-    <desc>SHG Living offers curated content on smart, healthy, and sustainable living. From eco-friendly home improvements to smart innovations, expert-led shows cover architecture, design, gardening, and wellness for a greener lifestyle.</desc>
+    <desc>In this brand-new series America By Design we are searching for the best innovative design from across the United States of America. In this first episode our judges evaluate 6 different designs from an aid to help train Olympic athletes to a chair built specifically for gamers. Which designs will go through to the final later in the season!</desc>
     <icon src="https://d3b6luslimvglo.cloudfront.net/images/79/rlaxximages/channels-rescaled/promographic/smarthealthygreenliving_promographic.jpg"/>
   </programme>
   <programme start="20270102113401 +0000" stop="20270102114457 +0000" channel="956148002287389580">
@@ -19283,7 +19283,7 @@ MotoRRacing covers a plethora of past and current events and championships highl
   </programme>
   <programme start="20270102200215 +0000" stop="20270102203401 +0000" channel="956148002287389580">
     <title>America ByDesign Innovations</title>
-    <desc>SHG Living offers curated content on smart, healthy, and sustainable living. From eco-friendly home improvements to smart innovations, expert-led shows cover architecture, design, gardening, and wellness for a greener lifestyle.</desc>
+    <desc>In this brand-new series America By Design we are searching for the best innovative design from across the United States of America. In this first episode our judges evaluate 6 different designs from an aid to help train Olympic athletes to a chair built specifically for gamers. Which designs will go through to the final later in the season!</desc>
     <icon src="https://d3b6luslimvglo.cloudfront.net/images/79/rlaxximages/channels-rescaled/promographic/smarthealthygreenliving_promographic.jpg"/>
   </programme>
   <programme start="20270102203401 +0000" stop="20270102204457 +0000" channel="956148002287389580">
@@ -19353,6 +19353,11 @@ MotoRRacing covers a plethora of past and current events and championships highl
   </programme>
   <programme start="20270102225728 +0000" stop="20270102230211 +0000" channel="956148002287389580">
     <title>Ideas For Your Home</title>
+    <desc>SHG Living offers curated content on smart, healthy, and sustainable living. From eco-friendly home improvements to smart innovations, expert-led shows cover architecture, design, gardening, and wellness for a greener lifestyle.</desc>
+    <icon src="https://d3b6luslimvglo.cloudfront.net/images/79/rlaxximages/channels-rescaled/promographic/smarthealthygreenliving_promographic.jpg"/>
+  </programme>
+  <programme start="20270102230211 +0000" stop="20270102233412 +0000" channel="956148002287389580">
+    <title>California ByDesign Innovations</title>
     <desc>SHG Living offers curated content on smart, healthy, and sustainable living. From eco-friendly home improvements to smart innovations, expert-led shows cover architecture, design, gardening, and wellness for a greener lifestyle.</desc>
     <icon src="https://d3b6luslimvglo.cloudfront.net/images/79/rlaxximages/channels-rescaled/promographic/smarthealthygreenliving_promographic.jpg"/>
   </programme>
@@ -21385,6 +21390,11 @@ MotoRRacing covers a plethora of past and current events and championships highl
     <title>Conecta</title>
     <desc>Ciencia ficción, comedia, terror e historias impactantes. Clic es el canal que te ofrece una variedad de entretenimiento diario, para todos los miembros de la familia.</desc>
     <icon src="https://d3b6luslimvglo.cloudfront.net/images/79/rlaxximages/channels-rescaled/promographic/clic_promographic.jpg"/>
+  </programme>
+  <programme start="20270102230511 +0000" stop="20270102230812 +0000" channel="989293714931712086">
+    <title>In Focus EP3: China's Economy Ahead: What Makes China's Policy Mix Work?</title>
+    <desc>Un canal empresarial global que ofrece una visión profunda de la tecnología, la innovación y las tendencias económicas, conectando el desarrollo de China con los cambios del mercado y los avances empresariales a nivel mundial.</desc>
+    <icon src="https://d3b6luslimvglo.cloudfront.net/images/79/rlaxximages/channels-rescaled/promographic/globalbiz_promographic.jpg"/>
   </programme>
   <programme start="20270102080000 +0000" stop="20270102110000 +0000" channel="989293714931712083">
     <title>The FUTURE of MONEY, GOVERNANCE, and the LAW - Part 1</title>
